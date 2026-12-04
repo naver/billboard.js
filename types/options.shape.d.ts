@@ -338,6 +338,31 @@ export interface BoxplotOptions {
 		r?: number;
 	};
 
+	max?: {
+		/**
+		 * Show the max. When false, the upper whisker ends at the 95th percentile
+		 * (or at q3 when there is no 95th percentile), and the max is left out of the tooltip and the domain of y.
+		 */
+		show?: boolean;
+	};
+
+	percentile?: {
+		/**
+		 * Show the 95th percentile (`p95`) of the object form of the value.
+		 */
+		show?: boolean;
+
+		/**
+		 * Width of the tick of the 95th percentile, by the ratio of the width of the box.
+		 */
+		width?: number;
+
+		/**
+		 * Name of the 95th percentile in the tooltip.
+		 */
+		label?: string;
+	};
+
 	/**
 	 * Change the width of the box. If ratio is specified, change the width by ratio.
 	 */
