@@ -998,6 +998,18 @@ export default {
 	 *   ],
 	 *   type: "boxplot"
 	 * }
+	 *
+	 * // for 'boxplot' type, the pre-computed values as an object: {min, p25, median, p75, p95, max, mean, outliers}
+	 * // ('q1' and 'q3' are the aliases of 'p25' and 'p75', 'p95', 'mean' and 'outliers' are optional)
+	 * data: {
+	 *   columns: [
+	 *      ["data1",
+	 *          {min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+	 *          {min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35, mean: 20, outliers: [61]}
+	 *      ]
+	 *   ],
+	 *   type: "boxplot"
+	 * }
 	 */
 	data_columns: <(string | number)[][] | undefined>undefined,
 

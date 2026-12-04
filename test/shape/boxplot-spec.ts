@@ -183,6 +183,37 @@ describe("SHAPE BOXPLOT", () => {
 			[arc, fill].forEach(v => v.mockRestore());
 		});
 
+		it("draws the tick of the 95th percentile on canvas, and ends the whisker at it when the max is hidden", () => {
+			const columns = [["data1",
+				{min: 1, p25: 3, median: 5, p75: 7, p95: 8, max: 20},
+				{min: 2, p25: 4, median: 6, p75: 8, p95: 10, max: 22}
+			]];
+			const lines = (options = {}) => {
+				const lineTo = vi.spyOn(CanvasRenderingContext2D.prototype, "lineTo");
+
+				c = generate({data: {columns, type: canvasBoxplot()}, ...options});
+
+				const count = lineTo.mock.calls.length;
+
+				lineTo.mockRestore();
+				c.destroy();
+				container.remove();
+				c = null;
+
+				return count;
+			};
+
+			// one line more for each value with the tick
+			expect(lines() - lines({boxplot: {percentile: {show: false}}})).to.be.equal(2);
+
+			c = generate({data: {columns, type: canvasBoxplot()}, boxplot: {max: {show: false}}});
+
+			const $$ = c.internal;
+
+			expect($$.getBoxplotData($$.data.targets[0].values[0]).max).to.be.undefined;
+			expect($$.scale.y.domain()[1]).to.be.below(20);
+		});
+
 		[false, true].forEach(rotated => {
 			it(`shows the tooltip and calls data.onclick of the hovered box (rotated: ${rotated})`, () => {
 				const onclick = vi.fn();

@@ -12,6 +12,7 @@ export const $BOXPLOT = {
 	boxplotMean: "bb-boxplot-mean",
 	boxplotMedian: "bb-boxplot-median",
 	boxplotOutlier: "bb-boxplot-outlier",
+	boxplotPercentile: "bb-boxplot-percentile",
 	boxplotWhisker: "bb-boxplot-whisker",
 	chartBoxplot: "bb-chart-boxplot",
 	chartBoxplots: "bb-chart-boxplots"
@@ -26,9 +27,41 @@ export interface IBoxplotData {
 	q1: number;
 	median: number;
 	q3: number;
-	max: number;
+	// undefined when `boxplot.max.show` is false
+	max?: number;
+	// the 95th percentile, given by the object form of the value
+	p95?: number;
 	outliers: number[];
 	mean?: number;
+}
+
+/**
+ * Get the value of the object form: `{min, p25, median, p75, p95, max, mean, outliers}`.
+ * `q1` and `q3` are the aliases of `p25` and `p75`.
+ * @param {object} value Data value
+ * @param {boolean} needMax Whether the max is required
+ * @returns {object|null} Parsed value, null when a required value is missing
+ * @private
+ */
+function fromObject(value, needMax: boolean): IBoxplotData | null {
+	const {min, median, max, p95, mean, outliers} = value;
+	const q1 = isNumber(value.p25) ? value.p25 : value.q1;
+	const q3 = isNumber(value.p75) ? value.p75 : value.q3;
+
+	if (![min, q1, median, q3].every(isNumber) || (needMax && !isNumber(max))) {
+		return null;
+	}
+
+	return {
+		min,
+		q1,
+		median,
+		q3,
+		max: isNumber(max) ? max : undefined,
+		p95: isNumber(p95) ? p95 : undefined,
+		outliers: isArray(outliers) ? outliers.filter(isNumber) : [],
+		mean: isNumber(mean) ? mean : undefined
+	};
 }
 
 /**
@@ -93,15 +126,15 @@ export default {
 
 	/**
 	 * Get boxplot data as object.
-	 * The value is `[min, q1, median, q3, max, outliers?, mean?]`, or the samples when
-	 * `boxplot.samples` is set.
+	 * The value is `[min, q1, median, q3, max, outliers?, mean?]`, the samples when
+	 * `boxplot.samples` is set, or the object `{min, p25, median, p75, p95?, max, mean?, outliers?}`.
 	 * @param {object} param Data row
-	 * @param {Array} param.value Data value
+	 * @param {Array|object} param.value Data value
 	 * @returns {object|null} Parsed value, null when the value isn't valid
 	 * @private
 	 */
 	getBoxplotData({value}): IBoxplotData | null {
-		if (!isArray(value)) {
+		if (!isArray(value) && !isObject(value)) {
 			return null;
 		}
 
@@ -111,9 +144,15 @@ export default {
 		let data = parsed.get(value);
 
 		if (data === undefined) {
-			const {boxplot_outlier_show: showOutlier, boxplot_mean_show: showMean} = config;
+			const {
+				boxplot_outlier_show: showOutlier,
+				boxplot_mean_show: showMean,
+				boxplot_max_show: showMax
+			} = config;
 
-			if (config.boxplot_samples) {
+			if (!isArray(value)) {
+				data = fromObject(value, showMax);
+			} else if (config.boxplot_samples) {
 				data = fromSamples(value, config.boxplot_whisker_iqr);
 			} else if (value.length >= 5 && value.slice(0, 5).every(isNumber)) {
 				const [min, q1, median, q3, max, outliers, mean] = value;
@@ -131,10 +170,12 @@ export default {
 				data = null;
 			}
 
-			// the outliers and the mean are in the data only when they are shown
+			// the outliers, the mean, the max and the percentile are in the data only when they are shown
 			if (data) {
 				!showOutlier && (data.outliers = []);
 				!showMean && (data.mean = undefined);
+				!showMax && (data.max = undefined);
+				!config.boxplot_percentile_show && (data.p95 = undefined);
 			}
 
 			parsed.set(value, data);
@@ -152,7 +193,19 @@ export default {
 	getBoxplotDomainValues(row): number[] {
 		const data = this.getBoxplotData(row);
 
-		return data ? [data.min, data.max, ...data.outliers] : [];
+		return data ?
+			[data.min, data.q3, data.max, data.p95, ...data.outliers].filter(isNumber) :
+			[];
+	},
+
+	/**
+	 * Get the value the upper whisker reaches: the max, or the 95th percentile or q3 when the max is hidden
+	 * @param {object} data Parsed value
+	 * @returns {number}
+	 * @private
+	 */
+	getBoxplotUpperWhisker(data: IBoxplotData): number {
+		return data.max ?? data.p95 ?? data.q3;
 	},
 
 	/**
@@ -183,7 +236,8 @@ export default {
 		const y = $$.getShapeY(!!isSub);
 
 		// points are [index position, value position], the draw function swaps them if rotated:
-		// [box start (q1), box end (q3), whisker (x, min, max), median (y), outliers (y), mean (y)]
+		// [box start (q1), box end (q3), whisker (x, min, upper end), median (y), outliers (y), mean (y),
+		// 95th percentile (y)]
 		return d => {
 			const value = $$.getBoxplotData(d);
 
@@ -197,10 +251,11 @@ export default {
 			return [
 				[x0, y(value.q1)],
 				[x0 + width, y(value.q3)],
-				[x0 + (width / 2), y(value.min), y(value.max)],
+				[x0 + (width / 2), y(value.min), y($$.getBoxplotUpperWhisker(value))],
 				[y(value.median)],
 				value.outliers.map(v => y(v)),
-				isNumber(value.mean) ? [y(value.mean)] : []
+				isNumber(value.mean) ? [y(value.mean)] : [],
+				isNumber(value.p95) ? [y(value.p95)] : []
 			];
 		};
 	},
@@ -223,14 +278,15 @@ export default {
 		const f = (v: number) => format(v, ...param);
 		const shown = value.outliers.slice(0, 5).map(f).join(", ");
 		const rows = [
-			["Max", f(value.max)],
+			...(isNumber(value.max) ? [["Max", f(value.max)]] : []),
+			...(isNumber(value.p95) ? [[this.config.boxplot_percentile_label, f(value.p95)]] : []),
 			["Q3", f(value.q3)],
 			["Median", f(value.median)],
+			...(isNumber(value.mean) ? [["Mean", f(value.mean)]] : []),
 			["Q1", f(value.q1)],
 			["Min", f(value.min)]
 		];
 
-		isNumber(value.mean) && rows.splice(3, 0, ["Mean", f(value.mean)]);
 		value.outliers.length && rows.push([
 			"Outliers",
 			shown + (value.outliers.length > 5 ? `, ... (${value.outliers.length})` : "")
