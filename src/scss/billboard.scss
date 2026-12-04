@@ -245,6 +245,10 @@
 	stroke-width: 1px;
 }
 
+.bb-boxplot-percentile {
+	stroke-width: 2px;
+}
+
 // under the chart: the rule of the theme for paths (`svg path`) is more specific than a class
 .bb-chart-boxplot .bb-boxplot-mean {
 	fill: #fff;

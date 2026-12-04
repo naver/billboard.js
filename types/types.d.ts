@@ -7,7 +7,7 @@ import type {Transition} from "d3-transition";
 
 export type PrimitiveArray = Array<
 	string | boolean | number | Date | null |
-	{[key: string]: number} | number[]
+	{[key: string]: number | number[]} | number[]
 >;
 export type ArrayOrString = string[] | string;
 export type d3Selection = Selection<any, any, any, any>;

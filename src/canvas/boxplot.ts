@@ -25,6 +25,9 @@ const boxplotTheme: CanvasThemeExtension = {
 			"stroke-width"
 		]);
 		const mean = probeIn("bb-chart-boxplot", "path", "bb-boxplot-mean", ["fill"]);
+		const percentile = probeIn("bb-chart-boxplot", "path", "bb-boxplot-percentile", [
+			"stroke-width"
+		]);
 
 		return {
 			stroke: toColor(box.stroke, "#000"),
@@ -33,7 +36,8 @@ const boxplotTheme: CanvasThemeExtension = {
 			whiskerLineWidth: toNumber(whisker["stroke-width"], 1),
 			medianLineWidth: toNumber(median["stroke-width"], 2),
 			outlierLineWidth: toNumber(outlier["stroke-width"], 1),
-			meanFill: toColor(mean.fill, "#fff")
+			meanFill: toColor(mean.fill, "#fff"),
+			percentileLineWidth: toNumber(percentile["stroke-width"], 2)
 		};
 	},
 
@@ -54,6 +58,9 @@ const boxplotTheme: CanvasThemeExtension = {
 		}),
 		".bb-boxplot-mean": (style, {readColorValue}) => ({
 			meanFill: readColorValue(style, "fill")
+		}),
+		".bb-boxplot-percentile": (style, {readNumberValue}) => ({
+			percentileLineWidth: readNumberValue(style, "stroke-width")
 		})
 	}
 };
@@ -74,24 +81,26 @@ function getGeometry($$, getPoints, d, i: number) {
 		return null;
 	}
 
-	const [[x0, q1], [x1, q3], [xc, min, max], [median], outliers, mean] = points;
+	const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] = points;
 	const R = (x: number, y: number) => getRenderPoint($$, [x, y]);
 	const cap = (x1 - x0) * $$.config.boxplot_whisker_width / 2;
+	const tick = (x1 - x0) * $$.config.boxplot_percentile_width / 2;
 	const m = $$.config.boxplot_mean_r;
 
 	return {
 		box: getRenderRect($$, [[x0, q1], [x1, q3]]),
 		median: [R(x0, median), R(x1, median)],
 		whisker: [
-			[R(xc, max), R(xc, q3)],
+			[R(xc, upper), R(xc, q3)],
 			[R(xc, q1), R(xc, min)],
 			...(cap > 0 ?
 				[
-					[R(xc - cap, max), R(xc + cap, max)],
+					[R(xc - cap, upper), R(xc + cap, upper)],
 					[R(xc - cap, min), R(xc + cap, min)]
 				] :
 				[])
 		],
+		percentile: tick > 0 ? percentile.map(v => [R(xc - tick, v), R(xc + tick, v)]) : [],
 		outliers: outliers.map(v => R(xc, v)),
 		mean: mean.map(v => [R(xc - m, v), R(xc, v - m), R(xc + m, v), R(xc, v + m)])
 	};
@@ -165,6 +174,13 @@ export default {
 							stroke,
 							alpha
 						});
+
+						geometry.percentile.length && boxplot.percentileLineWidth > 0 &&
+							painter.strokePath(() => {
+								geometry.percentile.forEach(([p, q]) =>
+									painter.traceLine(p[0], p[1], q[0], q[1])
+								);
+							}, {lineWidth: boxplot.percentileLineWidth, stroke, alpha});
 
 						geometry.outliers.length && painter.strokePath(() => {
 							geometry.outliers.forEach(([x, y]) => {

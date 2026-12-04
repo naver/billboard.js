@@ -339,6 +339,103 @@ var demos = {
 						}
 					}
 				}
+			},
+			{
+				options: {
+					data: {
+						columns: [
+							// the pre-computed values: {min, p25, median, p75, p95, max, mean, outliers}
+							["Latency",
+								{min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+								{min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35},
+								{min: 15, p25: 24, median: 30, p75: 38, p95: 52, max: 60, mean: 32},
+								{min: 10, p25: 18, median: 22, p75: 28, p95: 36, max: 41, outliers: [70]}
+							]
+						],
+						type: "boxplot"
+					},
+					boxplot: {
+						mean: {
+							show: true
+						},
+						percentile: {
+							label: "95th"
+						}
+					},
+					axis: {
+						x: {
+							type: "category",
+							categories: ["API", "Web", "Batch", "Cache"]
+						},
+						y: {
+							tick: {
+								format: function(v) {
+									return v + "ms";
+								}
+							}
+						}
+					}
+				}
+			},
+			{
+				options: {
+					data: {
+						columns: [
+							// the max is given, but hidden: the upper whisker ends at the 95th percentile
+							["Server A",
+								{min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 250},
+								{min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35}
+							],
+							// the max can be left out when it is hidden
+							["Server B",
+								{min: 10, p25: 16, median: 21, p75: 27, p95: 37},
+								{min: 9, p25: 15, median: 20, p75: 25, p95: 30}
+							]
+						],
+						type: "boxplot"
+					},
+					boxplot: {
+						max: {
+							show: false
+						}
+					},
+					axis: {
+						x: {
+							type: "category",
+							categories: ["Week 1", "Week 2"]
+						}
+					}
+				}
+			},
+			{
+				options: {
+					data: {
+						columns: [
+							// the max is hidden and the tick of the 95th percentile is hidden too:
+							// the upper whisker still ends at the 95th percentile
+							["Server A",
+								{min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 250},
+								{min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35}
+							]
+						],
+						type: "boxplot"
+					},
+					boxplot: {
+						max: {
+							show: false
+						},
+						percentile: {
+							show: false
+						}
+					},
+					axis: {
+						rotated: true,
+						x: {
+							type: "category",
+							categories: ["Week 1", "Week 2"]
+						}
+					}
+				}
 			}
 		],
 		BubbleChart: {

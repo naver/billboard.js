@@ -357,4 +357,211 @@ describe("SHAPE BOXPLOT: rendering with options", () => {
 			});
 		});
 	});
+
+	describe("pre-computed values and the 95th percentile", () => {
+		const latency = [
+			"Latency",
+			{min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+			{min: 8, q1: 14, median: 19, q3: 26, p95: 33, max: 35, mean: 20, outliers: [61, "x"]}
+		];
+		const y = v => chart.internal.scale.y(v);
+		const parts = (index = 0) => {
+			const g = chart.internal.$el.main.select(`.${$BOXPLOT.boxplot}-${index}`);
+			const d = cls => g.select(`.${cls}`).attr("d");
+
+			return {
+				box: nums(d($BOXPLOT.boxplotBox)),
+				median: nums(d($BOXPLOT.boxplotMedian)),
+				whisker: nums(d($BOXPLOT.boxplotWhisker)),
+				percentile: d($BOXPLOT.boxplotPercentile)
+			};
+		};
+
+		it("takes the object of the values, with q1 and q3 as the aliases of p25 and p75", () => {
+			chart = util.generate(base([latency]));
+
+			const $$ = chart.internal;
+			const [first, second] = $$.data.targets[0].values.map(v => $$.getBoxplotData(v));
+
+			expect(first).to.deep.include({min: 12, q1: 20, median: 25, q3: 31, p95: 40, max: 44});
+			expect(second).to.deep.include({q1: 14, q3: 26, outliers: [61]});
+			// the mean is in the data only when it is shown
+			expect(second.mean).to.be.undefined;
+
+			const {box, median, whisker} = parts();
+
+			// box: q1 at the bottom, q3 at the top
+			expect(box[1]).to.be.closeTo(y(20), 0.01);
+			expect(box[5]).to.be.closeTo(y(31), 0.01);
+			expect(median[1]).to.be.closeTo(y(25), 0.01);
+			// the whisker reaches the max and the min as given
+			expect(whisker[1]).to.be.closeTo(y(44), 0.01);
+			expect(whisker[7]).to.be.closeTo(y(12), 0.01);
+		});
+
+		it("draws the 95th percentile as a tick across the upper whisker", () => {
+			chart = util.generate(base([latency]));
+
+			const {box, whisker, percentile} = parts();
+			const [x0, py, x1, py2] = nums(percentile);
+			const boxWidth = box[2] - box[0];
+
+			expect(py).to.be.closeTo(y(40), 0.01);
+			expect(py2).to.be.closeTo(py, 0.01);
+			// between q3 and the max
+			expect(py).to.be.within(whisker[1], box[5]);
+			// centered on the whisker, half of the width of the box by default
+			expect((x0 + x1) / 2).to.be.closeTo(whisker[0], 0.01);
+			expect(x1 - x0).to.be.closeTo(boxWidth * 0.5, 0.01);
+		});
+
+		it("takes the width of the tick, and hides it", () => {
+			chart = util.generate(base([latency], {boxplot: {percentile: {width: 1}}}));
+
+			const {box, percentile} = parts();
+			const [x0, , x1] = nums(percentile);
+
+			expect(x1 - x0).to.be.closeTo(box[2] - box[0], 0.01);
+
+			chart.destroy();
+			chart = util.generate(base([latency], {boxplot: {percentile: {show: false}}}));
+
+			expect(parts().percentile).to.be.null;
+		});
+
+		it("keeps ending the upper whisker at the 95th percentile when its tick is hidden", () => {
+			chart = util.generate(base([latency], {boxplot: {max: {show: false}, percentile: {show: false}}}));
+
+			const $$ = chart.internal;
+			const {whisker, percentile} = parts();
+
+			expect(percentile).to.be.null;
+			// the stem and the cap are at the 95th percentile, and the domain covers it
+			expect(whisker[1]).to.be.closeTo(y(40), 0.01);
+			expect(whisker[9]).to.be.closeTo(y(40), 0.01);
+			expect($$.scale.y.domain()[1]).to.be.at.least(40);
+
+			// neither the max nor the 95th percentile is in the tooltip
+			chart.tooltip.show({index: 0});
+			expect($$.$el.tooltip.text()).to.not.include("Max");
+			expect($$.$el.tooltip.text()).to.not.include("95th");
+		});
+
+		it("does not draw the tick for a value without the 95th percentile", () => {
+			chart = util.generate(base([["data1", {min: 1, p25: 3, median: 5, p75: 7, max: 9}, [1, 3, 5, 7, 9]]]));
+
+			expect(chart.internal.$el.main.selectAll(`.${$BOXPLOT.boxplot}`).size()).to.be.equal(2);
+			expect(parts(0).percentile).to.be.null;
+			expect(parts(1).percentile).to.be.null;
+		});
+
+		it("shows the 95th percentile in the tooltip, after the max, with its label", () => {
+			chart = util.generate(base([latency], {boxplot: {percentile: {label: "P95"}}}));
+			chart.tooltip.show({index: 0});
+
+			const text = chart.internal.$el.tooltip.text();
+			const order = ["Max", "P95", "Q3", "Median", "Q1", "Min"].map(v => text.indexOf(v));
+
+			order.forEach(v => expect(v).to.be.above(-1));
+			expect(order).to.deep.equal([...order].sort((a, b) => a - b));
+			expect(text).to.include("40");
+		});
+
+		it("covers the 95th percentile in the domain of y", () => {
+			chart = util.generate(base([["data1", {min: 1, p25: 3, median: 5, p75: 7, p95: 30}]], {
+				boxplot: {max: {show: false}}
+			}));
+
+			expect(chart.internal.scale.y.domain()[1]).to.be.at.least(30);
+		});
+
+		it("ends the upper whisker at the 95th percentile when the max is hidden", () => {
+			const columns = [
+				["data1",
+					{min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 250},
+					// the max can be left out when it is hidden
+					{min: 8, p25: 14, median: 19, p75: 26, p95: 33}
+				]
+			];
+
+			chart = util.generate(base(columns, {boxplot: {max: {show: false}}}));
+
+			const $$ = chart.internal;
+
+			expect($$.$el.main.selectAll(`.${$BOXPLOT.boxplot}`).size()).to.be.equal(2);
+			expect($$.getBoxplotData($$.data.targets[0].values[0]).max).to.be.undefined;
+
+			[[0, 40], [1, 33]].forEach(([index, p95]) => {
+				const {whisker, percentile} = parts(index);
+
+				// the stem and the cap of the upper whisker are at the 95th percentile
+				expect(whisker[1]).to.be.closeTo(y(p95), 0.01);
+				expect(whisker[9]).to.be.closeTo(y(p95), 0.01);
+				expect(nums(percentile)[1]).to.be.closeTo(y(p95), 0.01);
+			});
+
+			// the max is out of the domain and the tooltip
+			expect($$.scale.y.domain()[1]).to.be.below(250);
+			chart.tooltip.show({index: 0});
+			expect($$.$el.tooltip.text()).to.not.include("Max");
+		});
+
+		it("ends the upper whisker at q3 when the max is hidden and there is no 95th percentile", () => {
+			chart = util.generate(base([["data1", [1, 3, 5, 7, 90], {min: 1, p25: 3, median: 5, p75: 7}]], {
+				boxplot: {max: {show: false}}
+			}));
+
+			[0, 1].forEach(index => {
+				const {box, whisker} = parts(index);
+
+				expect(whisker[1]).to.be.closeTo(box[5], 0.01);
+			});
+			expect(chart.internal.scale.y.domain()[1]).to.be.below(90);
+		});
+
+		it("does not draw an object without the required values", () => {
+			chart = util.generate(base([["data1",
+				{min: 1, p25: 3, median: 5, p75: 7, max: 9},
+				// no max, while the max is shown
+				{min: 1, p25: 3, median: 5, p75: 7, p95: 8},
+				// no q1
+				{min: 1, median: 5, p75: 7, max: 9},
+				{min: 1, p25: "3", median: 5, p75: 7, max: 9},
+				// NaN and Infinity can't be drawn
+				{min: 1, p25: NaN, median: 5, p75: 7, max: 9},
+				{min: 1, p25: 3, median: 5, p75: 7, max: Infinity}
+			]]));
+
+			expect(chart.internal.$el.main.selectAll(`.${$BOXPLOT.boxplot}`).size()).to.be.equal(1);
+			boxes(chart).forEach(b => expect(b.d).to.not.match(/NaN/));
+		});
+
+		it("takes the object of the values from data.json", () => {
+			chart = util.generate({
+				data: {
+					json: [
+						{x: "API", latency: {min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44}},
+						{x: "Web", latency: {min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35}}
+					],
+					keys: {x: "x", value: ["latency"]},
+					type: "boxplot"
+				},
+				axis: {x: {type: "category"}}
+			});
+
+			expect(chart.internal.$el.main.selectAll(`.${$BOXPLOT.boxplotPercentile}`).size()).to.be.equal(2);
+			expect(nums(parts(1).percentile)[1]).to.be.closeTo(y(33), 0.01);
+		});
+
+		it("draws the tick across the whisker when the axis is rotated", () => {
+			chart = util.generate(base([latency], {axis: {rotated: true}}));
+
+			const [x0, y0, x1, y1] = nums(parts().percentile);
+
+			// the value is on the horizontal axis: the tick is vertical
+			expect(x0).to.be.closeTo(x1, 0.01);
+			expect(x0).to.be.closeTo(y(40), 0.01);
+			expect(y1).to.not.be.closeTo(y0, 0.01);
+		});
+	});
 });
