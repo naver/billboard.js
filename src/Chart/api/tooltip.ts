@@ -20,9 +20,9 @@ const tooltip = {
 	 *    | Key | Type | Description |
 	 *    | --- | --- | --- |
 	 *    | index | Number | Determine focus by index |
-	 *    | x | Number &vert; Date | Determine focus by x Axis index |
+	 *    | x | Number &vert; String &vert; Date | Determine focus by x Axis index, or by the name of the column for a type that names its columns (heatmap) |
 	 *    | mouse | Array | Determine x and y coordinate value relative the targeted '.bb-event-rect' x Axis.<br>It should be used along with `data`, `index` or `x` value. The default value is set as `[0,0]` |
-	 *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
+	 *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; string &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
 	 *
 	 * @example
 	 *  // show the 2nd x Axis coordinate tooltip
@@ -106,7 +106,7 @@ const tooltip = {
 					// a shape of the type can be of the given index too: `bb-shape-{index}`
 					// the index of the data, or of the given x for a type that names its columns
 					const at = args.index ?? data.index ??
-						(isDefined(args.x) ?
+						(isDefined(args.x ?? data.x) ?
 							$$.customTypeHooks?.tooltipTarget?.($$, args).data[0]?.index :
 							undefined);
 					const byIndex = isDefined(at) ?

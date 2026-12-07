@@ -60,6 +60,10 @@ export interface IBulletGeometry {
 // room kept for the first/last tick labels of the horizontal axis
 const AXIS_EDGE = 16;
 
+// the largest radius of the dot that is derived from the thickness: a dot of a wide band
+// can't be kept in the chart when its value is at the end of the scale
+const MAX_DOT_RADIUS = 10;
+
 // a number that can be drawn: NaN or Infinity would make every position of its row NaN
 const isValid = (v): v is number => Number.isFinite(v);
 
@@ -146,6 +150,9 @@ function _getTitleSize(rows: IBulletData[]): number {
 	}
 
 	if (width) {
+		// keep the width of the last titles only: dynamic titles make a new key on each load()
+		$$.bulletTitleKey && $$.bulletTitleKey !== key && cache.remove($$.bulletTitleKey);
+		$$.bulletTitleKey = key;
 		cache.add(key, width);
 	} else {
 		// it can not be measured yet (not drawn): estimate from the characters
@@ -182,17 +189,20 @@ function _getArea(
 		$$.getLegendWidth() + (config.padding?.mode === "fit" ? 0 : 20) :
 		0;
 
-	const hasLabel = !config.bullet_rotated && config.bullet_label_show && $$.hasDataLabel();
-	const list: IBulletData[] = hasLabel || config.bullet_title_show ?
+	const hasLabel = config.bullet_label_show && $$.hasDataLabel();
+	const isDot = config.bullet_type === "dot";
+	const list: IBulletData[] = hasLabel || isDot || config.bullet_title_show ?
 		(rows ?? $$.getBulletData()) :
 		[];
 
-	// the label of a row is past the end of the plot, when its bar ends at the axis end:
+	// the label and the dot of a row are past the end of the plot, when its bar ends at the axis end:
 	// the value reaches the max of the scale (or is above it), or nothing of it is above 0
-	// (a minus sign needs room as well)
-	const labelRoom = hasLabel && list.some(d => d.domainMax <= 0 || d.value >= d.domainMax) ?
-		14 :
-		0;
+	// (a minus sign needs room as well). It is at the top of the plot when rotated.
+	const labelRoom =
+		(hasLabel || isDot) && list.some(d => d.domainMax <= 0 || d.value >= d.domainMax) ?
+			(hasLabel ? (config.bullet_rotated ? 18 : 14) : 0) +
+			(isDot ? config.bullet_marker_size || MAX_DOT_RADIUS : 0) :
+			0;
 
 	// the titles are beside the plot, or under it when rotated
 	const titleSize = config.bullet_title_show ? _getTitleSize.call($$, list) : 0;
@@ -200,12 +210,15 @@ function _getArea(
 	const titleHeight = config.bullet_rotated ? titleSize : 0;
 
 	// canvas title padding ends at the text baseline, SVG one also covers the descent
-	const top = padding.top + (isCanvasMode ? $$.getCanvasTitleDescent?.() || 0 : 0);
+	const top = padding.top + (isCanvasMode ? $$.getCanvasTitleDescent?.() || 0 : 0) +
+		(config.bullet_rotated ? labelRoom : 0);
 
 	return {
 		width: Math.max(
 			0,
-			width - padding.left - padding.right - edge * 2 - labelRoom - titleWidth - legendRight
+			width - padding.left - padding.right - edge * 2 -
+				(config.bullet_rotated ? 0 : labelRoom) - titleWidth -
+				legendRight
 		),
 		height: Math.max(0, surfaceHeight - legendHeight - top - padding.bottom - titleHeight),
 		left: padding.left + edge + titleWidth,
@@ -407,7 +420,7 @@ function _getRowGeometry(d: IBulletData, layout: IBulletLayout): IBulletGeometry
 
 	// measure (bar or dot)
 	const isDot = config.bullet_type === "dot";
-	const markerSize = config.bullet_marker_size || measureThickness / 2;
+	const markerSize = config.bullet_marker_size || Math.min(measureThickness / 2, MAX_DOT_RADIUS);
 	const len = pos(d.value);
 	const isNegative = d.value < 0;
 	let measure;

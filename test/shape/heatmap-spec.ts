@@ -443,6 +443,10 @@ describe("SHAPE HEATMAP", () => {
 			chart.tooltip.show({data: {id: "Morning"}, x: "Thu"});
 			expect(text()).to.contain("Thu");
 			expect(text()).to.contain("4");
+
+			chart.tooltip.hide();
+			chart.tooltip.show({data: {id: "Morning", x: "Wed"}});
+			expect(text()).to.contain("Wed");
 		});
 
 		it("should paint the swatches of a value in no range with the color of none", () => {
@@ -483,6 +487,21 @@ describe("SHAPE HEATMAP", () => {
 			// light cell: black, dark cell: white
 			expect(labels.nodes()[0].style.fill).to.be.equal("rgb(0, 0, 0)");
 			expect(labels.nodes()[10].style.fill).to.be.equal("rgb(255, 255, 255)");
+		});
+
+		it("should read the text color on a cell of a color given by its name", () => {
+			args = {
+				data: {x: "x", columns, type: "heatmap"},
+				heatmap: {color: {ranges: [{to: 6, color: "white"}, {color: "navy"}]}, label: {show: true}}
+			};
+			chart = util.generate(args);
+
+			const fills = new Set(
+				chart.internal.$el.heatmap.selectAll(`.${$HEATMAP.heatmapLabel}`).nodes().map(n => n.style.fill)
+			);
+
+			// black on white, white on navy
+			expect([...fills].sort()).to.be.deep.equal(["rgb(0, 0, 0)", "rgb(255, 255, 255)"]);
 		});
 
 		it("should move the names of the columns to the top, and hide the axes and the bar", () => {
