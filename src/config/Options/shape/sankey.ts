@@ -13,13 +13,14 @@ export default {
 	 * - **NOTE:** The links can't make a cycle (A → B → A). When they do, an error is logged and nothing is drawn.
 	 * - **NOTE:** `data.x` is required. Without it, the target nodes are named by their indexes.
 	 * - **NOTE:** The legend shows the source nodes only. A node that is only a target can't be toggled from the legend.
+	 * - **NOTE:** When the plot is narrower than the number of the steps of the flow times `sankey.node.width` (for example 60px for 3 steps with the default width, along the height when rotated), the nodes overlap. The links are still drawn, but on canvas the hover, the click and the tooltip of a link don't work.
 	 *
 	 * The interactions:
 	 * - [data.onover](#.data․onover), [data.onout](#.data․onout) and [data.onclick](#.data․onclick) are called with the data of a node `{id, index, value, name}`,
 	 *  or of a link `{id, x, index, value, name, source, target}`, where `id` is the source node, `x` the target node and `name` is "source → target".
 	 * - `.hide(id)` removes the node and all the links of it, the incoming links included.
 	 * - `.focus(id)` and the legend hover dim the other nodes and their links.
-	 *  A node that is only a target is dimmed when all the links coming to it are.
+	 *  A node that is only a target is dimmed when all the links coming to it are, unless it is the focused one.
 	 * @name sankey
 	 * @memberof Options
 	 * @type {object}

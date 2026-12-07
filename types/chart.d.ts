@@ -316,9 +316,9 @@ export interface Chart {
 		 */
 		show(args: {
 			index?: number,
-			data?: { x?: number | Date, index?: number, id?: string, value?: number },
+			data?: { x?: number | string | Date, index?: number, id?: string, value?: number },
 			mouse?: number[],
-			x?: number | Date,
+			x?: number | string | Date,
 		}): void
 	};
 

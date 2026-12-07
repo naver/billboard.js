@@ -583,7 +583,7 @@ export interface BulletOptions {
 
 	/**
 	 * Set the dot radius (in px) used when `type="dot"`.
-	 * When `0`, the radius is derived from the bullet thickness.
+	 * When `0`, the radius is derived from the bullet thickness, 10px at most.
 	 */
 	marker?: {
 		size?: number;
