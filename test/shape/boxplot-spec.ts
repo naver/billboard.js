@@ -59,6 +59,28 @@ describe("SHAPE BOXPLOT", () => {
 		expect(max).to.be.at.least(12);
 	});
 
+	it("parses again a value changed in place and loaded by the same reference", () => new Promise(done => {
+		const row = [1, 3, 5, 7, 9];
+
+		chart = util.generate({
+			data: {columns: [["data1", row]], type: "boxplot"},
+			transition: {duration: 0}
+		});
+
+		expect(chart.internal.getBoxplotData({value: row}).max).to.be.equal(9);
+
+		row[4] = 90;
+
+		chart.load({
+			columns: [["data1", row]],
+			done() {
+				expect(chart.internal.getBoxplotData({value: row}).max).to.be.equal(90);
+				expect(chart.internal.scale.y.domain()[1]).to.be.at.least(90);
+				done(1);
+			}
+		});
+	}));
+
 	it("swaps the coordinates when the axis is rotated", () => {
 		chart = util.generate({...args, axis: {...args.axis, rotated: true}});
 

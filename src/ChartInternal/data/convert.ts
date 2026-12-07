@@ -197,6 +197,9 @@ export default {
 		const chartType = config.data_type;
 		const dataKeys = Object.keys(data[0] || {});
 
+		// parse the boxplot values again: a value given by the same reference could be changed in place
+		$$.boxplotParsed = undefined;
+
 		// Extract ids and xs from data keys to handle x and non-x values
 		const {ids, xs} = dataKeys.length ?
 			dataKeys.reduce((acc, key) => {
