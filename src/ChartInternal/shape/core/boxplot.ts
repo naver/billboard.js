@@ -130,20 +130,23 @@ export default {
 	 * Get boxplot data as object.
 	 * The value is `[min, q1, median, q3, max, outliers?, mean?]`, the samples when
 	 * `boxplot.samples` is set, or the object `{min, p25, median, p75, p95?, max, mean?, outliers?}`.
-	 * @param {object} param Data row
-	 * @param {Array|object} param.value Data value
+	 * @param {object} row Data row
+	 * @param {Array|object} row.value Data value
 	 * @returns {object|null} Parsed value, null when the value isn't valid
 	 * @private
 	 */
-	getBoxplotData({value}): IBoxplotData | null {
+	getBoxplotData(row): IBoxplotData | null {
+		const {value} = row;
+
 		if (!isArray(value) && !isObject(value)) {
 			return null;
 		}
 
 		const {config} = this;
-		// the parsed values of the value arrays, of the chart: a value array is parsed once
+		// the parsed values of the data rows: a row is parsed once. The rows are made again on
+		// load(), so a value changed in place is parsed again then.
 		const parsed: WeakMap<object, IBoxplotData | null> = this.boxplotParsed ??= new WeakMap();
-		let data = parsed.get(value);
+		let data = parsed.get(row);
 
 		if (data === undefined) {
 			const {
@@ -181,7 +184,7 @@ export default {
 				!showMax && (data.max = undefined);
 			}
 
-			parsed.set(value, data);
+			parsed.set(row, data);
 		}
 
 		return data;

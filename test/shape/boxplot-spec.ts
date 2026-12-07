@@ -108,6 +108,17 @@ describe("SHAPE BOXPLOT", () => {
 		expect(box[2] - box[0]).to.be.closeTo(20, 0.01);
 	});
 
+	it("parses again the value changed in place on load()", () => {
+		const row = [1, 3, 5, 7, 9];
+
+		chart = util.generate({data: {columns: [["data1", row]], type: "boxplot"}, transition: {duration: 0}});
+		row[4] = 90;
+		chart.load({columns: [["data1", row]]});
+
+		expect(chart.internal.getBoxplotData(chart.data("data1")[0].values[0]).max).to.be.equal(90);
+		expect(chart.internal.scale.y.domain()[1]).to.be.above(90);
+	});
+
 	describe("canvas", () => {
 		let container;
 		let c;
@@ -162,6 +173,22 @@ describe("SHAPE BOXPLOT", () => {
 			expect(strokeRect.mock.calls.length).to.be.at.least(2);
 
 			[warn, fillRect, strokeRect].forEach(v => v.mockRestore());
+		});
+
+		it("parses again the value changed in place on load()", () => {
+			const row = [1, 3, 5, 7, 9];
+
+			c = generate({
+				data: {columns: [["data1", row]], type: canvasBoxplot()},
+				transition: {duration: 0}
+			});
+			row[4] = 90;
+			c.load({columns: [["data1", row]]});
+
+			const $$ = c.internal;
+
+			expect($$.getBoxplotData($$.data.targets[0].values[0]).max).to.be.equal(90);
+			expect($$.scale.y.domain()[1]).to.be.above(90);
 		});
 
 		it("draws the outliers and the mean on canvas", () => {
