@@ -24,7 +24,7 @@ export default {
 	 * - **Available type values:**
 	 *   - `bar`: render the measure as a solid bar growing from the baseline.
 	 *   - `dot`: render the measure as a dot marker positioned at the measure value.
-	 * @property {number} [bullet.marker.size=0] Set the dot radius (in px) used when `bullet.type="dot"`. When `0`, the radius is derived from the bullet thickness.
+	 * @property {number} [bullet.marker.size=0] Set the dot radius (in px) used when `bullet.type="dot"`. When `0`, the radius is derived from the bullet thickness, 10px at most.
 	 * @property {Array|function|object} [bullet.ranges] Set the qualitative range band thresholds.<br>
 	 *  - Can be given as:
 	 *    - `Array`: shared ascending thresholds applied to every bullet (e.g. `[50, 75, 90]`).

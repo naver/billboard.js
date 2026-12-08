@@ -257,6 +257,46 @@ describe("SHAPE BULLET", () => {
 			expect((t.left + t.right) / 2).to.be.closeTo((m.left + m.right) / 2, 2);
 		});
 
+		it("should keep the label of a rotated bar at the top of the scale inside the chart", () => {
+			make({data: {columns: [["data1", 100]], type: "bullet", labels: true}, bullet: {rotated: true}});
+
+			const svg = chart.$.svg.node().getBoundingClientRect();
+
+			expect(text().getBoundingClientRect().top).to.be.at.least(svg.top);
+		});
+
+		[false, true].forEach(rotated => {
+			it(`should keep the dot and the label at the end of the scale inside the chart (rotated: ${rotated})`, () => {
+				make({
+					data: {columns: [["data1", 100]], type: "bullet", labels: true},
+					bullet: {rotated, type: "dot"}
+				});
+
+				const svg = chart.$.svg.node().getBoundingClientRect();
+				const dot = chart.$.svg.select("circle").node().getBoundingClientRect();
+				const t = text().getBoundingClientRect();
+
+				[dot, t].forEach(r => {
+					expect(r.top).to.be.at.least(svg.top);
+					expect(r.left).to.be.at.least(svg.left);
+					expect(r.right).to.be.at.most(svg.right);
+				});
+			});
+		});
+
+		it("should keep the title width of the last titles only in the cache", () => {
+			make({
+				data: {columns: [["data1", 50]], type: "bullet"},
+				bullet: {title: {show: true, text: (id, value) => `${id} ${value}`}}
+			});
+
+			[60, 70, 80].forEach(v => chart.load({columns: [["data1", v]]}));
+
+			const keys = chart.internal.cache.getKeys().filter(k => k.startsWith("bullet-title-"));
+
+			expect(keys.length).to.be.equal(1);
+		});
+
 		it("should center the label on the measure with data.labels.centered", () => {
 			make({data: {columns, type: "bullet", labels: {centered: true}}});
 

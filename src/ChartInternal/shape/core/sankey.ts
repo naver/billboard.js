@@ -715,7 +715,7 @@ export default {
 	/**
 	 * Check whether a node or a link is defocused by focus(), defocus() or a legend hover.
 	 * A link follows its source series. A target only node has no series, so it is defocused
-	 * when all the links coming to it are.
+	 * when all the links coming to it are, unless it is focused itself.
 	 * @param {object} d Node or link
 	 * @returns {boolean} Whether it is defocused
 	 * @private
@@ -733,6 +733,7 @@ export default {
 		}
 
 		return ids.has(d.id) || (
+			!$$.state.focusedTargetIds?.has(d.id) &&
 			d.targetLinks.length > 0 &&
 			!$$.data.targets.some(t => t.id === d.id) &&
 			d.targetLinks.every(link => ids.has(link.source.id))
