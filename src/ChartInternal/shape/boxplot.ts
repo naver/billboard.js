@@ -67,6 +67,7 @@ export default {
 		enter.append("path").attr("class", $BOXPLOT.boxplotWhisker);
 		enter.append("path").attr("class", $BOXPLOT.boxplotBox);
 		enter.append("path").attr("class", $BOXPLOT.boxplotMedian);
+		enter.append("path").attr("class", $BOXPLOT.boxplotPercentile);
 
 		$el.boxplot = boxplot.merge(enter)
 			.attr("class", d => $$.generateClass($BOXPLOT.boxplot, d.index).trim())
@@ -106,11 +107,15 @@ export default {
 			}
 
 			const {config} = $$;
-			const [[x0, q1], [x1, q3], [xc, min, max], [median], outliers, mean] = points;
+			const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] =
+				points;
 			const cap = (x1 - x0) * config.boxplot_whisker_width / 2;
 			const capPath = cap > 0 ?
-				`M${P(xc - cap, max)}L${P(xc + cap, max)}M${P(xc - cap, min)}L${P(xc + cap, min)}` :
+				`M${P(xc - cap, upper)}L${P(xc + cap, upper)}M${P(xc - cap, min)}L${
+					P(xc + cap, min)
+				}` :
 				"";
+			const tick = (x1 - x0) * config.boxplot_percentile_width / 2;
 
 			g.select(`.${$BOXPLOT.boxplotBox}`)
 				.attr("d", `M${P(x0, q1)}L${P(x1, q1)}L${P(x1, q3)}L${P(x0, q3)}z`)
@@ -120,7 +125,13 @@ export default {
 				.attr("d", `M${P(x0, median)}L${P(x1, median)}`);
 
 			g.select(`.${$BOXPLOT.boxplotWhisker}`)
-				.attr("d", `M${P(xc, max)}L${P(xc, q3)}M${P(xc, q1)}L${P(xc, min)}${capPath}`);
+				.attr("d", `M${P(xc, upper)}L${P(xc, q3)}M${P(xc, q1)}L${P(xc, min)}${capPath}`);
+
+			g.select(`.${$BOXPLOT.boxplotPercentile}`)
+				.attr("d",
+					percentile.length && tick > 0 ?
+						`M${P(xc - tick, percentile[0])}L${P(xc + tick, percentile[0])}` :
+						null);
 
 			// the outliers and the mean: elements are added and removed by their number
 			const el = d3Select(g.node());

@@ -108,6 +108,17 @@ describe("SHAPE BOXPLOT", () => {
 		expect(box[2] - box[0]).to.be.closeTo(20, 0.01);
 	});
 
+	it("parses again the value changed in place on load()", () => {
+		const row = [1, 3, 5, 7, 9];
+
+		chart = util.generate({data: {columns: [["data1", row]], type: "boxplot"}, transition: {duration: 0}});
+		row[4] = 90;
+		chart.load({columns: [["data1", row]]});
+
+		expect(chart.internal.getBoxplotData(chart.data("data1")[0].values[0]).max).to.be.equal(90);
+		expect(chart.internal.scale.y.domain()[1]).to.be.above(90);
+	});
+
 	describe("canvas", () => {
 		let container;
 		let c;
@@ -164,6 +175,22 @@ describe("SHAPE BOXPLOT", () => {
 			[warn, fillRect, strokeRect].forEach(v => v.mockRestore());
 		});
 
+		it("parses again the value changed in place on load()", () => {
+			const row = [1, 3, 5, 7, 9];
+
+			c = generate({
+				data: {columns: [["data1", row]], type: canvasBoxplot()},
+				transition: {duration: 0}
+			});
+			row[4] = 90;
+			c.load({columns: [["data1", row]]});
+
+			const $$ = c.internal;
+
+			expect($$.getBoxplotData($$.data.targets[0].values[0]).max).to.be.equal(90);
+			expect($$.scale.y.domain()[1]).to.be.above(90);
+		});
+
 		it("draws the outliers and the mean on canvas", () => {
 			const arc = vi.spyOn(CanvasRenderingContext2D.prototype, "arc");
 			const fill = vi.spyOn(CanvasRenderingContext2D.prototype, "fill");
@@ -181,6 +208,62 @@ describe("SHAPE BOXPLOT", () => {
 			expect(fill.mock.calls.length).to.be.at.least(1);
 
 			[arc, fill].forEach(v => v.mockRestore());
+		});
+
+		it("draws the tick of the 95th percentile on canvas, and ends the whisker at it when the max is hidden", () => {
+			const columns = [["data1",
+				{min: 1, p25: 3, median: 5, p75: 7, p95: 8, max: 20},
+				{min: 2, p25: 4, median: 6, p75: 8, p95: 10, max: 22}
+			]];
+			const lines = (options = {}) => {
+				const lineTo = vi.spyOn(CanvasRenderingContext2D.prototype, "lineTo");
+
+				c = generate({data: {columns, type: canvasBoxplot()}, ...options});
+
+				const count = lineTo.mock.calls.length;
+
+				lineTo.mockRestore();
+				c.destroy();
+				container.remove();
+				c = null;
+
+				return count;
+			};
+
+			// one line more for each value with the tick
+			expect(lines() - lines({boxplot: {percentile: {show: false}}})).to.be.equal(2);
+
+			c = generate({data: {columns, type: canvasBoxplot()}, boxplot: {max: {show: false}}});
+
+			const $$ = c.internal;
+
+			expect($$.getBoxplotData($$.data.targets[0].values[0]).max).to.be.undefined;
+			expect($$.scale.y.domain()[1]).to.be.below(20);
+
+			// the whisker ends at the 95th percentile, whether its tick is shown or not: every line
+			// the tick makes is at the end of the whisker when the tick is hidden
+			const ys = (options = {}) => {
+				const moveTo = vi.spyOn(CanvasRenderingContext2D.prototype, "moveTo");
+				const lineTo = vi.spyOn(CanvasRenderingContext2D.prototype, "lineTo");
+
+				c.destroy();
+				container.remove();
+				c = generate({
+					data: {columns, type: canvasBoxplot()},
+					boxplot: {max: {show: false}, ...options}
+				});
+
+				const y = new Set(
+					[...moveTo.mock.calls, ...lineTo.mock.calls].map(([, v]) => Math.round(v))
+				);
+
+				[moveTo, lineTo].forEach(v => v.mockRestore());
+
+				return y;
+			};
+			const hidden = ys({percentile: {show: false}});
+
+			expect([...ys()].filter(v => !hidden.has(v))).to.be.empty;
 		});
 
 		[false, true].forEach(rotated => {

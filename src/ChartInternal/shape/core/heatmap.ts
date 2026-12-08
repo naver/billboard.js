@@ -204,21 +204,14 @@ function _getColorScale(domain: [number, number]): (value: number) => string | u
 
 /**
  * Get the text color to read on the color: black on a light one, white on a dark one.
- * @param {string} color Color in the rgb() or the hex form
+ * @param {string} color Any CSS color (hex, rgb(), or a name). Black text for one that can't be parsed.
  * @returns {string} Text color
  * @private
  */
 function _getContrastColor(color: string): string {
-	const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(color);
-	let rgb: number[] = [0, 0, 0];
-
-	if (m) {
-		rgb = [+m[1], +m[2], +m[3]];
-	} else if (/^#[0-9a-f]{6}$/i.test(color)) {
-		rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
-	} else if (/^#[0-9a-f]{3}$/i.test(color)) {
-		rgb = [1, 2, 3].map(i => parseInt(color[i] + color[i], 16));
-	}
+	// the interpolation of a color with itself gives it as rgb(r, g, b), for every form of color
+	const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(d3InterpolateRgb(color, color)(0));
+	const rgb = m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
 
 	// perceived brightness
 	return (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 > 140 ? "#000" : "#fff";

@@ -559,6 +559,12 @@ describe("SHAPE SANKEY", () => {
 			expect(defocused(".bb-sankey-node").map(d => d.id).sort())
 				.to.be.deep.equal(["B", "C", "D", "E"]);
 
+			// a target only node is not defocused when it is the focused one
+			chart.focus("D");
+
+			expect(defocused(".bb-sankey-node").map(d => d.id).sort())
+				.to.be.deep.equal(["A", "B", "C", "E"]);
+
 			chart.revert();
 
 			expect(defocused(".bb-sankey-node, .bb-sankey-link").length).to.be.equal(0);
