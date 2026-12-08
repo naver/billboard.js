@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261127004604
+ * @version 4.1.5-nightly-20261208004412
  */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -4171,6 +4171,9 @@ const boxplotTheme = {
       "stroke-width"
     ]);
     const mean = probeIn("bb-chart-boxplot", "path", "bb-boxplot-mean", ["fill"]);
+    const percentile = probeIn("bb-chart-boxplot", "path", "bb-boxplot-percentile", [
+      "stroke-width"
+    ]);
     return {
       stroke: toColor(box.stroke, "#000"),
       boxLineWidth: toNumber(box["stroke-width"], 1),
@@ -4178,7 +4181,8 @@ const boxplotTheme = {
       whiskerLineWidth: toNumber(whisker["stroke-width"], 1),
       medianLineWidth: toNumber(median["stroke-width"], 2),
       outlierLineWidth: toNumber(outlier["stroke-width"], 1),
-      meanFill: toColor(mean.fill, "#fff")
+      meanFill: toColor(mean.fill, "#fff"),
+      percentileLineWidth: toNumber(percentile["stroke-width"], 2)
     };
   },
   selectors: {
@@ -4198,6 +4202,9 @@ const boxplotTheme = {
     }),
     ".bb-boxplot-mean": (style, { readColorValue }) => ({
       meanFill: readColorValue(style, "fill")
+    }),
+    ".bb-boxplot-percentile": (style, { readNumberValue }) => ({
+      percentileLineWidth: readNumberValue(style, "stroke-width")
     })
   }
 };
@@ -4206,21 +4213,23 @@ function getGeometry($$, getPoints, d, i) {
   if (!points) {
     return null;
   }
-  const [[x0, q1], [x1, q3], [xc, min, max], [median], outliers, mean] = points;
+  const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] = points;
   const R = (x, y) => getRenderPoint($$, [x, y]);
   const cap = (x1 - x0) * $$.config.boxplot_whisker_width / 2;
+  const tick = (x1 - x0) * $$.config.boxplot_percentile_width / 2;
   const m = $$.config.boxplot_mean_r;
   return {
     box: getRenderRect($$, [[x0, q1], [x1, q3]]),
     median: [R(x0, median), R(x1, median)],
     whisker: [
-      [R(xc, max), R(xc, q3)],
+      [R(xc, upper), R(xc, q3)],
       [R(xc, q1), R(xc, min)],
       ...cap > 0 ? [
-        [R(xc - cap, max), R(xc + cap, max)],
+        [R(xc - cap, upper), R(xc + cap, upper)],
         [R(xc - cap, min), R(xc + cap, min)]
       ] : []
     ],
+    percentile: tick > 0 ? percentile.map((v) => [R(xc - tick, v), R(xc + tick, v)]) : [],
     outliers: outliers.map((v) => R(xc, v)),
     mean: mean.map((v) => [R(xc - m, v), R(xc, v - m), R(xc + m, v), R(xc, v + m)])
   };
@@ -4276,6 +4285,11 @@ function getGeometry($$, getPoints, d, i) {
             stroke,
             alpha
           });
+          geometry.percentile.length && boxplot.percentileLineWidth > 0 && painter.strokePath(() => {
+            geometry.percentile.forEach(
+              ([p, q]) => painter.traceLine(p[0], p[1], q[0], q[1])
+            );
+          }, { lineWidth: boxplot.percentileLineWidth, stroke, alpha });
           geometry.outliers.length && painter.strokePath(() => {
             geometry.outliers.forEach(([x, y]) => {
               ctx.moveTo(x + r, y);
@@ -10778,6 +10792,18 @@ const $ZOOM = {
    * data: {
    *   columns: [
    *      ["data1", [3, 5, 6, 7, 7, 8, 9, 12, 30], [2, 4, 4, 5, 6, 8, 20]]
+   *   ],
+   *   type: "boxplot"
+   * }
+   *
+   * // for 'boxplot' type, the pre-computed values as an object: {min, p25, median, p75, p95, max, mean, outliers}
+   * // ('q1' and 'q3' are the aliases of 'p25' and 'p75', 'p95', 'mean' and 'outliers' are optional)
+   * data: {
+   *   columns: [
+   *      ["data1",
+   *          {min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+   *          {min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35, mean: 20, outliers: [61]}
+   *      ]
    *   ],
    *   type: "boxplot"
    * }
@@ -23522,9 +23548,9 @@ const tooltip_tooltip = {
    *    | Key | Type | Description |
    *    | --- | --- | --- |
    *    | index | Number | Determine focus by index |
-   *    | x | Number &vert; Date | Determine focus by x Axis index |
+   *    | x | Number &vert; String &vert; Date | Determine focus by x Axis index, or by the name of the column for a type that names its columns (heatmap) |
    *    | mouse | Array | Determine x and y coordinate value relative the targeted '.bb-event-rect' x Axis.<br>It should be used along with `data`, `index` or `x` value. The default value is set as `[0,0]` |
-   *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
+   *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; string &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
    *
    * @example
    *  // show the 2nd x Axis coordinate tooltip
@@ -23574,7 +23600,7 @@ const tooltip_tooltip = {
    *  });
    */
   show: function(args) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w;
     const $$ = this.internal;
     const {
       $el,
@@ -23596,7 +23622,7 @@ const tooltip_tooltip = {
       if ((customType || hasTreemap) && data.id) {
         if (!isCanvasMode) {
           const shape = `.${$SHAPE.shape}`;
-          const at = (_i = (_e = args.index) != null ? _e : data.index) != null ? _i : isDefined(args.x) ? (_h = (_g = (_f = $$.customTypeHooks) == null ? void 0 : _f.tooltipTarget) == null ? void 0 : _g.call(_f, $$, args).data[0]) == null ? void 0 : _h.index : void 0;
+          const at = (_j = (_e = args.index) != null ? _e : data.index) != null ? _j : isDefined((_f = args.x) != null ? _f : data.x) ? (_i = (_h = (_g = $$.customTypeHooks) == null ? void 0 : _g.tooltipTarget) == null ? void 0 : _h.call(_g, $$, args).data[0]) == null ? void 0 : _i.index : void 0;
           const byIndex = isDefined(at) ? $el.main.select(
             $$.selectorTarget(data.id, void 0, `${shape}${shape}-${at}`)
           ) : null;
@@ -23608,7 +23634,7 @@ const tooltip_tooltip = {
         if (!config.tooltip_grouped) {
           mouse = [0, y];
         }
-        index = (_k = data.index) != null ? _k : $$.hasArcType() && data.id ? (_j = $$.getArcElementByIdOrIndex(data.id)) == null ? void 0 : _j.datum().index : $$.getIndexByX(data.x);
+        index = (_l = data.index) != null ? _l : $$.hasArcType() && data.id ? (_k = $$.getArcElementByIdOrIndex(data.id)) == null ? void 0 : _k.datum().index : $$.getIndexByX(data.x);
       }
     } else if (isDefined(args.x)) {
       index = $$.getIndexByX(args.x);
@@ -23616,13 +23642,13 @@ const tooltip_tooltip = {
       index = args.index;
     }
     if ($$.state.isCanvasMode) {
-      const targets = ((_l = $$.filterTargetsToShow) == null ? void 0 : _l.call($$)) || $$.data.targets;
-      const custom = customType ? (_n = (_m = $$.customTypeHooks) == null ? void 0 : _m.tooltipTarget) == null ? void 0 : _n.call(_m, $$, args) : null;
-      const selectedData = custom ? custom.data : ((_o = args.data) == null ? void 0 : _o.id) && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index != null ? index : args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
-      const canvas = (_q = (_p = $el.canvas) == null ? void 0 : _p.node) == null ? void 0 : _q.call(_p);
-      const shape = $$.state.canvasShape || ((_r = $$.getDrawShape) == null ? void 0 : _r.call($$));
+      const targets = ((_m = $$.filterTargetsToShow) == null ? void 0 : _m.call($$)) || $$.data.targets;
+      const custom = customType ? (_o = (_n = $$.customTypeHooks) == null ? void 0 : _n.tooltipTarget) == null ? void 0 : _o.call(_n, $$, args) : null;
+      const selectedData = custom ? custom.data : ((_p = args.data) == null ? void 0 : _p.id) && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index != null ? index : args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
+      const canvas = (_r = (_q = $el.canvas) == null ? void 0 : _q.node) == null ? void 0 : _r.call(_q);
+      const shape = $$.state.canvasShape || ((_s = $$.getDrawShape) == null ? void 0 : _s.call($$));
       const first = selectedData[0];
-      const point = mouse || (custom ? custom.point : first && ((_s = shape == null ? void 0 : shape.pos) == null ? void 0 : _s.cx) && ((_t = shape == null ? void 0 : shape.pos) == null ? void 0 : _t.cy) ? [
+      const point = mouse || (custom ? custom.point : first && ((_t = shape == null ? void 0 : shape.pos) == null ? void 0 : _t.cx) && ((_u = shape == null ? void 0 : shape.pos) == null ? void 0 : _u.cy) ? [
         $$.state.margin.left + shape.pos.cx(first),
         $$.state.margin.top + shape.pos.cy(first)
       ] : void 0);
@@ -23634,8 +23660,8 @@ const tooltip_tooltip = {
         $$.state.event = { clientX: rect.left + point[0], clientY: rect.top + point[1] };
       }
       $$.state.canvasFocusKey = selectedData.map((v) => `${v.id}:${v.index}`).join("|");
-      (_u = $$.renderCanvasFocus) == null ? void 0 : _u.call($$, selectedData, point);
-      (_v = $$.showTooltip) == null ? void 0 : _v.call($$, selectedData, canvas);
+      (_v = $$.renderCanvasFocus) == null ? void 0 : _v.call($$, selectedData, point);
+      (_w = $$.showTooltip) == null ? void 0 : _w.call($$, selectedData, canvas);
       return;
     }
     (inputType === "mouse" ? ["mouseover", "mousemove"] : ["touchstart"]).forEach((eventName) => {
@@ -33851,10 +33877,30 @@ const $BOXPLOT = {
   boxplotMean: "bb-boxplot-mean",
   boxplotMedian: "bb-boxplot-median",
   boxplotOutlier: "bb-boxplot-outlier",
+  boxplotPercentile: "bb-boxplot-percentile",
   boxplotWhisker: "bb-boxplot-whisker",
   chartBoxplot: "bb-chart-boxplot",
   chartBoxplots: "bb-chart-boxplots"
 };
+function fromObject(value, needMax) {
+  const { min, median, max, p95, mean, outliers } = value;
+  const isNum = (v) => isNumber(v) && isFinite(v);
+  const q1 = isNum(value.p25) ? value.p25 : value.q1;
+  const q3 = isNum(value.p75) ? value.p75 : value.q3;
+  if (![min, q1, median, q3].every(isNum) || needMax && !isNum(max)) {
+    return null;
+  }
+  return {
+    min,
+    q1,
+    median,
+    q3,
+    max: isNum(max) ? max : void 0,
+    p95: isNum(p95) ? p95 : void 0,
+    outliers: isArray(outliers) ? outliers.filter(isNum) : [],
+    mean: isNum(mean) ? mean : void 0
+  };
+}
 function quantile(sorted, p) {
   const pos = (sorted.length - 1) * p;
   const base = Math.floor(pos);
@@ -33892,24 +33938,31 @@ function fromSamples(samples, iqr) {
   },
   /**
    * Get boxplot data as object.
-   * The value is `[min, q1, median, q3, max, outliers?, mean?]`, or the samples when
-   * `boxplot.samples` is set.
-   * @param {object} param Data row
-   * @param {Array} param.value Data value
+   * The value is `[min, q1, median, q3, max, outliers?, mean?]`, the samples when
+   * `boxplot.samples` is set, or the object `{min, p25, median, p75, p95?, max, mean?, outliers?}`.
+   * @param {object} row Data row
+   * @param {Array|object} row.value Data value
    * @returns {object|null} Parsed value, null when the value isn't valid
    * @private
    */
-  getBoxplotData({ value }) {
+  getBoxplotData(row) {
     var _a;
-    if (!isArray(value)) {
+    const { value } = row;
+    if (!isArray(value) && !isObject(value)) {
       return null;
     }
     const { config } = this;
     const parsed = (_a = this.boxplotParsed) != null ? _a : this.boxplotParsed = /* @__PURE__ */ new WeakMap();
-    let data = parsed.get(value);
+    let data = parsed.get(row);
     if (data === void 0) {
-      const { boxplot_outlier_show: showOutlier, boxplot_mean_show: showMean } = config;
-      if (config.boxplot_samples) {
+      const {
+        boxplot_outlier_show: showOutlier,
+        boxplot_mean_show: showMean,
+        boxplot_max_show: showMax
+      } = config;
+      if (!isArray(value)) {
+        data = fromObject(value, showMax);
+      } else if (config.boxplot_samples) {
         data = fromSamples(value, config.boxplot_whisker_iqr);
       } else if (value.length >= 5 && value.slice(0, 5).every(isNumber)) {
         const [min, q1, median, q3, max, outliers, mean] = value;
@@ -33928,8 +33981,9 @@ function fromSamples(samples, iqr) {
       if (data) {
         !showOutlier && (data.outliers = []);
         !showMean && (data.mean = void 0);
+        !showMax && (data.max = void 0);
       }
-      parsed.set(value, data);
+      parsed.set(row, data);
     }
     return data;
   },
@@ -33941,7 +33995,17 @@ function fromSamples(samples, iqr) {
    */
   getBoxplotDomainValues(row) {
     const data = this.getBoxplotData(row);
-    return data ? [data.min, data.max, ...data.outliers] : [];
+    return data ? [data.min, data.q3, data.max, data.p95, ...data.outliers].filter(isNumber) : [];
+  },
+  /**
+   * Get the value the upper whisker reaches: the max, or the 95th percentile or q3 when the max is hidden
+   * @param {object} data Parsed value
+   * @returns {number}
+   * @private
+   */
+  getBoxplotUpperWhisker(data) {
+    var _a, _b;
+    return (_b = (_a = data.max) != null ? _a : data.p95) != null ? _b : data.q3;
   },
   /**
    * Generate shape drawing points
@@ -33975,10 +34039,11 @@ function fromSamples(samples, iqr) {
       return [
         [x0, y(value.q1)],
         [x0 + width, y(value.q3)],
-        [x0 + width / 2, y(value.min), y(value.max)],
+        [x0 + width / 2, y(value.min), y($$.getBoxplotUpperWhisker(value))],
         [y(value.median)],
         value.outliers.map((v) => y(v)),
-        isNumber(value.mean) ? [y(value.mean)] : []
+        isNumber(value.mean) ? [y(value.mean)] : [],
+        isNumber(value.p95) && $$.config.boxplot_percentile_show ? [y(value.p95)] : []
       ];
     };
   },
@@ -33998,13 +34063,14 @@ function fromSamples(samples, iqr) {
     const f = (v) => format(v, ...param);
     const shown = value.outliers.slice(0, 5).map(f).join(", ");
     const rows = [
-      ["Max", f(value.max)],
+      ...isNumber(value.max) ? [["Max", f(value.max)]] : [],
+      ...isNumber(value.p95) && this.config.boxplot_percentile_show ? [[this.config.boxplot_percentile_label, f(value.p95)]] : [],
       ["Q3", f(value.q3)],
       ["Median", f(value.median)],
+      ...isNumber(value.mean) ? [["Mean", f(value.mean)]] : [],
       ["Q1", f(value.q1)],
       ["Min", f(value.min)]
     ];
-    isNumber(value.mean) && rows.splice(3, 0, ["Mean", f(value.mean)]);
     value.outliers.length && rows.push([
       "Outliers",
       shown + (value.outliers.length > 5 ? `, ... (${value.outliers.length})` : "")
@@ -34073,6 +34139,7 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
     enter.append("path").attr("class", $BOXPLOT.boxplotWhisker);
     enter.append("path").attr("class", $BOXPLOT.boxplotBox);
     enter.append("path").attr("class", $BOXPLOT.boxplotMedian);
+    enter.append("path").attr("class", $BOXPLOT.boxplotPercentile);
     $el.boxplot = boxplot.merge(enter).attr("class", (d) => $$.generateClass($BOXPLOT.boxplot, d.index).trim()).style("opacity", $$.initialOpacity.bind($$));
   },
   /**
@@ -34101,12 +34168,17 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
         return;
       }
       const { config } = $$;
-      const [[x0, q1], [x1, q3], [xc, min, max], [median], outliers, mean] = points;
+      const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] = points;
       const cap = (x1 - x0) * config.boxplot_whisker_width / 2;
-      const capPath = cap > 0 ? `M${P(xc - cap, max)}L${P(xc + cap, max)}M${P(xc - cap, min)}L${P(xc + cap, min)}` : "";
+      const capPath = cap > 0 ? `M${P(xc - cap, upper)}L${P(xc + cap, upper)}M${P(xc - cap, min)}L${P(xc + cap, min)}` : "";
+      const tick = (x1 - x0) * config.boxplot_percentile_width / 2;
       g.select(`.${$BOXPLOT.boxplotBox}`).attr("d", `M${P(x0, q1)}L${P(x1, q1)}L${P(x1, q3)}L${P(x0, q3)}z`).style("fill", $$.color(d));
       g.select(`.${$BOXPLOT.boxplotMedian}`).attr("d", `M${P(x0, median)}L${P(x1, median)}`);
-      g.select(`.${$BOXPLOT.boxplotWhisker}`).attr("d", `M${P(xc, max)}L${P(xc, q3)}M${P(xc, q1)}L${P(xc, min)}${capPath}`);
+      g.select(`.${$BOXPLOT.boxplotWhisker}`).attr("d", `M${P(xc, upper)}L${P(xc, q3)}M${P(xc, q1)}L${P(xc, min)}${capPath}`);
+      g.select(`.${$BOXPLOT.boxplotPercentile}`).attr(
+        "d",
+        percentile.length && tick > 0 ? `M${P(xc - tick, percentile[0])}L${P(xc + tick, percentile[0])}` : null
+      );
       const el = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(g.node());
       const r = config.boxplot_outlier_r;
       const m = config.boxplot_mean_r;
@@ -34146,13 +34218,17 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
    * - **NOTE:**
    *   - Each data value is the five-number summary: `[min, q1, median, q3, max]`. The list can have
    *     the outliers (array) and the mean (number) after them: `[min, q1, median, q3, max, [outliers], mean]`.
+   *   - Each data value can be an object of the pre-computed values instead:
+   *     `{min, p25, median, p75, p95, max, mean, outliers}`. `q1` and `q3` are the aliases of `p25` and `p75`.
+   *     `min`, `p25`, `median` and `p75` are required, and `max` is required unless `boxplot.max.show` is false.
+   *     `p95` is drawn as a tick across the upper whisker. The object form is not affected by `boxplot.samples`.
    *   - When `boxplot.samples` is set, each data value is the list of the samples instead, and the
    *     chart calculates the quartiles (linear interpolation, the default method of Plotly), the whiskers,
    *     the outliers and the mean from it.
    *   - The color of the box is the color of the data (`data.colors`, `color.pattern`). The stroke and
    *     the opacity of the parts are set by CSS (`.bb-boxplot-box`, `.bb-boxplot-median`, `.bb-boxplot-whisker`,
-   *     `.bb-boxplot-outlier`, `.bb-boxplot-mean`), or by the canvas theme when the chart is rendered on canvas.
-   *   - The data labels, the subchart and the object form of the value are not supported.
+   *     `.bb-boxplot-outlier`, `.bb-boxplot-mean`, `.bb-boxplot-percentile`), or by the canvas theme when the chart is rendered on canvas.
+   *   - The data labels and the subchart are not supported.
    * @name boxplot
    * @memberof Options
    * @type {object}
@@ -34170,6 +34246,10 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
    * @property {number} [boxplot.outlier.r=3] Set the radius of the outliers.
    * @property {boolean} [boxplot.mean.show=false] Show the mean.
    * @property {number} [boxplot.mean.r=4] Set the size of the mean marker.
+   * @property {boolean} [boxplot.max.show=true] Show the max. When false, the upper whisker ends at the 95th percentile (or at q3 when there is no 95th percentile), and the max is left out of the tooltip and the domain of y. The whisker still ends at the 95th percentile when `boxplot.percentile.show` is false.
+   * @property {boolean} [boxplot.percentile.show=true] Show the tick and the tooltip row of the 95th percentile (`p95`) of the object form of the value. It doesn't change where the upper whisker ends.
+   * @property {number} [boxplot.percentile.width=0.5] Set the width of the tick of the 95th percentile, by the ratio of the width of the box.
+   * @property {string} [boxplot.percentile.label="95th"] Set the name of the 95th percentile in the tooltip.
    * @see [Demo](https://naver.github.io/billboard.js/demo/#Chart.BoxplotChart)
    * @example
    *  data: {
@@ -34178,7 +34258,10 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
    *          ["data1", [1, 3, 5, 7, 9], [2, 4, 6, 8, 10]],
    *
    *          // with the outliers and the mean: min, q1, median, q3, max, [outliers], mean
-   *          ["data2", [1, 3, 5, 7, 9, [14, 15], 5.5], [2, 4, 6, 8, 10, [], 6.1]]
+   *          ["data2", [1, 3, 5, 7, 9, [14, 15], 5.5], [2, 4, 6, 8, 10, [], 6.1]],
+   *
+   *          // the pre-computed values, with the 95th percentile
+   *          ["data3", {min: 1, p25: 3, median: 5, p75: 7, p95: 8.5, max: 9}]
    *      ],
    *      type: "boxplot"
    *  },
@@ -34214,6 +34297,16 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
    *      mean: {
    *          show: false,
    *          r: 4
+   *      },
+   *
+   *      // hide the max: the upper whisker ends at the 95th percentile
+   *      max: {
+   *          show: false
+   *      },
+   *      percentile: {
+   *          show: true,
+   *          width: 0.5,
+   *          label: "95th"
    *      }
    *  }
    */
@@ -34226,7 +34319,11 @@ var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(
   boxplot_outlier_show: true,
   boxplot_outlier_r: 3,
   boxplot_mean_show: false,
-  boxplot_mean_r: 4
+  boxplot_mean_r: 4,
+  boxplot_max_show: true,
+  boxplot_percentile_show: true,
+  boxplot_percentile_width: 0.5,
+  boxplot_percentile_label: "95th"
 });
 
 ;// ./src/config/resolver/shape/boxplot.ts
@@ -34395,6 +34492,7 @@ const $BULLET = {
   bulletTitle: "bb-bullet-title"
 };
 const AXIS_EDGE = 16;
+const MAX_DOT_RADIUS = 10;
 const isValid = (v) => Number.isFinite(v);
 const own = (obj, key) => obj && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : void 0;
 function _getExtent(values) {
@@ -34442,6 +34540,8 @@ function _getTitleSize(rows) {
     text.remove();
   }
   if (width) {
+    $$.bulletTitleKey && $$.bulletTitleKey !== key && cache.remove($$.bulletTitleKey);
+    $$.bulletTitleKey = key;
     cache.add(key, width);
   } else {
     width = titles.reduce((n, v) => Math.max(n, v.length), 0) * 6.5;
@@ -34457,17 +34557,18 @@ function _getArea(rows) {
   const surfaceHeight = isCanvasMode ? $$.getCanvasSurfaceHeight() : height;
   const edge = config.bullet_axis_show && !config.bullet_rotated ? AXIS_EDGE : 0;
   const legendRight = config.legend_show && isLegendRight ? $$.getLegendWidth() + (((_a = config.padding) == null ? void 0 : _a.mode) === "fit" ? 0 : 20) : 0;
-  const hasLabel = !config.bullet_rotated && config.bullet_label_show && $$.hasDataLabel();
-  const list = hasLabel || config.bullet_title_show ? rows != null ? rows : $$.getBulletData() : [];
-  const labelRoom = hasLabel && list.some((d) => d.domainMax <= 0 || d.value >= d.domainMax) ? 14 : 0;
+  const hasLabel = config.bullet_label_show && $$.hasDataLabel();
+  const isDot = config.bullet_type === "dot";
+  const list = hasLabel || isDot || config.bullet_title_show ? rows != null ? rows : $$.getBulletData() : [];
+  const labelRoom = (hasLabel || isDot) && list.some((d) => d.domainMax <= 0 || d.value >= d.domainMax) ? (hasLabel ? config.bullet_rotated ? 18 : 14 : 0) + (isDot ? config.bullet_marker_size || MAX_DOT_RADIUS : 0) : 0;
   const titleSize = config.bullet_title_show ? _getTitleSize.call($$, list) : 0;
   const titleWidth = config.bullet_rotated ? 0 : titleSize;
   const titleHeight = config.bullet_rotated ? titleSize : 0;
-  const top = padding.top + (isCanvasMode ? ((_b = $$.getCanvasTitleDescent) == null ? void 0 : _b.call($$)) || 0 : 0);
+  const top = padding.top + (isCanvasMode ? ((_b = $$.getCanvasTitleDescent) == null ? void 0 : _b.call($$)) || 0 : 0) + (config.bullet_rotated ? labelRoom : 0);
   return {
     width: Math.max(
       0,
-      width - padding.left - padding.right - edge * 2 - labelRoom - titleWidth - legendRight
+      width - padding.left - padding.right - edge * 2 - (config.bullet_rotated ? 0 : labelRoom) - titleWidth - legendRight
     ),
     height: Math.max(0, surfaceHeight - legendHeight - top - padding.bottom - titleHeight),
     left: padding.left + edge + titleWidth,
@@ -34578,7 +34679,7 @@ function _getRowGeometry(d, layout) {
     });
   });
   const isDot = config.bullet_type === "dot";
-  const markerSize = config.bullet_marker_size || measureThickness / 2;
+  const markerSize = config.bullet_marker_size || Math.min(measureThickness / 2, MAX_DOT_RADIUS);
   const len = pos(d.value);
   const isNegative = d.value < 0;
   let measure;
@@ -35042,7 +35143,7 @@ function _drawRow(g, d, layout, withTransition) {
    * - **Available type values:**
    *   - `bar`: render the measure as a solid bar growing from the baseline.
    *   - `dot`: render the measure as a dot marker positioned at the measure value.
-   * @property {number} [bullet.marker.size=0] Set the dot radius (in px) used when `bullet.type="dot"`. When `0`, the radius is derived from the bullet thickness.
+   * @property {number} [bullet.marker.size=0] Set the dot radius (in px) used when `bullet.type="dot"`. When `0`, the radius is derived from the bullet thickness, 10px at most.
    * @property {Array|function|object} [bullet.ranges] Set the qualitative range band thresholds.<br>
    *  - Can be given as:
    *    - `Array`: shared ascending thresholds applied to every bullet (e.g. `[50, 75, 90]`).
@@ -37696,15 +37797,8 @@ function _getColorScale(domain) {
   return (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().domain(range.map((_, i) => min + (max - min) * i / last)).range(range).interpolate(external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateRgb).clamp(true);
 }
 function _getContrastColor(color) {
-  const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(color);
-  let rgb = [0, 0, 0];
-  if (m) {
-    rgb = [+m[1], +m[2], +m[3]];
-  } else if (/^#[0-9a-f]{6}$/i.test(color)) {
-    rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
-  } else if (/^#[0-9a-f]{3}$/i.test(color)) {
-    rgb = [1, 2, 3].map((i) => parseInt(color[i] + color[i], 16));
-  }
+  const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec((0,external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateRgb)(color, color)(0));
+  const rgb = m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
   return (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1e3 > 140 ? "#000" : "#fff";
 }
 function _getNames(names, step, size, gap = 4) {
@@ -39609,12 +39703,13 @@ const sankey_customTypeHooks = {
   /**
    * Check whether a node or a link is defocused by focus(), defocus() or a legend hover.
    * A link follows its source series. A target only node has no series, so it is defocused
-   * when all the links coming to it are.
+   * when all the links coming to it are, unless it is focused itself.
    * @param {object} d Node or link
    * @returns {boolean} Whether it is defocused
    * @private
    */
   isSankeyDefocused(d) {
+    var _a;
     const $$ = this;
     const ids = $$.state.defocusedTargetIds;
     if (!(ids == null ? void 0 : ids.size)) {
@@ -39623,7 +39718,7 @@ const sankey_customTypeHooks = {
     if ("source" in d) {
       return ids.has(d.source.id);
     }
-    return ids.has(d.id) || d.targetLinks.length > 0 && !$$.data.targets.some((t) => t.id === d.id) && d.targetLinks.every((link) => ids.has(link.source.id));
+    return ids.has(d.id) || !((_a = $$.state.focusedTargetIds) == null ? void 0 : _a.has(d.id)) && d.targetLinks.length > 0 && !$$.data.targets.some((t) => t.id === d.id) && d.targetLinks.every((link) => ids.has(link.source.id));
   },
   /**
    * Get the data of a node, for the tooltip and the events.
@@ -39834,13 +39929,14 @@ var sankey_spreadProps = (a, b) => sankey_defProps(a, sankey_getOwnPropDescs(b))
    * - **NOTE:** The links can't make a cycle (A → B → A). When they do, an error is logged and nothing is drawn.
    * - **NOTE:** `data.x` is required. Without it, the target nodes are named by their indexes.
    * - **NOTE:** The legend shows the source nodes only. A node that is only a target can't be toggled from the legend.
+   * - **NOTE:** When the plot is narrower than the number of the steps of the flow times `sankey.node.width` (for example 60px for 3 steps with the default width, along the height when rotated), the nodes overlap. The links are still drawn, but on canvas the hover, the click and the tooltip of a link don't work.
    *
    * The interactions:
    * - [data.onover](#.data․onover), [data.onout](#.data․onout) and [data.onclick](#.data․onclick) are called with the data of a node `{id, index, value, name}`,
    *  or of a link `{id, x, index, value, name, source, target}`, where `id` is the source node, `x` the target node and `name` is "source → target".
    * - `.hide(id)` removes the node and all the links of it, the incoming links included.
    * - `.focus(id)` and the legend hover dim the other nodes and their links.
-   *  A node that is only a target is dimmed when all the links coming to it are.
+   *  A node that is only a target is dimmed when all the links coming to it are, unless it is the focused one.
    * @name sankey
    * @memberof Options
    * @type {object}
@@ -40355,7 +40451,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5-nightly-20261127004604",
+  version: "4.1.5-nightly-20261208004412",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:

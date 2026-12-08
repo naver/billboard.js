@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261127004604
+ * @version 4.1.5-nightly-20261208004412
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -250,7 +250,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.1.5-nightly-20261127004604");
+__publicField(Plugin, "version", "4.1.5-nightly-20261208004412");
 
 ;// ./src/Plugin/textoverlap/Options.ts
 class Options {
