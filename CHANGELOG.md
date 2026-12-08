@@ -1,3 +1,16 @@
+# [4.2.0-next.2](https://github.com/naver/billboard.js/compare/4.2.0-next.1...4.2.0-next.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **boxplot:** parse the value again when the data is loaded again ([e3aa4cb](https://github.com/naver/billboard.js/commit/e3aa4cb1c91c75dd496be1e1428ab149a27a6750)), closes [#4321](https://github.com/naver/billboard.js/issues/4321)
+* **bullet,heatmap,sankey:** fix the issues found in the review of the new chart types ([f8575cc](https://github.com/naver/billboard.js/commit/f8575cc9f739135ffaab6f33933c75efa6011f0b))
+
+
+### Features
+
+* **boxplot:** take the pre-computed values with the 95th percentile, and hide the max ([4e0f84b](https://github.com/naver/billboard.js/commit/4e0f84b3438041f95e6b7e4737358e9cfb4746b1)), closes [#4319](https://github.com/naver/billboard.js/issues/4319) [#4320](https://github.com/naver/billboard.js/issues/4320)
+
 # [4.2.0-next.1](https://github.com/naver/billboard.js/compare/4.1.5...4.2.0-next.1) (2026-11-26)
 
 
