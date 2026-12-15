@@ -139,7 +139,7 @@ export default {
 			$$.unbindAllEvents();
 
 			// clear timers && pending transition
-			svg?.select("*").interrupt();
+			svg?.selectAll("*").interrupt();
 			state.canvasFlowFrame !== null &&
 				window.cancelAnimationFrame?.(state.canvasFlowFrame);
 			state.canvasFlowFrame = null;
