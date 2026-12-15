@@ -5,6 +5,7 @@
 /* eslint-disable */
 import {beforeEach, beforeAll, describe, expect, it} from "vitest";
 import {select as d3Select} from "d3-selection";
+import {active as d3Active} from "d3-transition";
 import util from "../assets/util";
 import {$AXIS, $BAR, $GAUGE} from "../../src/config/classes";
 import bb from "../../src";
@@ -145,6 +146,24 @@ describe("API chart", () => {
 		it("should not throw error when already destroyed", () => {
 			chart.destroy();
 			chart.destroy();
+		});
+
+		it("should interrupt an active donut unload when destroyed", async () => {
+			chart = util.generate({
+				data: {
+					columns: [["data1", 50], ["data2", 20]],
+					type: "donut"
+				},
+				transition: {duration: 600}
+			});
+			const target = chart.internal.$el.svg.select(".bb-target-data1").node();
+
+			chart.unload({ids: ["data1"]});
+			await expect.poll(() => d3Active(target)).not.toBeNull();
+
+			chart.destroy();
+
+			expect(d3Active(target)).toBeNull();
 		});
 
 		it("events should be unbound on destroy", () => {
