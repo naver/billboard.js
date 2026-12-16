@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261208004412
+ * @version 4.1.5-nightly-20261216004430
  */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -168,19 +168,19 @@ __webpack_require__.d(__webpack_exports__, {
   "default": function() { return /* reexport */ bb; }
 });
 
-// NAMESPACE OBJECT (decoupled): ./src/config/resolver/interaction/index.ts
-var interaction_namespaceObject = {};
-__webpack_require__.r(interaction_namespaceObject);
-__webpack_require__.d(interaction_namespaceObject, {
+// NAMESPACE OBJECT: ./src/config/resolver/interaction/index.ts
+var resolver_interaction_namespaceObject = {};
+__webpack_require__.r(resolver_interaction_namespaceObject);
+__webpack_require__.d(resolver_interaction_namespaceObject, {
   selection: function() { return selectionModule; },
   subchart: function() { return subchartModule; },
   zoom: function() { return zoomModule; }
 });
 
-// NAMESPACE OBJECT (decoupled): ./src/config/resolver/shape/index.ts
-var shape_namespaceObject = {};
-__webpack_require__.r(shape_namespaceObject);
-__webpack_require__.d(shape_namespaceObject, {
+// NAMESPACE OBJECT: ./src/config/resolver/shape/index.ts
+var resolver_shape_namespaceObject = {};
+__webpack_require__.r(resolver_shape_namespaceObject);
+__webpack_require__.d(resolver_shape_namespaceObject, {
   area: function() { return area_area; },
   areaLineRange: function() { return areaLineRange; },
   areaSpline: function() { return areaSpline; },
@@ -1099,7 +1099,7 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
   });
   return map;
 }
-
+;
 
 ;// ./src/ChartInternal/shape/core/dataRegion.ts
 
@@ -14316,7 +14316,7 @@ function brushEmpty(ctx) {
   }
   return true;
 }
-
+;
 
 ;// ./src/ChartInternal/internals/domain.ts
 
@@ -16508,7 +16508,7 @@ function batchGetBBox(elements) {
     (element) => getBBox(element, true)
   );
 }
-
+;
 
 ;// ./src/ChartInternal/internals/text.ts
 
@@ -36058,7 +36058,7 @@ function redrawArcLabelLines(duration) {
     }
   });
 }
-
+;
 
 ;// ./src/ChartInternal/shape/arc.ts
 var arc_defProp = Object.defineProperty;
@@ -40451,7 +40451,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5-nightly-20261208004412",
+  version: "4.1.5-nightly-20261216004430",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
@@ -40668,8 +40668,8 @@ const bb = {
 
 
 
-Object.keys(shape_namespaceObject).forEach((v) => shape_namespaceObject[v]());
-Object.keys(interaction_namespaceObject).forEach((v) => interaction_namespaceObject[v]());
+Object.keys(resolver_shape_namespaceObject).forEach((v) => resolver_shape_namespaceObject[v]());
+Object.keys(resolver_interaction_namespaceObject).forEach((v) => resolver_interaction_namespaceObject[v]());
 exportApi();
 flow_flow();
 extend(ChartInternal.prototype, flow);

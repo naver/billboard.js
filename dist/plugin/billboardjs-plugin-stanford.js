@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261208004412
+ * @version 4.1.5-nightly-20261216004430
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -412,7 +412,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.1.5-nightly-20261208004412");
+__publicField(Plugin, "version", "4.1.5-nightly-20261216004430");
 
 // EXTERNAL MODULE: external {"commonjs":"d3-axis","commonjs2":"d3-axis","amd":"d3-axis","root":"d3"}
 var external_commonjs_d3_axis_commonjs2_d3_axis_amd_d3_axis_root_d3_ = __webpack_require__(6);
@@ -1024,7 +1024,7 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
   });
   return map;
 }
-
+;
 
 // EXTERNAL MODULE: external {"commonjs":"d3-selection","commonjs2":"d3-selection","amd":"d3-selection","root":"d3"}
 var external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_ = __webpack_require__(1);
@@ -1399,7 +1399,7 @@ function getCentroid(points) {
     y: y / f
   };
 }
-
+;
 
 ;// ./src/Plugin/stanford/Elements.ts
 var Elements_defProp = Object.defineProperty;

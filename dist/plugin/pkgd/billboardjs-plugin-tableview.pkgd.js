@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261208004412
+ * @version 4.1.5-nightly-20261216004430
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -25256,7 +25256,7 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
   });
   return map;
 }
-
+;
 
 ;// ./src/config/config.ts
 
@@ -25347,7 +25347,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.1.5-nightly-20261208004412");
+__publicField(Plugin, "version", "4.1.5-nightly-20261216004430");
 
 ;// ./src/Plugin/tableview/const.ts
 

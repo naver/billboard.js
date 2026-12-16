@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5-nightly-20261208004412
+ * @version 4.1.5-nightly-20261216004430
  * @requires billboard.js
  * @summary billboard.js plugin
 */
@@ -164,7 +164,7 @@ var Plugin = class {
 	$$;
 	options;
 	config;
-	static version = "4.1.5-nightly-20261208004412";
+	static version = "4.1.5-nightly-20261216004430";
 	/**
 	* Constructor
 	* @param {Any} options config option object
