@@ -348,7 +348,7 @@ export default {
 		if (rect.length === 0) {
 			($$.$el.svg || $$.$el.chart.select("svg"))
 				.selectAll(`.${$COMMON.dummy}`)
-				.data(text ? [text] : source)
+				.data(base ? [text] : source)
 				.enter()
 				.append("text")
 				.style("visibility", "hidden")
