@@ -623,7 +623,7 @@ export default {
 	mapToTargetIds(ids?: string[] | string): string[] {
 		const $$ = this;
 
-		return ids ? (isArray(ids) ? ids.concat() : [ids]) : $$.mapToIds($$.data.targets);
+		return ids || ids === "" ? normalizeTargetIds(ids).slice() : $$.mapToIds($$.data.targets);
 	},
 
 	hasTarget(targets, id): boolean {
