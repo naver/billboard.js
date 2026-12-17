@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261216004430
+ * @version 4.1.5-nightly-20261217004200
  *
  * All-in-one packaged file for ease use of 'billboard.js' with dependant d3.js modules & polyfills.
  * - @types/d3-selection ^3.0.14
@@ -57801,7 +57801,7 @@ function loadConfig(config) {
       $$.charts.splice($$.charts.indexOf(this), 1);
       $$.charts.length === 0 && cleanupWorkers();
       $$.unbindAllEvents();
-      svg == null ? void 0 : svg.select("*").interrupt();
+      svg == null ? void 0 : svg.selectAll("*").interrupt();
       state.canvasFlowFrame !== null && ((_c = (_b = win).cancelAnimationFrame) == null ? void 0 : _c.call(_b, state.canvasFlowFrame));
       state.canvasFlowFrame = null;
       state.canvasFlowFinish = null;
@@ -77650,7 +77650,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5-nightly-20261216004430",
+  version: "4.1.5-nightly-20261217004200",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
