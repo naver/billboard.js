@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261217004200
+ * @version 4.1.5-nightly-20261218004147
  */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -12877,7 +12877,7 @@ function normalizeTargetIds(targetIds) {
   },
   mapToTargetIds(ids) {
     const $$ = this;
-    return ids ? isArray(ids) ? ids.concat() : [ids] : $$.mapToIds($$.data.targets);
+    return ids || ids === "" ? normalizeTargetIds(ids).slice() : $$.mapToIds($$.data.targets);
   },
   hasTarget(targets, id) {
     const ids = this.mapToIds(targets);
@@ -15243,7 +15243,7 @@ function _getLegendTouchOption($$) {
     const { cache, state } = $$;
     let data;
     const cacheKey = KEY.legendItemTextBox;
-    if (id) {
+    if (isDefined(id)) {
       data = !state.redrawing && cache.get(cacheKey) || {};
       if (!data[id]) {
         data[id] = $$.getTextRect(textElement, $LEGEND.legendItem);
@@ -15402,6 +15402,7 @@ function _getLegendTouchOption($$) {
       posMin: 10,
       step: 0,
       tileWidth: itemTileSize.width + 5,
+      tileHeight: itemTileSize.height,
       totalLength: 0
     };
     const sizes = {
@@ -15493,7 +15494,7 @@ function _getLegendTouchOption($$) {
       const isLast = index === targetIdz.length - 1;
       const box = $$.getLegendItemTextBox(id, textElement);
       const itemWidth = box.width + dimension.tileWidth + (isLast && !isLegendRightOrInset ? 0 : dimension.padding.right) + config.legend_padding;
-      const itemHeight = box.height + dimension.padding.top;
+      const itemHeight = Math.max(box.height, dimension.tileHeight) + dimension.padding.top;
       const itemLength = isLegendRightOrInset ? itemHeight : itemWidth;
       const areaLength = isLegendRightOrInset ? $$.getLegendHeight() : $$.getLegendWidth();
       let margin;
@@ -16740,7 +16741,7 @@ function batchGetBBox(elements) {
     }
     const rect = $$.cache.get(cacheKey) || [];
     if (rect.length === 0) {
-      ($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(text ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
+      ($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(base ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
         rect[i] = getBoundingRect(this);
       }).remove();
       $$.cache.add(cacheKey, rect);
@@ -40451,7 +40452,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5-nightly-20261217004200",
+  version: "4.1.5-nightly-20261218004147",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
