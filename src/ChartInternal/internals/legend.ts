@@ -557,7 +557,7 @@ export default {
 		// do not prefix w/'$', to not be resetted cache in .load() call
 		const cacheKey = KEY.legendItemTextBox;
 
-		if (id) {
+		if (isDefined(id)) {
 			data = (!state.redrawing && cache.get(cacheKey)) || {};
 
 			if (!data[id]) {
@@ -767,6 +767,7 @@ export default {
 			posMin: 10,
 			step: 0,
 			tileWidth: itemTileSize.width + 5,
+			tileHeight: itemTileSize.height,
 			totalLength: 0
 		};
 
@@ -892,7 +893,7 @@ export default {
 			const itemWidth = box.width + dimension.tileWidth +
 				(isLast && !isLegendRightOrInset ? 0 : dimension.padding.right) +
 				config.legend_padding;
-			const itemHeight = box.height + dimension.padding.top;
+			const itemHeight = Math.max(box.height, dimension.tileHeight) + dimension.padding.top;
 			const itemLength = isLegendRightOrInset ? itemHeight : itemWidth;
 			const areaLength = isLegendRightOrInset ? $$.getLegendHeight() : $$.getLegendWidth();
 			let margin;

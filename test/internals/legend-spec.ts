@@ -49,6 +49,43 @@ describe("LEGEND", () => {
 		});
 	});
 
+	describe.each(["", " "])("legend for a blank series id (%j)", id => {
+		beforeAll(() => {
+			args = {
+				data: {
+					columns: [[id, 10, 20], ["other", 20, 10]]
+				},
+				transition: {duration: 0}
+			};
+		});
+
+		it("renders the legend and toggles only the selected series", () => {
+			const items = chart.$.legend.selectAll(".bb-legend-item").nodes();
+
+			expect(items.map(item => item.querySelector("text").textContent))
+				.to.deep.equal([id, "other"]);
+			expect(chart.data.shown().map(series => series.id)).to.deep.equal([id, "other"]);
+
+			fireEvent(items[0].querySelector(".bb-legend-item-event"), "click");
+			expect(chart.data.shown().map(series => series.id)).to.deep.equal(["other"]);
+
+			fireEvent(items[0].querySelector(".bb-legend-item-event"), "click");
+			expect(chart.data.shown().map(series => series.id)).to.deep.equal([id, "other"]);
+		});
+
+		it("puts the legend tile inside its click target", () => {
+			const item = chart.$.legend.select(".bb-legend-item");
+			const tile = item.select(".bb-legend-item-tile");
+			const hitArea = item.select(".bb-legend-item-event");
+			const tileY = Number(tile.attr("y1"));
+			const radius = Number(tile.attr("stroke-width")) / 2;
+			const hitY = Number(hitArea.attr("y"));
+
+			expect(hitY).to.be.at.most(tileY - radius);
+			expect(hitY + Number(hitArea.attr("height"))).to.be.at.least(tileY + radius);
+		});
+	});
+
 	describe("legend position", () => {
 		beforeAll(() => {
 			args = {
