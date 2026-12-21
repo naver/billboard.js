@@ -140,7 +140,7 @@
 		"@semantic-release/exec": "^7.1.0",
 		"@semantic-release/git": "^11.0.1",
 		"@semantic-release/npm": "^13.2.0",
-		"@semantic-release/release-notes-generator": "^14.1.1",
+		"@semantic-release/release-notes-generator": "^15.0.1",
 		"@storybook/react-vite": "^10.6.10",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/react": "^16.3.3",
