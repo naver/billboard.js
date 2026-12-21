@@ -980,6 +980,26 @@ describe("SHAPE BULLET", () => {
 		});
 	});
 
+	describe("bullet hide with the transition", () => {
+		it("should hide the row group after the fade, not be interrupted by the row move", () =>
+			new Promise<void>(done => {
+				chart = util.generate({
+					data: {columns: [["data1", 30], ["data2", 45]], type: "bullet"},
+					transition: {duration: 100}
+				});
+
+				chart.hide("data1");
+
+				setTimeout(() => {
+					const row = chart.$.svg.select(`.${$BULLET.chartBullet}.bb-target-data1`).node();
+
+					expect(row.style.display).to.be.equal("none");
+					expect(+row.style.opacity).to.be.equal(0);
+					done();
+				}, 500);
+			}));
+	});
+
 	describe("bullet with the right legend", () => {
 		it("should keep the plot clear of the legend", () => {
 			chart = util.generate({
