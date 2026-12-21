@@ -1,3 +1,10 @@
+## [4.2.1](https://github.com/naver/billboard.js/compare/4.2.0...4.2.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **bullet:** hide the row on legend toggle in svg  ([288bbbb](https://github.com/naver/billboard.js/commit/288bbbbb949e16559426aa2835a931c6b99af219)), closes [#4331](https://github.com/naver/billboard.js/issues/4331) [#4331](https://github.com/naver/billboard.js/issues/4331)
+
 # [4.2.0](https://github.com/naver/billboard.js/compare/4.1.5...4.2.0) (2026-12-21)
 
 
