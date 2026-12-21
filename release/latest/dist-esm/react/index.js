@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { createElement, forwardRef, useEffect, useImperativeHandle, useRef } from "react";
-//#region src/react/index.ts
+// src/react/index.ts
 /**
 * Resolve chart type from a direct string or resolver function.
 * @param {string|function} [type] Chart type value or resolver
@@ -153,5 +153,4 @@ const Chart = forwardRef((props, ref) => {
 		ref: container
 	});
 });
-//#endregion
 export { Chart, Chart as default };

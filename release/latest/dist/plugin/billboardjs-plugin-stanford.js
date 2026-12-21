@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5
+ * @version 4.2.0
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -295,7 +295,7 @@ const $ZOOM = {
   buttonZoomReset: "bb-zoom-reset",
   zoomBrush: "bb-zoom-brush"
 };
-/* harmony default export */ var classes = (__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues({}, $COMMON), $ARC), $AREA), $AXIS), $BAR), $CANDLESTICK), $CIRCLE), $COLOR), $DRAG), $GAUGE), $LEGEND), $LINE), $EVENT), $FOCUS), $FUNNEL), $GRID), $LEVEL), $RADAR), $REGION), $SELECT), $SHAPE), $SUBCHART), $TEXT), $TOOLTIP), $TREEMAP), $ZOOM));
+/* harmony default export */ var classes = (__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues({}, $COMMON), $ARC), $AREA), $AXIS), $BAR), $CANDLESTICK), $CIRCLE), $COLOR), $DRAG), $GAUGE), $LEGEND), $LINE), $EVENT), $FOCUS), $GRID), $LEVEL), $RADAR), $REGION), $SELECT), $SHAPE), $SUBCHART), $TEXT), $TOOLTIP), $TREEMAP), $ZOOM));
 
 ;// ./src/module/util/type-checks.ts
 const isValue = (v) => v || v === 0;
@@ -412,7 +412,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.1.5");
+__publicField(Plugin, "version", "4.2.0");
 
 // EXTERNAL MODULE: external {"commonjs":"d3-axis","commonjs2":"d3-axis","amd":"d3-axis","root":"d3"}
 var external_commonjs_d3_axis_commonjs2_d3_axis_amd_d3_axis_root_d3_ = __webpack_require__(6);
@@ -866,7 +866,24 @@ function getUnique(data) {
   return isDate ? d.map((v) => new Date(v)) : d;
 }
 function mergeArray(arr) {
-  return arr && arr.length ? arr.reduce((p, c) => p.concat(c)) : [];
+  if (!(arr == null ? void 0 : arr.length)) {
+    return [];
+  }
+  if (arr.length === 1) {
+    return arr[0];
+  }
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i];
+    if (Array.isArray(item)) {
+      for (let j = 0; j < item.length; j++) {
+        out.push(item[j]);
+      }
+    } else {
+      out.push(item);
+    }
+  }
+  return out;
 }
 function mergeObj(target, ...objectN) {
   if (!objectN.length || objectN.length === 1 && !objectN[0]) {
@@ -1007,7 +1024,7 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
   });
   return map;
 }
-
+;
 
 // EXTERNAL MODULE: external {"commonjs":"d3-selection","commonjs2":"d3-selection","amd":"d3-selection","root":"d3"}
 var external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_ = __webpack_require__(1);
@@ -1382,7 +1399,7 @@ function getCentroid(points) {
     y: y / f
   };
 }
-
+;
 
 ;// ./src/Plugin/stanford/Elements.ts
 var Elements_defProp = Object.defineProperty;
@@ -1618,14 +1635,6 @@ var stanford_publicField = (obj, key, value) => stanford_defNormalProp(obj, type
 
 
 
-function hsl(h, s, l, opacity = 1) {
-  return {
-    h: +h,
-    s: +s,
-    l: +l,
-    opacity: +opacity
-  };
-}
 class Stanford extends Plugin {
   constructor(options) {
     super(options);
@@ -1696,7 +1705,7 @@ class Stanford extends Plugin {
     }
     target.minEpochs = !isNaN(config.scale_min) ? config.scale_min : minEpoch;
     target.maxEpochs = !isNaN(config.scale_max) ? config.scale_max : maxEpoch;
-    target.colors = isFunction(config.colors) ? config.colors : (0,external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateHslLong)(hsl(250, 1, 0.5), hsl(0, 1, 0.5));
+    target.colors = isFunction(config.colors) ? config.colors : (0,external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateHslLong)("hsl(250, 100%, 50%)", "hsl(0, 100%, 50%)");
     target.colorscale = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleSequentialLog)(target.colors).domain([target.minEpochs, target.maxEpochs]);
   }
   getStanfordPointColor(d) {

@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { extend } from "../../module/util/object.js";
 import { isTabVisible } from "../../module/util/dom.js";
-//#region src/Chart/api/grid.ts
+// src/Chart/api/grid.ts
 /**
 * Normalize grid argument to array.
 * @param {Array|object} grids Grid lines
@@ -218,5 +218,4 @@ var grid_default = {
 	xgrids,
 	ygrids
 };
-//#endregion
 export { grid_default as default };

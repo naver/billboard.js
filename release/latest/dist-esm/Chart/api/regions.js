@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { $REGION } from "../../config/classes.js";
 import { extend, getOption } from "../../module/util/object.js";
 import { isTabVisible } from "../../module/util/dom.js";
-import { $REGION } from "../../config/classes.js";
-//#region src/Chart/api/regions.ts
+// src/Chart/api/regions.ts
 /**
 * Redraw canvas after region API mutation.
 * @param {object} $$ ChartInternal instance
@@ -162,5 +162,4 @@ extend(regions, {
 	}
 });
 var regions_default = { regions };
-//#endregion
 export { regions_default as default };

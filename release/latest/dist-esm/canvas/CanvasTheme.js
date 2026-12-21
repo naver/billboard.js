@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { document as doc, window as win } from "../module/browser.js";
 import { mergeObj } from "../module/util/object.js";
-//#region src/canvas/CanvasTheme.ts
+// src/canvas/CanvasTheme.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -205,6 +205,11 @@ function mergeThemeSection(target, section, values) {
 	}, {});
 	if (Object.keys(override).length) target[section] = mergeObj(target[section] ?? {}, override);
 }
+const themeSelectorReader = {
+	readColorValue,
+	readNumberValue,
+	readFontValue
+};
 /**
 * Normalize a supported SVG selector for canvas theme matching.
 * @param {string} selector SVG selector
@@ -571,14 +576,17 @@ function applySelectorStyle(target, selector, style) {
 /**
 * Convert selector based canvas theme overrides to renderer theme slots.
 * @param {object} selectors Selector style declarations
+* @param {object} extension Theme section of a type added by a module
 * @returns {object} Canvas theme override
 * @private
 */
-function getSelectorThemeOverride(selectors) {
+function getSelectorThemeOverride(selectors, extension) {
 	const override = {};
 	Object.keys(selectors ?? {}).forEach((selector) => {
 		normalizeThemeSelectors(selector).forEach((normalizedSelector) => {
 			applySelectorStyle(override, normalizedSelector, selectors[selector]);
+			const handler = extension?.selectors?.[normalizedSelector];
+			handler && mergeThemeSection(override, extension.section, handler(selectors[selector], themeSelectorReader));
 		});
 	});
 	return override;
@@ -586,13 +594,14 @@ function getSelectorThemeOverride(selectors) {
 /**
 * Resolve user canvas theme override.
 * @param {object} userOverride Canvas theme override
+* @param {object} extension Theme section of a type added by a module
 * @returns {object} Canvas theme override
 * @private
 */
-function getThemeOverride(userOverride) {
+function getThemeOverride(userOverride, extension) {
 	if (!userOverride) return {};
 	const { selectors, ...styleOverride } = userOverride;
-	return mergeObj({}, getSelectorThemeOverride(selectors), styleOverride);
+	return mergeObj({}, getSelectorThemeOverride(selectors, extension), styleOverride);
 }
 /**
 * Build a stable enough cache key for theme reloads.
@@ -622,14 +631,17 @@ var CanvasTheme = class {
 	cacheKey = null;
 	gridLineSelectorOverrides = [];
 	directGridOverrideKeys = /* @__PURE__ */ new Set();
+	extension;
 	/**
 	* Read theme values from temporary SVG probes.
 	* @param {HTMLElement} container Chart container
 	* @param {object} userOverride Canvas theme override
+	* @param {object} extension Theme section of a type added by a module
 	* @private
 	*/
-	load(container, userOverride) {
+	load(container, userOverride, extension) {
 		const svg = doc.createElementNS(SVG_NS, "svg");
+		extension && (this.extension = extension);
 		this.gridLineSelectorOverrides = getGridLineSelectorOverrides(userOverride?.selectors);
 		this.directGridOverrideKeys = new Set(Object.keys(userOverride?.grid ?? {}));
 		svg.setAttribute("class", "bb");
@@ -881,7 +893,15 @@ var CanvasTheme = class {
 				color: toColor(title.fill, "#000")
 			}
 		};
-		const themeOverride = getThemeOverride(userOverride);
+		const ext = this.extension;
+		ext && (defaultStyle[ext.section] = ext.probe({
+			probeIn,
+			probeInNested,
+			axisFont: axisText.font || "10px sans-serif",
+			toColor,
+			toNumber
+		}));
+		const themeOverride = getThemeOverride(userOverride, ext);
 		const style = mergeObj(defaultStyle, themeOverride);
 		const userAxisOverride = userOverride?.axis;
 		const hasUserAxisLabelColor = !!userAxisOverride && Object.prototype.hasOwnProperty.call(userAxisOverride, "labelColor");
@@ -934,6 +954,7 @@ var CanvasTheme = class {
 		style.subchartBrush.handleOpacity = toNumber(style.subchartBrush.handleOpacity, defaultStyle.subchartBrush.handleOpacity);
 		style.subchartBrush.handleLineWidth = toNumber(style.subchartBrush.handleLineWidth, defaultStyle.subchartBrush.handleLineWidth);
 		style.treemap.lineWidth = toNumber(style.treemap.lineWidth, defaultStyle.treemap.lineWidth);
+		ext?.normalize?.(style[ext.section], { toNumber });
 		this.style = style;
 		this.cacheContainer = container;
 		this.cacheKey = getThemeCacheKey(container, userOverride);
@@ -968,5 +989,4 @@ var CanvasTheme = class {
 		return getDefinedKeys(style).length ? style : void 0;
 	}
 };
-//#endregion
 export { CanvasTheme as default };

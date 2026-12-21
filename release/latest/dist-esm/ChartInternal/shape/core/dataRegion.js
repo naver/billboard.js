@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isUndefined, isValue } from "../../../module/util/type-checks.js";
 import { parseDate } from "../../../module/util/object.js";
-//#region src/ChartInternal/shape/core/dataRegion.ts
+// src/ChartInternal/shape/core/dataRegion.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -87,5 +87,4 @@ function getLineRegionSegments($$, values, x, y, regions) {
 	}
 	return segments;
 }
-//#endregion
 export { getDataRegionDash, getDataRegionStyle, getLineRegionSegments, normalizeDataRegions };

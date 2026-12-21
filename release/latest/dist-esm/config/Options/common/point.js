@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/common/point.ts
+// src/config/Options/common/point.ts
 /**
 * point config options
 */
@@ -166,5 +166,4 @@ var point_default = {
 	point_select_r: void 0,
 	point_type: "circle"
 };
-//#endregion
 export { point_default as default };

@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isFunction, isNumber, isObject, isString } from "../../module/util/type-checks.js";
-import { capitalize, getRandom } from "../../module/util/object.js";
-import { getBBox, getBoundingRect, getElementPos, getTranslation, setTextValue } from "../../module/util/dom.js";
+import { select, selectAll } from "d3-selection";
 import { $COMMON, $TEXT } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
+import { capitalize, getRandom } from "../../module/util/object.js";
+import { getBBox, getBoundingRect, getTranslation, setTextValue } from "../../module/util/dom.js";
+import { isFunction, isNumber, isObject, isString } from "../../module/util/type-checks.js";
 import { batchGetBBox, getRotateAnchor, getTextPos, meetsLabelThreshold, setRotatePos, updateTextBorder, updateTextImage, updateTextImagePos } from "./text.util.js";
-import { select, selectAll } from "d3-selection";
-//#region src/ChartInternal/internals/text.ts
+// src/ChartInternal/internals/text.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -29,8 +29,8 @@ var text_default = {
 	* @private
 	*/
 	initText() {
-		const { $el } = this;
-		$el.main.select(`.${$COMMON.chart}`).append("g").attr("class", $TEXT.chartTexts).style("pointer-events", $el.funnel || $el.treemap ? "none" : null);
+		const { $el, state } = this;
+		$el.main.select(`.${$COMMON.chart}`).append("g").attr("class", $TEXT.chartTexts).style("pointer-events", state.customType || $el.treemap ? "none" : null);
 	},
 	/**
 	* Update chartText
@@ -59,6 +59,10 @@ var text_default = {
 			let isEndAnchor = config[`axis_${axis?.getId(d.id)}_inverted`] ? d.value > 0 : d.value < 0;
 			if ($$.isCandlestickType(d)) isEndAnchor = !$$.getCandlestickData(d)?._isUp;
 			else if ($$.isTreemapType(d)) return labelsCentered ? "middle" : "start";
+			else if ($$.state.customType) {
+				const anchor = $$.getCustomTypeHooks(d)?.textAnchor?.($$, d);
+				if (anchor) return anchor;
+			}
 			return config.axis_rotated ? isEndAnchor ? "end" : "start" : "middle";
 		}).style("fill", $$.getStylePropValue($$.updateTextColor)).style("fill-opacity", "0").each(function(d, i, texts) {
 			const node = select(this);
@@ -78,7 +82,7 @@ var text_default = {
 		const $$ = this;
 		const { config } = $$;
 		const labelColors = config.data_labels_colors;
-		const defaultColor = $$.isArcType(d) && !$$.isRadarType(d) || $$.isFunnelType(d) || $$.isTreemapType(d) ? null : $$.color(d);
+		const defaultColor = $$.isArcType(d) && !$$.isRadarType(d) || $$.getCustomTypeHooks(d)?.themeTextColor || $$.isTreemapType(d) ? null : $$.color(d);
 		let color;
 		if (isString(labelColors)) color = labelColors;
 		else if (isObject(labelColors)) {
@@ -190,7 +194,7 @@ var text_default = {
 		}
 		const rect = $$.cache.get(cacheKey) || [];
 		if (rect.length === 0) {
-			($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(text ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? select(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
+			($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(base ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? select(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
 				rect[i] = getBoundingRect(this);
 			}).remove();
 			$$.cache.add(cacheKey, rect);
@@ -206,18 +210,18 @@ var text_default = {
 	*/
 	generateXYForText(indices, forX) {
 		const $$ = this;
-		const { state: { hasRadar, hasFunnel, hasTreemap } } = $$;
+		const { state: { customType, hasRadar, hasTreemap } } = $$;
 		const types = Object.keys(indices);
 		const points = {};
 		const getter = forX ? $$.getXForText : $$.getYForText;
-		hasFunnel && types.push("funnel");
+		customType && types.push(customType);
 		hasRadar && types.push("radar");
 		hasTreemap && types.push("treemap");
 		types.forEach((v) => {
 			points[v] = $$[`generateGet${capitalize(v)}Points`](indices[v], false);
 		});
 		return function(d, i, labelDimension) {
-			const type = $$.isAreaType(d) && "area" || $$.isBarType(d) && "bar" || $$.isCandlestickType(d) && "candlestick" || $$.isFunnelType(d) && "funnel" || $$.isRadarType(d) && "radar" || $$.isTreemapType(d) && "treemap" || "line";
+			const type = $$.isAreaType(d) && "area" || $$.isBarType(d) && "bar" || customType && $$.isTypeOf(d, customType) && customType || $$.isCandlestickType(d) && "candlestick" || $$.isRadarType(d) && "radar" || $$.isTreemapType(d) && "treemap" || "line";
 			return getter.call($$, points[type](d, i), d, this, labelDimension);
 		};
 	},
@@ -268,15 +272,13 @@ var text_default = {
 		const $$ = this;
 		const { config } = $$;
 		const isRotated = config.axis_rotated;
-		const isFunnelType = $$.isFunnelType(d);
 		const isTreemapType = $$.isTreemapType(d);
 		let xPos = points ? points[0][0] : 0;
-		if ($$.isCandlestickType(d)) {
+		const custom = $$.getCustomTypeHooks(d);
+		if (custom) return custom.textX($$, points, d, textElement, labelDimension);
+		else if ($$.isCandlestickType(d)) {
 			if (isRotated) xPos = $$.getCandlestickData(d)?._isUp ? points[2][2] + 4 : points[2][1] - 4;
 			else xPos += (points[1][0] - xPos) / 2;
-		} else if (isFunnelType) {
-			if (points) xPos = points[2]?.[0] ?? xPos;
-			else return getElementPos(textElement, "x");
 		} else if (isTreemapType) xPos += config.data_labels.centered ? 0 : 5;
 		else if (isRotated) {
 			const isInverted = config[`axis_${$$.axis.getId(d.id)}_inverted`];
@@ -285,7 +287,7 @@ var text_default = {
 			xPos = points[2][1];
 			xPos += padding * ((isInverted ? value > 0 : value < 0) ? -1 : 1);
 		} else xPos = $$.hasType("bar") ? (points[2][0] + points[0][0]) / 2 : xPos;
-		if (isRotated || isTreemapType || isFunnelType) xPos += $$.getCenteredTextPos(d, points, textElement, "x", labelDimension);
+		if (isRotated || isTreemapType) xPos += $$.getCenteredTextPos(d, points, textElement, "x", labelDimension);
 		return xPos + getTextPos.call(this, d, "x");
 	},
 	/**
@@ -303,14 +305,15 @@ var text_default = {
 		const isRotated = config.axis_rotated;
 		const isInverted = config[`axis_${axis?.getId(d.id)}_inverted`];
 		const isBarType = $$.isBarType(d);
-		const isFunnelType = $$.isFunnelType(d);
 		const isTreemapType = $$.isTreemapType(d);
 		const r = config.point_r;
 		const rect = labelDimension?.rect || getBoundingRect(textElement);
 		let { value } = d;
 		let baseY = 3;
 		let yPos;
-		if ($$.isCandlestickType(d)) {
+		const custom = $$.getCustomTypeHooks(d);
+		if (custom) return custom.textY($$, points, d, textElement, rect, labelDimension);
+		else if ($$.isCandlestickType(d)) {
 			value = $$.getCandlestickData(d);
 			if (isRotated) {
 				yPos = points[0][0];
@@ -319,9 +322,6 @@ var text_default = {
 				yPos = value && value._isUp ? points[2][2] - baseY : points[2][1] + baseY * 4;
 				if (isInverted) yPos += 15 * (value._isUp ? 1 : -1);
 			}
-		} else if (isFunnelType) {
-			if (points) yPos = (points[2]?.[1] ?? points[0][1]) + rect.height / 2 - 3;
-			else return getElementPos(textElement, "y");
 		} else if (isTreemapType) yPos = points[0][1] + (config.data_labels.centered ? 0 : rect.height + 5);
 		else if (isRotated) yPos = (points[0][0] + points[2][0] + rect.height * .6) / 2;
 		else {
@@ -383,5 +383,4 @@ var text_default = {
 		});
 	}
 };
-//#endregion
 export { text_default as default };

@@ -5,13 +5,13 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isArray, isDefined, isEmpty, isObject, isUndefined, isValue, notEmpty } from "../../module/util/type-checks.js";
 import { toSet } from "../../module/util/object.js";
 import { runWorker } from "../../module/worker.js";
 import { columns, json, rows, url } from "./convert.helper.js";
-//#region src/ChartInternal/data/convert.ts
+// src/ChartInternal/data/convert.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -198,7 +198,7 @@ var convert_default = {
 		});
 		targets.forEach((t) => {
 			if (config.data_xSort) t.values = t.values.sort((v1, v2) => {
-				return (v1.x || v1.x === 0 ? v1.x : Infinity) - (v2.x || v2.x === 0 ? v2.x : Infinity);
+				return (v1.x || v1.x === 0 ? v1.x : 1e400) - (v2.x || v2.x === 0 ? v2.x : 1e400);
 			});
 			t.values.forEach((v, i) => v.index = i);
 			$$.data.xs[t.id]?.sort((v1, v2) => v1 - v2);
@@ -213,5 +213,4 @@ var convert_default = {
 		return targets;
 	}
 };
-//#endregion
 export { convert_default as default };

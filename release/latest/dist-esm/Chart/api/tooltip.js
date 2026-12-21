@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isDefined } from "../../module/util/type-checks.js";
 import { $SHAPE } from "../../config/classes.js";
+import { isDefined } from "../../module/util/type-checks.js";
 var tooltip_default = { tooltip: {
 	/**
 	* Show tooltip
@@ -20,9 +20,9 @@ var tooltip_default = { tooltip: {
 	*    | Key | Type | Description |
 	*    | --- | --- | --- |
 	*    | index | Number | Determine focus by index |
-	*    | x | Number &vert; Date | Determine focus by x Axis index |
+	*    | x | Number &vert; String &vert; Date | Determine focus by x Axis index, or by the name of the column for a type that names its columns (heatmap) |
 	*    | mouse | Array | Determine x and y coordinate value relative the targeted '.bb-event-rect' x Axis.<br>It should be used along with `data`, `index` or `x` value. The default value is set as `[0,0]` |
-	*    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
+	*    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; string &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
 	*
 	* @example
 	*  // show the 2nd x Axis coordinate tooltip
@@ -73,16 +73,28 @@ var tooltip_default = { tooltip: {
 	*/
 	show: function(args) {
 		const $$ = this.internal;
-		const { $el, config, state: { eventReceiver, hasFunnel, hasTreemap, inputType } } = $$;
+		const { $el, config, state: { customType, eventReceiver, hasTreemap, inputType, isCanvasMode } } = $$;
 		let index;
 		let mouse;
+		if (customType && !isCanvasMode && !args.data) {
+			const found = $$.customTypeHooks?.tooltipTarget?.($$, args).data[0];
+			found && (args = {
+				...args,
+				data: { id: found.id },
+				index: args.index ?? found.index
+			});
+		}
 		if (args.mouse) mouse = args.mouse;
 		if (args.data) {
 			const { data } = args;
 			const y = $$.getYScaleById(data.id)?.(data.value);
-			if ((hasFunnel || hasTreemap) && data.id) {
-				const selector = $$.selectorTarget(data.id, void 0, `.${$SHAPE.shape}`);
-				eventReceiver.rect = $el.main.select(selector);
+			if ((customType || hasTreemap) && data.id) {
+				if (!isCanvasMode) {
+					const shape = `.${$SHAPE.shape}`;
+					const at = args.index ?? data.index ?? (isDefined(args.x ?? data.x) ? $$.customTypeHooks?.tooltipTarget?.($$, args).data[0]?.index : void 0);
+					const byIndex = isDefined(at) ? $el.main.select($$.selectorTarget(data.id, void 0, `${shape}${shape}-${at}`)) : null;
+					eventReceiver.rect = byIndex?.node() ? byIndex : $el.main.select($$.selectorTarget(data.id, void 0, shape));
+				}
 			} else if ($$.isMultipleX()) mouse = [$$.xx(data), y];
 			else {
 				if (!config.tooltip_grouped) mouse = [0, y];
@@ -92,12 +104,20 @@ var tooltip_default = { tooltip: {
 		else if (isDefined(args.index)) index = args.index;
 		if ($$.state.isCanvasMode) {
 			const targets = $$.filterTargetsToShow?.() || $$.data.targets;
-			const selectedData = args.data?.id && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index ?? args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
+			const custom = customType ? $$.customTypeHooks?.tooltipTarget?.($$, args) : null;
+			const selectedData = custom ? custom.data : args.data?.id && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index ?? args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
 			const canvas = $el.canvas?.node?.();
 			const shape = $$.state.canvasShape || $$.getDrawShape?.();
 			const first = selectedData[0];
-			const point = mouse || (first && shape?.pos?.cx && shape?.pos?.cy ? [$$.state.margin.left + shape.pos.cx(first), $$.state.margin.top + shape.pos.cy(first)] : void 0);
+			const point = mouse || (custom ? custom.point : first && shape?.pos?.cx && shape?.pos?.cy ? [$$.state.margin.left + shape.pos.cx(first), $$.state.margin.top + shape.pos.cy(first)] : void 0);
 			if (!selectedData.length || !canvas) return;
+			if (custom && point) {
+				const rect = canvas.getBoundingClientRect();
+				$$.state.event = {
+					clientX: rect.left + point[0],
+					clientY: rect.top + point[1]
+				};
+			}
 			$$.state.canvasFocusKey = selectedData.map((v) => `${v.id}:${v.index}`).join("|");
 			$$.renderCanvasFocus?.(selectedData, point);
 			$$.showTooltip?.(selectedData, canvas);
@@ -136,5 +156,4 @@ var tooltip_default = { tooltip: {
 		$$.expandBarTypeShapes?.(false);
 	}
 } };
-//#endregion
 export { tooltip_default as default };

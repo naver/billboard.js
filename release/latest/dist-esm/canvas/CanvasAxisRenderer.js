@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { getFontSize } from "./util.js";
-import { getAdditionalAxisScale, getAdditionalAxisTickFormat, getAdditionalAxisTickValues, getSubXTickLineValues, getSubXTickValues, getXScale, getXTickLinePosition, getXTickLineValues, getXTickValues, getYGridTickValues, getYTickValues, isSameTickValue, normalizeXValue, normalizeYValue } from "./axisTicks.js";
+import { getAdditionalAxisScale, getAdditionalAxisTickFormat, getAdditionalAxisTickValues, getXScale, getXTickLinePosition, getXTickLineValues, getXTickValues, getYTickValues, isSameTickValue, normalizeXValue, normalizeYValue } from "./axisTicks.js";
 import CanvasPainter from "./CanvasPainter.js";
-//#region src/canvas/CanvasAxisRenderer.ts
+import { getFontSize } from "./util.js";
+// src/canvas/CanvasAxisRenderer.ts
 const X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING = 20;
 const X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING = 15;
 /**
@@ -31,44 +31,6 @@ function getXTickTextDirection(isRotated) {
 */
 function getYTickTextDirection(isRotated, isY2) {
 	return isRotated ? isY2 ? -1 : 1 : isY2 ? 1 : -1;
-}
-/**
-* Get tick formatter for the canvas subchart y/y2 axis.
-* @param {object} $$ ChartInternal context
-* @param {string} id Axis id
-* @returns {function} Tick formatter
-* @private
-*/
-function getSubYTickFormat($$, id) {
-	const axisFormat = $$.axis?.[id === "y2" ? "subY2" : "subY"]?.tickFormat?.();
-	const configFormat = $$.config[`subchart_axis_${id}_tick_format`] || $$.config[`axis_${id}_tick_format`];
-	if (axisFormat) return axisFormat;
-	return typeof configFormat === "function" ? configFormat.bind($$.api) : ((v) => v);
-}
-/**
-* Convert resolved grid line style to painter line style.
-* @param {object} style Grid line style
-* @returns {object|undefined} Canvas line style
-* @private
-*/
-function getGridLineCanvasStyle(style) {
-	return style ? {
-		stroke: style.lineColor,
-		lineWidth: style.lineWidth,
-		lineDash: style.dashArray
-	} : void 0;
-}
-/**
-* Convert resolved grid text style to painter text style.
-* @param {object} style Grid text style
-* @returns {object|undefined} Canvas text style
-* @private
-*/
-function getGridTextCanvasStyle(style) {
-	return style ? {
-		fill: style.labelColor,
-		font: style.labelFont
-	} : void 0;
 }
 /**
 * Get horizontal x-axis clip rect with small text overflow tolerance.
@@ -202,7 +164,7 @@ function getXTickTextLineHeight(painter, fontSize) {
 	const metrics = painter.measureText("0");
 	const fontBoxHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0);
 	const actualBoxHeight = (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
-	const svgFallbackHeight = (fontSize || 10) * (11.5 / 10);
+	const svgFallbackHeight = (fontSize || 10) * 1.15;
 	return Math.max(fontSize, fontBoxHeight, actualBoxHeight, svgFallbackHeight);
 }
 /**
@@ -451,32 +413,6 @@ function getYPosition($$, value, axis = "y") {
 	return $$.scale[axis || "y"](normalizeYValue($$, value, axis));
 }
 /**
-* Get a text position along a grid line.
-* @param {string} position Grid label position
-* @param {number} start Start coordinate
-* @param {number} end End coordinate
-* @returns {number} Label coordinate
-* @private
-*/
-function getLineTextPosition(position, start, end) {
-	if (position === "start") return start + 4;
-	if (position === "middle") return (start + end) / 2;
-	return end - 4;
-}
-/**
-* Get a text position for labels drawn with SVG-compatible rotate(-90).
-* @param {string} position Grid label position
-* @param {number} start Start coordinate
-* @param {number} end End coordinate
-* @returns {number} Label coordinate
-* @private
-*/
-function getRotatedLineTextPosition(position, start, end) {
-	if (position === "start") return end - 4;
-	if (position === "middle") return (start + end) / 2;
-	return start + 4;
-}
-/**
 * Get global region rectangle.
 * @param {object} $$ ChartInternal context
 * @param {object} region Region option
@@ -564,7 +500,7 @@ var CanvasAxisRenderer = class {
 	*/
 	draw($$) {
 		this.drawRegions($$);
-		this.drawGrid($$);
+		$$.getCanvasFeature?.("grid")?.draw?.call($$, this);
 		this.drawAxis($$);
 	}
 	/**
@@ -579,130 +515,6 @@ var CanvasAxisRenderer = class {
 		config.axis_y2_show && $$.scale.y2 && this.drawYAxis($$, "y2");
 		this.drawAdditionalAxes($$);
 		this.drawAxisLabels($$);
-	}
-	/**
-	* Draw the canvas subchart x axis.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawSubXAxis($$) {
-		const { ctx, painter, theme: { style: { axis } } } = this;
-		const { config, format, scale, state: { current, margin2, width2, height2 } } = $$;
-		if (!config.subchart_show || !config.subchart_axis_x_show || !scale.subX || width2 <= 0 || height2 <= 0) return;
-		const isRotated = config.axis_rotated;
-		const x = painter.crisp(margin2.left, axis.lineWidth);
-		const y = painter.crisp(margin2.top + height2, axis.lineWidth);
-		const x1 = margin2.left;
-		const x2 = margin2.left + width2;
-		const y1 = margin2.top;
-		const y2 = margin2.top + height2;
-		const rangeStart = isRotated ? y1 : x1;
-		const rangeEnd = isRotated ? y2 : x2;
-		const ticks = getSubXTickValues($$);
-		const lineTicks = getSubXTickLineValues($$, ticks, axis.tickWidth);
-		const outerTick = config.subchart_axis_x_tick_outer ?? config.axis_x_tick_outer;
-		const tickDirection = isRotated ? config.axis_x_tick_inner ? 1 : -1 : config.axis_x_tick_inner ? -1 : 1;
-		const outerTickDirection = getXOuterTickDirection(isRotated);
-		const tickTextDirection = getXTickTextDirection(isRotated);
-		const tickTextPosition = config.axis_x_tick_text_position;
-		const tickRotate = !isRotated ? $$.getAxisTickRotate?.("x") || 0 : 0;
-		const tickFormat = format.subXAxisTick || $$.axis?.getXAxisTickFormat?.(true);
-		painter.clipRect(isRotated ? getRotatedXAxisClipRect(margin2, current.width, height2) : {
-			...getHorizontalXAxisClipRect(margin2, width2, current.height - margin2.top),
-			y: margin2.top
-		}, () => {
-			ctx.globalAlpha = 1;
-			ctx.strokeStyle = axis.lineColor;
-			ctx.lineWidth = axis.lineWidth;
-			ctx.setLineDash([]);
-			painter.strokePath(() => {
-				if (isRotated) painter.traceLine(x, y1, x, y2);
-				else painter.traceLine(x1, y, x2, y);
-				if (outerTick) {
-					if (isRotated) {
-						painter.traceLine(x, y1, x + 6 * outerTickDirection, y1);
-						painter.traceLine(x, y2, x + 6 * outerTickDirection, y2);
-					} else {
-						painter.traceLine(x1, y, x1, y + 6 * outerTickDirection);
-						painter.traceLine(x2, y, x2, y + 6 * outerTickDirection);
-					}
-				}
-			});
-			const tickFont = getAxisTickFont(axis, "x");
-			ctx.font = tickFont;
-			ctx.fillStyle = axis.labelColor;
-			ctx.textAlign = isRotated ? tickTextDirection > 0 ? "left" : "right" : "center";
-			ctx.textBaseline = isRotated ? "middle" : tickTextDirection > 0 ? "top" : "bottom";
-			ctx.strokeStyle = axis.tickColor;
-			ctx.lineWidth = axis.tickWidth;
-			const lineHeight = getXTickTextLineHeight(painter, getFontSize(tickFont));
-			const tickTextWidth = getXTickTextWidth($$, ticks, isRotated, scale.subX);
-			if (config.subchart_axis_x_tick_show) for (const tick of lineTicks) {
-				const tickPos = scale.subX(normalizeXValue($$, tick));
-				const tx = margin2.left + tickPos;
-				const ty = margin2.top + tickPos;
-				if (!isInAxisRange(isRotated ? ty : tx, rangeStart, rangeEnd)) continue;
-				painter.strokePath(() => {
-					if (isRotated) painter.traceLine(x, ty, x + 6 * tickDirection, ty);
-					else painter.traceLine(tx, y, tx, y + 6 * tickDirection);
-				});
-			}
-			for (const tick of ticks) {
-				const tickPos = scale.subX(normalizeXValue($$, tick));
-				const tx = margin2.left + tickPos;
-				const ty = margin2.top + tickPos;
-				if (!isInAxisRange(isRotated ? ty : tx, rangeStart, rangeEnd)) continue;
-				if (!config.subchart_axis_x_tick_text_show) continue;
-				const lines = getXTickTextLines($$, painter, tickFormat, tick, ticks, isRotated, scale.subX, tickTextWidth);
-				let textX;
-				let textY;
-				if (isRotated) {
-					textX = x + 9 * tickTextDirection + (tickTextPosition.x || 0);
-					textY = ty + (tickTextPosition.y || 0);
-					ctx.textAlign = tickTextDirection > 0 ? "left" : "right";
-					ctx.textBaseline = "middle";
-				} else {
-					textX = tx + (tickTextPosition.x || 0);
-					textY = y + 9 * tickTextDirection + (tickTextPosition.y || 0);
-					ctx.textAlign = tickRotate ? tickRotate > 0 ? "left" : "right" : "center";
-					ctx.textBaseline = tickTextDirection > 0 ? "top" : "bottom";
-				}
-				painter.withState((textCtx) => {
-					textCtx.translate(textX, textY);
-					tickRotate && textCtx.rotate(tickRotate * Math.PI / 180);
-					lines.forEach((line, i) => {
-						textCtx.fillText(line, 0, i * lineHeight);
-					});
-				});
-			}
-		});
-	}
-	/**
-	* Draw the canvas subchart y/y2 axes.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawSubYAxes($$) {
-		const { config, scale, state: { margin2, width2, height2 } } = $$;
-		if (!config.subchart_show || width2 <= 0 || height2 <= 0) return;
-		["y", "y2"].forEach((id) => {
-			const subScale = id === "y2" ? scale.subY2 : scale.subY;
-			if (!config[`subchart_axis_${id}_show`] || !subScale) return;
-			this.drawYAxis($$, id, {
-				scale: subScale,
-				ticks: getYTickValues($$, id, void 0, true, subScale, `subchart_axis_${id}`),
-				format: getSubYTickFormat($$, id),
-				index: 0,
-				outerTick: config[`subchart_axis_${id}_tick_outer`] ?? config[`axis_${id}_tick_outer`],
-				margin: margin2,
-				width: width2,
-				height: height2,
-				prefix: `subchart_axis_${id}`,
-				tickShow: config[`subchart_axis_${id}_tick_show`],
-				tickTextShow: config[`subchart_axis_${id}_tick_text_show`],
-				tickTextPosition: config[`axis_${id}_tick_text_position`]
-			});
-		});
 	}
 	/**
 	* Draw chart title.
@@ -770,44 +582,6 @@ var CanvasAxisRenderer = class {
 		});
 	}
 	/**
-	* Draw visible grid lines.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawGrid($$) {
-		const { ctx, painter, theme: { style: { grid } } } = this;
-		const { config, scale, state: { height, margin, width } } = $$;
-		if (!grid.lineColor) return;
-		const isRotated = config.axis_rotated;
-		const x1 = margin.left;
-		const x2 = margin.left + width;
-		const y1 = margin.top;
-		const y2 = margin.top + height;
-		painter.withState(() => {
-			ctx.strokeStyle = grid.lineColor;
-			ctx.lineWidth = grid.lineWidth;
-			grid.dashArray.length && ctx.setLineDash(grid.dashArray);
-			if (config.grid_x_show && scale.x) painter.strokePath(() => {
-				for (const tick of getXTickValues($$)) {
-					const pos = getXPosition($$, tick);
-					if (!isDrawable(pos)) continue;
-					if (isRotated) painter.traceCrispLine(x1, margin.top + pos, x2, margin.top + pos, grid.lineWidth);
-					else painter.traceCrispLine(margin.left + pos, y1, margin.left + pos, y2, grid.lineWidth);
-				}
-			});
-			if (config.grid_y_show && scale.y) painter.strokePath(() => {
-				for (const tick of getYGridTickValues($$)) {
-					const value = normalizeYValue($$, tick);
-					const pos = scale.y(value);
-					if (!isDrawable(pos)) continue;
-					if (isRotated) painter.traceCrispLine(margin.left + pos, y1, margin.left + pos, y2, grid.lineWidth);
-					else painter.traceCrispLine(x1, margin.top + pos, x2, margin.top + pos, grid.lineWidth);
-				}
-			});
-			!config.grid_lines_front && this.drawGridLines($$);
-		});
-	}
-	/**
 	* Draw configured global regions.
 	* @param {object} $$ ChartInternal instance
 	* @private
@@ -857,85 +631,6 @@ var CanvasAxisRenderer = class {
 					});
 				}
 			}
-		});
-	}
-	/**
-	* Draw configured x/y grid lines and labels.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawGridLines($$) {
-		const { ctx, painter, theme: { style: { axis, grid } } } = this;
-		const { config, scale, state: { height, margin, width } } = $$;
-		const isRotated = config.axis_rotated;
-		const x1 = margin.left;
-		const x2 = margin.left + width;
-		const y1 = margin.top;
-		const y2 = margin.top + height;
-		if (!grid.lineColor) return;
-		painter.withState(() => {
-			ctx.strokeStyle = grid.lineColor;
-			ctx.lineWidth = grid.lineWidth;
-			ctx.font = grid.labelFont || axis.labelFont;
-			ctx.fillStyle = grid.labelColor;
-			ctx.textBaseline = "middle";
-			ctx.setLineDash([]);
-			const drawLabel = (text, x, y, rotated = false, style) => {
-				if (!text) return;
-				painter.text(text, x, y, {
-					...style,
-					angle: rotated ? -90 : 0
-				});
-			};
-			const drawLine = (line, axisId, draw) => {
-				const style = getGridLineCanvasStyle(this.theme.getGridLineStyle(axisId, line, "line"));
-				painter.strokePath(draw, style);
-			};
-			const getTextStyle = (axisId, line) => getGridTextCanvasStyle(this.theme.getGridLineStyle(axisId, line, "text"));
-			const drawXLine = (line) => {
-				if (line.value === void 0 || !scale.x) return;
-				const pos = getXPosition($$, line.value);
-				if (!isDrawable(pos)) return;
-				if (isRotated) {
-					const y = margin.top + pos;
-					drawLine(line, "x", () => {
-						painter.traceLine(x1, y, x2, y);
-					});
-					ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-					drawLabel(line.text, getLineTextPosition(line.position, x1, x2), y - 5, false, getTextStyle("x", line));
-				} else {
-					const x = margin.left + pos;
-					drawLine(line, "x", () => {
-						painter.traceLine(x, y1, x, y2);
-					});
-					ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-					drawLabel(line.text, x - 5, getRotatedLineTextPosition(line.position, y1, y2), true, getTextStyle("x", line));
-				}
-			};
-			const drawYLine = (line) => {
-				const targetScale = line.axis === "y2" ? scale.y2 : scale.y;
-				const axisId = line.axis === "y2" ? "y2" : "y";
-				if (line.value === void 0 || !targetScale) return;
-				const pos = targetScale(normalizeYValue($$, line.value, axisId));
-				if (!isDrawable(pos)) return;
-				if (isRotated) {
-					const x = margin.left + pos;
-					drawLine(line, "y", () => {
-						painter.traceLine(x, y1, x, y2);
-					});
-					ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-					drawLabel(line.text, x - 5, getRotatedLineTextPosition(line.position, y1, y2), true, getTextStyle("y", line));
-				} else {
-					const y = margin.top + pos;
-					drawLine(line, "y", () => {
-						painter.traceLine(x1, y, x2, y);
-					});
-					ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-					drawLabel(line.text, getLineTextPosition(line.position, x1, x2), y - 5, false, getTextStyle("y", line));
-				}
-			};
-			(config.grid_x_lines || []).forEach(drawXLine);
-			(config.grid_y_lines || []).forEach(drawYLine);
 		});
 	}
 	/**
@@ -1176,9 +871,9 @@ var CanvasAxisRenderer = class {
 		let textY;
 		if (isRotated) {
 			textX = x + 9 * tickTextDirection + (tickTextPosition.x || 0);
-			textY = ty + (tickTextPosition.y || 0);
+			textY = ty + (tickTextPosition.y || 0) + 3 - (lines.length - 1) * lineHeight / 2;
 			ctx.textAlign = getXTickTextAlign($$, options);
-			ctx.textBaseline = "middle";
+			ctx.textBaseline = "alphabetic";
 		} else if (tickRotate) {
 			const fontSize = getFontSize(tickFont);
 			const firstDy = tickTextPosition.y ? resolveTextOffset(tickTextPosition.y, fontSize) : .71 * fontSize;
@@ -1285,10 +980,12 @@ var CanvasAxisRenderer = class {
 				for (const { tx, ty } of drawableLineTicks) if (isRotated) painter.traceLine(tx, y, tx, y + 6 * tickDirection);
 				else painter.traceLine(x, ty, x + 6 * tickDirection, ty);
 			});
-			if (tickTextShow) for (const { tick, tx, ty } of drawableTicks) if (isRotated) painter.text(formatTick(format, tick), tx + (tickTextPosition.x || 0), y + 6 * tickTextDirection + (tickTextPosition.y || 0));
+			if (tickTextShow) for (const { tick, tx, ty } of drawableTicks) if (isRotated && tickTextDirection > 0) {
+				ctx.textBaseline = "alphabetic";
+				painter.text(formatTick(format, tick), tx + (tickTextPosition.x || 0), y + 9 * tickTextDirection + (tickTextPosition.y ? resolveTextOffset(tickTextPosition.y, getFontSize(tickFont)) : .71 * getFontSize(tickFont)));
+			} else if (isRotated) painter.text(formatTick(format, tick), tx + (tickTextPosition.x || 0), y + 6 * tickTextDirection + (tickTextPosition.y || 0));
 			else painter.text(formatTick(format, tick), x + 9 * tickTextDirection + (tickTextPosition.x || 0), ty + (tickTextPosition.y || 0));
 		});
 	}
 };
-//#endregion
-export { CanvasAxisRenderer as default, getXTickTextLines };
+export { CanvasAxisRenderer as default, getAxisTickFont, getHorizontalXAxisClipRect, getRotatedXAxisClipRect, getXOuterTickDirection, getXPosition, getXTickTextDirection, getXTickTextLineHeight, getXTickTextLines, getXTickTextWidth, isDrawable, isInAxisRange };

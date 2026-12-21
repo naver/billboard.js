@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isNumber } from "../../module/util/type-checks.js";
-import { getBBox, getBoundingRect, getElementPos, setTextValue } from "../../module/util/dom.js";
 import { $TEXT } from "../../config/classes.js";
-//#region src/ChartInternal/internals/title.ts
+import { getBBox, getBoundingRect, getElementPos, setTextValue } from "../../module/util/dom.js";
+import { isNumber } from "../../module/util/type-checks.js";
+// src/ChartInternal/internals/title.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -109,5 +109,4 @@ var title_default = {
 		return paddingTop + $$.getTextRect(title, $TEXT.title).height + paddingBottom;
 	}
 };
-//#endregion
 export { title_default as default };

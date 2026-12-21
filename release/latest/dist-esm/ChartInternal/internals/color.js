@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $ARC, $COLOR, $SHAPE } from "../../config/classes.js";
 import { document as doc } from "../../module/browser.js";
+import { KEY } from "../../module/Cache.js";
 import { isFunction, isObject, isString, notEmpty } from "../../module/util/type-checks.js";
 import { sanitize } from "../../module/sanitize.js";
-import { $ARC, $COLOR, $SHAPE } from "../../config/classes.js";
-import { KEY } from "../../module/Cache.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/internals/color.ts
+// src/ChartInternal/internals/color.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -247,5 +247,4 @@ var color_default = {
 		main.selectAll(isObject(d) ? `.${$ARC.arc}${$$.getTargetSelectorSuffix(d.id)}` : `.${$SHAPE.shape}-${d}`).style("fill", color);
 	}
 };
-//#endregion
 export { color_default as default };

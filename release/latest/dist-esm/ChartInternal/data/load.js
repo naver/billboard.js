@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { endall } from "../../module/util/object.js";
 import { $LEGEND } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
-//#region src/ChartInternal/data/load.ts
+import { endall } from "../../module/util/object.js";
+// src/ChartInternal/data/load.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -148,11 +148,10 @@ var load_default = {
 			hasLegendDefsPoint && $el.defs?.select(`#${$$.getDefsPointId(suffixId)}`).remove();
 		});
 		$$.data.targets = $$.data.targets.filter((t) => !unloadIds.has(t.id));
-		state.hasFunnel && $$.updateFunnel($$.data.targets);
+		$$.customTypeHooks?.afterUnload?.($$);
 		state.hasTreemap && $$.updateTargetsForTreemap($$.data.targets);
 		$$.updateTypesElements();
 		$T($el.svg.selectAll(targetIds.map((id) => $$.selectorTarget(id)))).style("opacity", "0").remove().call(endall, done);
 	}
 };
-//#endregion
 export { callDone, load_default as default };

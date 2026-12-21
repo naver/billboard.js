@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isFunction, isString } from "../../module/util/type-checks.js";
-import { addCssRules } from "../../module/util/dom.js";
 import { $SHAPE } from "../../config/classes.js";
-//#region src/ChartInternal/internals/style.ts
+import { addCssRules } from "../../module/util/dom.js";
+import { isFunction, isString } from "../../module/util/type-checks.js";
+// src/ChartInternal/internals/style.ts
 var style_default = {
 	/**
 	* Add props color css rule to given selector
@@ -44,5 +44,4 @@ var style_default = {
 		return useCssRule ? null : isFunction(v) ? v.bind(this) : v;
 	}
 };
-//#endregion
 export { style_default as default };

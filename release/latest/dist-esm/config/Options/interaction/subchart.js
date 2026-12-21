@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/interaction/subchart.ts
+// src/config/Options/interaction/subchart.ts
 /**
 * x Axis config options
 */
@@ -174,5 +174,4 @@ var subchart_default = {
 	subchart_init_range: void 0,
 	subchart_onbrush: () => {}
 };
-//#endregion
 export { subchart_default as default };

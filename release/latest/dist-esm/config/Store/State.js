@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Store/State.ts
+// src/config/Store/State.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -47,7 +47,7 @@ var State = class {
 			arcHeight: 0,
 			xAxisHeight: 0,
 			hasAxis: false,
-			hasFunnel: false,
+			customType: null,
 			hasRadar: false,
 			hasTreemap: false,
 			isCanvasMode: false,
@@ -200,5 +200,4 @@ var State = class {
 		};
 	}
 };
-//#endregion
 export { State as default };

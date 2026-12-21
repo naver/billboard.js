@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { namespaces, select } from "d3-selection";
 import { document as doc } from "../../../module/browser.js";
 import { isFunction, isObjectType, notEmpty } from "../../../module/util/type-checks.js";
 import { sanitize } from "../../../module/sanitize.js";
 import { toArray } from "../../../module/util/object.js";
-import { namespaces, select } from "d3-selection";
-//#region src/ChartInternal/shape/core/point.ts
+// src/ChartInternal/shape/core/point.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -117,5 +117,4 @@ var point_default = {
 		};
 	}
 };
-//#endregion
 export { point_default as default };

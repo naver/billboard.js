@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { hierarchy, treemap, treemapBinary, treemapDice, treemapResquarify, treemapSlice, treemapSliceDice, treemapSquarify } from "d3-hierarchy";
-//#region src/ChartInternal/shape/core/treemap.ts
+// src/ChartInternal/shape/core/treemap.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -93,5 +93,4 @@ var treemap_default = {
 		return $$.treemap(sortFn ? hierarchyData.sort(sortFn) : hierarchyData);
 	}
 };
-//#endregion
 export { treemap_default as default };

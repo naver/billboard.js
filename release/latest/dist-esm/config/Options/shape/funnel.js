@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/funnel.ts
+// src/config/Options/shape/funnel.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -56,5 +56,4 @@ var funnel_default = {
 	funnel_rotated: false,
 	funnel_spline: false
 };
-//#endregion
 export { funnel_default as default };

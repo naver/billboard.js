@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import x_default from "./x.js";
 import y_default from "./y.js";
 import y2_default from "./y2.js";
-//#region src/config/Options/axis/axis.ts
+// src/config/Options/axis/axis.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -108,5 +108,4 @@ var axis_default = {
 	...y_default,
 	...y2_default
 };
-//#endregion
 export { axis_default as default };

@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $ARC } from "../../config/classes.js";
 import { window as win } from "../../module/browser.js";
 import { isFunction, isObjectType } from "../../module/util/type-checks.js";
 import { setTextValue } from "../../module/util/dom.js";
-import { $ARC } from "../../config/classes.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/internals/text.arc.ts
+// src/ChartInternal/internals/text.arc.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -176,5 +176,4 @@ function redrawArcLabelLines(duration) {
 		} else $T(labelLineText, duration).style("opacity", "0");
 	});
 }
-//#endregion
 export { isLabelWithLine, redrawArcLabelLines };

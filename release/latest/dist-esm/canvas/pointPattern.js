@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { window as win } from "../module/browser.js";
 import { sanitize } from "../module/sanitize.js";
 import { withOpacity } from "./color.js";
-//#region src/canvas/pointPattern.ts
+// src/canvas/pointPattern.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -652,5 +652,4 @@ function drawPointPattern(painter, pattern, x, y, r, style, baseR = r) {
 		shapes.forEach(drawShape);
 	});
 }
-//#endregion
 export { drawPointPattern };

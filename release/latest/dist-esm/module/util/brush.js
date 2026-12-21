@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { brushSelection } from "d3-brush";
-//#region src/module/util/brush.ts
+// src/module/util/brush.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -39,5 +39,4 @@ function brushEmpty(ctx) {
 	if (selection) return selection[0] === selection[1];
 	return true;
 }
-//#endregion
 export { brushEmpty, getBrushSelection };

@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/bar.ts
+// src/config/Options/shape/bar.ts
 /**
 * bar config options
 */
@@ -153,5 +153,4 @@ var bar_default = {
 	bar_width_max: void 0,
 	bar_zerobased: true
 };
-//#endregion
 export { bar_default as default };

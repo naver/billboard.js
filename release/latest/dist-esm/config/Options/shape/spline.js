@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/spline.ts
+// src/config/Options/shape/spline.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -52,5 +52,4 @@ var spline_default = {
 *  }
 */
 spline_interpolation_type: "cardinal" };
-//#endregion
 export { spline_default as default };

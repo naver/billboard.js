@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/data/axis.ts
+// src/config/Options/data/axis.ts
 /**
 * Axis based chart data config options
 */
@@ -179,5 +179,4 @@ var axis_default = {
 	*/
 	data_stack_normalize: false
 };
-//#endregion
 export { axis_default as default };

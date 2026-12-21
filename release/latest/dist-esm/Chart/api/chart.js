@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { window as win } from "../../module/browser.js";
 import { isDefined, isEmpty, notEmpty } from "../../module/util/type-checks.js";
 import { cleanupWorkers } from "../../module/worker.js";
-//#region src/Chart/api/chart.ts
+// src/Chart/api/chart.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -104,7 +104,7 @@ var chart_default = {
 			$$.charts.splice($$.charts.indexOf(this), 1);
 			$$.charts.length === 0 && cleanupWorkers();
 			$$.unbindAllEvents();
-			svg?.select("*").interrupt();
+			svg?.selectAll("*").interrupt();
 			state.canvasFlowFrame !== null && win.cancelAnimationFrame?.(state.canvasFlowFrame);
 			state.canvasFlowFrame = null;
 			state.canvasFlowFinish = null;
@@ -180,5 +180,4 @@ var chart_default = {
 		return res;
 	}
 };
-//#endregion
 export { chart_default as default };

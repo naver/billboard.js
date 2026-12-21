@@ -5,13 +5,13 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isArray, isValue } from "../../module/util/type-checks.js";
-import { getPointer } from "../../module/util/dom.js";
-import { $AXIS, $COMMON, $FOCUS, $GRID } from "../../config/classes.js";
 import { select, selectAll } from "d3-selection";
-//#region src/ChartInternal/internals/grid.ts
+import { $AXIS, $COMMON, $FOCUS, $GRID } from "../../config/classes.js";
+import { getPointer } from "../../module/util/dom.js";
+import { isArray, isValue } from "../../module/util/type-checks.js";
+// src/ChartInternal/internals/grid.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -350,5 +350,4 @@ var grid_default = {
 		config[gridLines] = config[gridLines].filter(toShow);
 	}
 };
-//#endregion
 export { grid_default as default };

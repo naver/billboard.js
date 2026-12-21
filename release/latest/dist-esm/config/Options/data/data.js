@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/data/data.ts
+// src/config/Options/data/data.ts
 /**
 * data config options
 */
@@ -89,15 +89,19 @@ var data_default = {
 	* - area-step
 	* - area-step-range
 	* - bar
+	* - boxplot
 	* - bubble
+	* - bullet
 	* - candlestick
 	* - donut
 	* - funnel
 	* - gauge
+	* - heatmap
 	* - line
 	* - pie
 	* - polar
 	* - radar
+	* - sankey
 	* - scatter
 	* - spline
 	* - step
@@ -121,15 +125,19 @@ var data_default = {
 	*   areaStep,
 	*   areaStepRange,
 	*   bar,
+	*   boxplot,
 	*   bubble,
+	*   bullet,
 	*   candlestick,
 	*   donut,
 	*   funnel,
 	*   gauge,
+	*   heatmap,
 	*   line,
 	*   pie,
 	*   polar,
 	*   radar,
+	*   sankey,
 	*   scatter,
 	*   spline,
 	*   step,
@@ -147,7 +155,7 @@ var data_default = {
 	/**
 	* Set chart type for each data.<br>
 	* This setting overwrites data.type setting.
-	* - **NOTE:** `radar` and `treemap` type can't be combined with other types.
+	* - **NOTE:** `heatmap`, `radar`, `sankey` and `treemap` type can't be combined with other types.
 	* @name data․types
 	* @memberof Options
 	* @type {object}
@@ -170,15 +178,19 @@ var data_default = {
 	*   areaStep,
 	*   areaStepRange,
 	*   bar,
+	*   boxplot,
 	*   bubble,
+	*   bullet,
 	*   candlestick,
 	*   donut,
 	*   funnel,
 	*   gauge,
+	*   heatmap,
 	*   line,
 	*   pie,
 	*   polar,
 	*   radar,
+	*   sankey,
 	*   scatter,
 	*   spline,
 	*   step,
@@ -570,6 +582,7 @@ var data_default = {
 	* - `d` is the data clicked and element is the element clicked.
 	* - `element` is the current interacting svg element.
 	* - In this callback, `this` will be the Chart object.
+	* - For radar type, clicking an axis text calls it once for each data at the axis, with the axis text as the element.
 	* @name data․onclick
 	* @memberof Options
 	* @type {function}
@@ -833,6 +846,18 @@ var data_default = {
 	*   ],
 	*   type: "candlestick"
 	* }
+	*
+	* // for 'boxplot' type, data should contain:
+	* // - an array of [min, q1, median, q3, max, [outliers](optional), mean(optional)] data following the order
+	* // - or the list of the samples, when the 'boxplot.samples' option is set
+	* data: {
+	*   rows: [
+	*      ["data1", "data2"],
+	*      [[1, 3, 5, 7, 9], [2, 4, 6, 8, 10]],
+	*      [[2, 4, 6, 8, 12, [15]], [1, 3, 4, 6, 9, [], 4.5]]
+	*   ],
+	*   type: "boxplot"
+	* }
 	*/
 	data_rows: void 0,
 	/**
@@ -902,6 +927,39 @@ var data_default = {
 	*   ],
 	*   type: "candlestick"
 	* }
+	*
+	* // for 'boxplot' type, data should contain:
+	* // - an array of [min, q1, median, q3, max, [outliers](optional), mean(optional)] data following the order
+	* // - or the list of the samples, when the 'boxplot.samples' option is set
+	* data: {
+	*   columns: [
+	*      ["data1",
+	*          [1, 3, 5, 7, 9],
+	*          [2, 4, 6, 8, 12, [15], 5.5]  // with the outliers and the mean
+	*      ]
+	*   ],
+	*   type: "boxplot"
+	* }
+	*
+	* // for 'boxplot' type with the 'boxplot.samples' option
+	* data: {
+	*   columns: [
+	*      ["data1", [3, 5, 6, 7, 7, 8, 9, 12, 30], [2, 4, 4, 5, 6, 8, 20]]
+	*   ],
+	*   type: "boxplot"
+	* }
+	*
+	* // for 'boxplot' type, the pre-computed values as an object: {min, p25, median, p75, p95, max, mean, outliers}
+	* // ('q1' and 'q3' are the aliases of 'p25' and 'p75', 'p95', 'mean' and 'outliers' are optional)
+	* data: {
+	*   columns: [
+	*      ["data1",
+	*          {min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+	*          {min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35, mean: 20, outliers: [61]}
+	*      ]
+	*   ],
+	*   type: "boxplot"
+	* }
 	*/
 	data_columns: void 0,
 	/**
@@ -964,5 +1022,4 @@ var data_default = {
 	*/
 	data_empty_label_text: ""
 };
-//#endregion
 export { data_default as default };

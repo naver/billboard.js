@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isUndefined } from "../../module/util/type-checks.js";
-//#region src/Chart/api/group.ts
+// src/Chart/api/group.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -36,5 +36,4 @@ groups(groups) {
 	$$.redraw();
 	return config.data_groups;
 } };
-//#endregion
 export { group_default as default };

@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { notEmpty } from "../../module/util/type-checks.js";
-import { callFn, capitalize, getOption } from "../../module/util/object.js";
-import { isTabVisible } from "../../module/util/dom.js";
+import { transition } from "d3-transition";
 import { $COMMON, $SELECT, $TEXT } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
 import { generateWait } from "../../module/generator.js";
-import { transition } from "d3-transition";
-//#region src/ChartInternal/internals/redraw.ts
+import { callFn, capitalize, getOption } from "../../module/util/object.js";
+import { isTabVisible } from "../../module/util/dom.js";
+import { notEmpty } from "../../module/util/type-checks.js";
+// src/ChartInternal/internals/redraw.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -95,7 +95,8 @@ var redraw_default = {
 				"bar",
 				"candlestick",
 				"line",
-				"area"
+				"area",
+				...$$.getAxisTypes()
 			].forEach((v) => {
 				const name = capitalize(v);
 				if (/^(line|area)$/.test(v) && $$.hasTypeOf(name) || $$.hasType(v)) {
@@ -111,7 +112,7 @@ var redraw_default = {
 			$el.arcs && $$.redrawArc(duration, durationForExit, wth.Transform);
 			$el.radar && $$.redrawRadar();
 			$el.polar && $$.redrawPolar();
-			$el.funnel && $$.redrawFunnel();
+			state.customType && $$[`redraw${capitalize(state.customType)}`](wth.Transition);
 			treemap && $$.updateTreemap(durationForExit);
 		}
 		if (!state.resizing && !treemap && ($$.hasPointType() || state.hasRadar)) {
@@ -206,5 +207,4 @@ var redraw_default = {
 		$$.redraw(options);
 	}
 };
-//#endregion
 export { redraw_default as default };

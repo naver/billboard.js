@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/treemap.ts
+// src/config/Options/shape/treemap.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -87,5 +87,4 @@ var treemap_default = {
 	treemap_label_threshold: .05,
 	treemap_label_show: true
 };
-//#endregion
 export { treemap_default as default };

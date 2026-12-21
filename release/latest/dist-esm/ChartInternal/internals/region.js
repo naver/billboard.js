@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $REGION } from "../../config/classes.js";
+import { getBoundingRect } from "../../module/util/dom.js";
 import { isString, isValue } from "../../module/util/type-checks.js";
 import { parseDate } from "../../module/util/object.js";
-import { getBoundingRect } from "../../module/util/dom.js";
-import { $REGION } from "../../config/classes.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/internals/region.ts
+// src/ChartInternal/internals/region.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -112,5 +112,4 @@ var region_default = {
 		return !d.axis || d.axis === "x";
 	}
 };
-//#endregion
 export { region_default as default };

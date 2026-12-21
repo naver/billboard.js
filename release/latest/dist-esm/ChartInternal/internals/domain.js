@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { TYPE, TYPE_BY_CATEGORY } from "../../config/const.js";
+import { KEY } from "../../module/Cache.js";
+import { brushEmpty, getBrushSelection } from "../../module/util/brush.js";
 import { diffDomain, isDefined, isNumber, isObject, isValue, notEmpty } from "../../module/util/type-checks.js";
 import { getMinMax, parseDate, sortValue, toSet } from "../../module/util/object.js";
-import { brushEmpty, getBrushSelection } from "../../module/util/brush.js";
-import { KEY } from "../../module/Cache.js";
-//#region src/ChartInternal/internals/domain.ts
+// src/ChartInternal/internals/domain.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -89,10 +89,11 @@ function getTargetValueMinMax($$, targets) {
 		const target = targets[i];
 		const isCandlestick = $$.isCandlestickType?.(target);
 		const isSubchartCandlestick = !isCandlestick && !!$$.isSubchartSourceTypeOf?.(target, TYPE.CANDLESTICK);
+		const axisDomain = $$.getAxisTypeHooks?.(target)?.domainValues;
 		const { values } = target;
 		for (let j = 0; j < values.length; j++) {
 			const row = values[j];
-			let value = row.value;
+			let value = axisDomain ? axisDomain($$, row) : row.value;
 			if (!(isValue(value) || value === null)) continue;
 			const subchartCandlestickValue = isSubchartCandlestick ? $$.getSubchartCandlestickShapeValue?.(row, true) : void 0;
 			if (isNumber(subchartCandlestickValue)) value = subchartCandlestickValue;
@@ -322,7 +323,7 @@ var domain_default = {
 		const diff = diffDomain(domain);
 		let defaultValue;
 		if (axis.isCategorized() || isTimeSeriesTickCount) defaultValue = 0;
-		else if ($$.hasType("bar")) {
+		else if ($$.hasType("bar") || $$.hasAxisTypePadding?.()) {
 			const maxDataCount = $$.getMaxDataCount();
 			defaultValue = maxDataCount > 1 ? diff / (maxDataCount - 1) / 2 : .5;
 		} else defaultValue = $$.getResettedPadding(diff * .01);
@@ -480,5 +481,4 @@ var domain_default = {
 		return false;
 	}
 };
-//#endregion
 export { domain_default as default };

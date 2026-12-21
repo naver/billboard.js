@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/area.ts
+// src/config/Options/shape/area.ts
 /**
 * area config options
 */
@@ -75,5 +75,4 @@ var area_default = {
 	area_linearGradient: false,
 	area_zerobased: true
 };
-//#endregion
 export { area_default as default };

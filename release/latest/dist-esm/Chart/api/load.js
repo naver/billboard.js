@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { callDone } from "../../ChartInternal/data/load.js";
 import { requestIdleCallback } from "../../module/browser.js";
 import { isArray, isEmpty, isString } from "../../module/util/type-checks.js";
-import { callDone } from "../../ChartInternal/data/load.js";
-//#region src/Chart/api/load.ts
+// src/Chart/api/load.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -243,5 +243,4 @@ var load_default = {
 		});
 	}
 };
-//#endregion
 export { load_default as default };

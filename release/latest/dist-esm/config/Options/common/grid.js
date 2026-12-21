@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/common/grid.ts
+// src/config/Options/common/grid.ts
 var grid_default = {
 	/**
 	* Set related options
@@ -79,5 +79,4 @@ var grid_default = {
 	grid_front: false,
 	grid_lines_front: true
 };
-//#endregion
 export { grid_default as default };

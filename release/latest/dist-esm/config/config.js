@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isDefined, isObjectType } from "../module/util/type-checks.js";
-//#region src/config/config.ts
+// src/config/config.ts
 /**
 * Load configuration option
 * @param {object} config User's generation config value
@@ -34,5 +34,4 @@ function loadConfig(config) {
 	});
 	if (this.api) this.state.orgConfig = config;
 }
-//#endregion
 export { loadConfig };

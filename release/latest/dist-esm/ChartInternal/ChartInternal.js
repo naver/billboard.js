@@ -5,18 +5,20 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { document as doc, window as win } from "../module/browser.js";
-import { isBoolean, isFunction, isObject, isString, notEmpty } from "../module/util/type-checks.js";
-import { callFn, capitalize, extend, getOption, getRandom, sortValue } from "../module/util/object.js";
-import { convertInputType, hasStyle } from "../module/util/dom.js";
-import { checkModuleImport } from "../module/error.js";
+import { select } from "d3-selection";
+import { timeFormat, timeParse, utcFormat, utcParse } from "d3-time-format";
 import { $CIRCLE, $COMMON, $TEXT } from "../config/classes.js";
 import Options from "../config/Options/Options.js";
 import Store from "../config/Store/Store.js";
+import { document as doc, window as win } from "../module/browser.js";
 import Cache from "../module/Cache.js";
+import { checkModuleImport, getTypeMethod } from "../module/error.js";
 import { generateResize } from "../module/generator.js";
+import { callFn, capitalize, extend, getOption, getRandom, sortValue } from "../module/util/object.js";
+import { convertInputType, hasStyle } from "../module/util/dom.js";
+import { isBoolean, isFunction, isObject, isString, notEmpty } from "../module/util/type-checks.js";
 import convert_default from "./data/convert.js";
 import data_default from "./data/data.js";
 import load_default from "./data/load.js";
@@ -37,9 +39,7 @@ import tooltip_default from "./internals/tooltip.js";
 import transform_default from "./internals/transform.js";
 import type_default from "./internals/type.js";
 import shape_default from "./shape/shape.js";
-import { select } from "d3-selection";
-import { timeFormat, timeParse, utcFormat, utcParse } from "d3-time-format";
-//#region src/ChartInternal/ChartInternal.ts
+// src/ChartInternal/ChartInternal.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -61,8 +61,12 @@ function getTime() {
 */
 function getUnsupportedCanvasRenderType($$) {
 	if ($$.hasArcType()) return "arc charts";
-	if ($$.hasType("funnel")) return "funnel chart";
-	return null;
+	if ($$.state.customType) {
+		const unsupported = $$.customTypeHooks?.canvasUnsupported;
+		if (unsupported) return unsupported;
+		if (!$$.getCustomTypeParts()?.canvas) return `${$$.state.customType} chart without its canvas module`;
+	}
+	return $$.getUnsupportedCanvasPart?.() ?? null;
 }
 /**
 * Fall back to SVG when canvas mode is requested for unsupported chart types.
@@ -159,17 +163,25 @@ var ChartInternal = class {
 		$$.callPluginHook("$afterInit");
 		callFn($$.config.onafterinit, $$.api);
 	}
+	/**
+	* The hooks of the module of the custom type of the chart (see registerCustomType()).
+	* @private
+	*/
+	get customTypeHooks() {
+		const $$ = this;
+		return $$.state && $$.getCustomTypeParts()?.hooks;
+	}
 	init() {
 		const $$ = this;
 		const { config, state, $el } = $$;
 		const { boost_useCssRule, bindto } = config;
+		state.customType = $$.getCustomType();
 		checkModuleImport($$);
 		fallbackUnsupportedCanvasRenderMode($$);
 		const hasArcType = $$.hasArcType();
 		state.hasRadar = !state.hasAxis && $$.hasType("radar");
-		state.hasFunnel = !state.hasAxis && $$.hasType("funnel");
 		state.hasTreemap = !state.hasAxis && $$.hasType("treemap");
-		state.hasAxis = !hasArcType && !state.hasFunnel && !state.hasTreemap;
+		state.hasAxis = !hasArcType && !state.customType && !state.hasTreemap;
 		state.datetimeId = `bb-${+/* @__PURE__ */ new Date() * getRandom()}`;
 		if (boost_useCssRule) {
 			const styleEl = doc.createElement("style");
@@ -235,7 +247,7 @@ var ChartInternal = class {
 			config.axis_y2_show = false;
 			config.subchart_show = false;
 		}
-		if (config.render_mode !== "canvas" && ($$.hasPointType() || $$.hasLegendDefsPoint?.())) $$.point = $$.generatePoint();
+		if (config.render_mode !== "canvas" && ($$.hasPointType() || $$.hasLegendDefsPoint?.())) $$.point = getTypeMethod($$, "generatePoint").call($$);
 		if (state.hasAxis) {
 			$$.initClip();
 			format.extraLineClasses = $$.generateExtraLineClass();
@@ -261,7 +273,7 @@ var ChartInternal = class {
 	initWithData(data) {
 		const $$ = this;
 		const { config, scale, state, $el, org } = $$;
-		const { hasAxis, hasFunnel, hasTreemap } = state;
+		const { customType, hasAxis, hasTreemap } = state;
 		const hasInteraction = config.interaction_enabled;
 		const hasPolar = $$.hasType("polar");
 		const labelsBGColor = config.data_labels_backgroundColors;
@@ -341,7 +353,7 @@ var ChartInternal = class {
 		}
 		$$.updateSvgSize();
 		$$.bindResize();
-		const main = $el.svg.append("g").classed($COMMON.main, true).attr("transform", hasFunnel || hasTreemap ? null : $$.getTranslate("main"));
+		const main = $el.svg.append("g").classed($COMMON.main, true).attr("transform", customType || hasTreemap ? null : $$.getTranslate("main"));
 		$el.main = main;
 		config.subchart_show && $$.initSubchart();
 		config.tooltip_show && $$.initTooltip();
@@ -393,7 +405,8 @@ var ChartInternal = class {
 				"bar",
 				"bubble",
 				"candlestick",
-				"line"
+				"line",
+				...$$.getAxisTypes()
 			];
 			if ($$.config.bar_front) shapes.push(shapes.shift());
 			for (const shape of shapes) {
@@ -401,7 +414,7 @@ var ChartInternal = class {
 				if (shape === "line" && $$.hasTypeOf(name) || $$.hasType(shape)) types.push(name);
 			}
 		} else if (hasTreemap) types.push("Treemap");
-		else if ($$.hasType("funnel")) types.push("Funnel");
+		else if ($$.state.customType) types.push(capitalize($$.state.customType));
 		else {
 			const hasPolar = $$.hasType("polar");
 			const hasGauge = $$.hasType("gauge");
@@ -410,7 +423,7 @@ var ChartInternal = class {
 			else if (hasRadar) types.push("Radar");
 			else if (hasPolar) types.push("Polar");
 		}
-		for (const type of types) $$[`init${type}`]();
+		for (const type of types) getTypeMethod($$, `init${type}`).call($$);
 		if (notEmpty($$.config.data_labels) && !$$.hasArcType(null, ["radar"])) $$.initText();
 	}
 	/**
@@ -463,15 +476,17 @@ var ChartInternal = class {
 	*/
 	updateTargets(targets) {
 		const $$ = this;
-		const { hasAxis, hasFunnel, hasRadar, hasTreemap } = $$.state;
-		const helper = (type) => $$[`updateTargetsFor${type}`](targets.filter($$[`is${type}Type`].bind($$)));
+		const { customType, hasAxis, hasRadar, hasTreemap } = $$.state;
+		const helper = (type) => getTypeMethod($$, `updateTargetsFor${type}`).call($$, targets.filter($$[`is${type}Type`].bind($$)));
 		$$.updateTargetsForText(targets);
 		if (hasAxis) {
-			for (const shape of [
+			const shapes = [
 				"bar",
 				"candlestick",
-				"line"
-			]) {
+				"line",
+				...$$.getAxisTypes()
+			];
+			for (const shape of shapes) {
 				const name = capitalize(shape);
 				if (shape === "line" && $$.hasTypeOf(name) || $$.hasType(shape)) helper(name);
 			}
@@ -481,7 +496,7 @@ var ChartInternal = class {
 			if (hasRadar) type = "Radar";
 			else if ($$.hasType("polar")) type = "Polar";
 			helper(type);
-		} else if (hasFunnel) helper("Funnel");
+		} else if (customType) helper(capitalize(customType));
 		else if (hasTreemap) helper("Treemap");
 		const hasPointType = $$.hasType("bubble") || $$.hasType("scatter");
 		if (hasPointType) $$.updateTargetForCircle?.();
@@ -612,5 +627,4 @@ extend(ChartInternal.prototype, [
 	transform_default,
 	type_default
 ]);
-//#endregion
 export { ChartInternal as default };

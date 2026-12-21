@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isDefined, isObject } from "../../module/util/type-checks.js";
-import { extend, getMinMax, parseDate } from "../../module/util/object.js";
 import { zoomIdentity, zoomTransform } from "d3-zoom";
-//#region src/Chart/api/zoom.ts
+import { extend, getMinMax, parseDate } from "../../module/util/object.js";
+import { isDefined, isObject } from "../../module/util/type-checks.js";
+// src/Chart/api/zoom.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -41,7 +41,7 @@ import { zoomIdentity, zoomTransform } from "d3-zoom";
 *  // Domain value may not be exact returning approximately values.
 *  chart.zoom();
 */
-const zoom$1 = function(domainValue) {
+const zoom = function(domainValue) {
 	const $$ = this.internal;
 	const { axis, config, org, scale, state } = $$;
 	let domain;
@@ -71,7 +71,7 @@ const zoom$1 = function(domainValue) {
 	}
 	return state.domain ?? domain;
 };
-extend(zoom$1, {
+extend(zoom, {
 	/**
 	* Enable and disable zooming.
 	* @function zoom․enable
@@ -170,7 +170,7 @@ extend(zoom$1, {
 	}
 });
 var zoom_default = {
-	zoom: zoom$1,
+	zoom,
 	/**
 	* Unzoom zoomed area
 	* - **NOTE:** Calling .unzoom() will not trigger zoom events.
@@ -193,5 +193,4 @@ var zoom_default = {
 		}
 	}
 };
-//#endregion
 export { zoom_default as default };

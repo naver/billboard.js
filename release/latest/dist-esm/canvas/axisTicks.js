@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { parseDate } from "../module/util/object.js";
 import { getScale } from "../ChartInternal/internals/scale.js";
+import { parseDate } from "../module/util/object.js";
 import { getCanvasComparableValue, getCanvasComparableXDomain } from "./util.js";
-//#region src/canvas/axisTicks.ts
+// src/canvas/axisTicks.ts
 /**
 * Get tick option value for main/subchart canvas axes.
 * @param {object} config Chart config
@@ -210,7 +210,7 @@ function isInCurrentXDomain($$, value, tolerance = 0) {
 * @private
 */
 function getHalfNeighborDistance(comparableValues, index) {
-	const distances = [index > 0 ? Math.abs(comparableValues[index] - comparableValues[index - 1]) : Infinity, index < comparableValues.length - 1 ? Math.abs(comparableValues[index + 1] - comparableValues[index]) : Infinity].filter(Number.isFinite);
+	const distances = [index > 0 ? Math.abs(comparableValues[index] - comparableValues[index - 1]) : 1e400, index < comparableValues.length - 1 ? Math.abs(comparableValues[index + 1] - comparableValues[index]) : 1e400].filter(Number.isFinite);
 	const distance = Math.min(...distances);
 	return Number.isFinite(distance) ? distance / 2 : 0;
 }
@@ -291,7 +291,7 @@ function filterXDataTicksForZoom($$, dataTicks) {
 	const includeNearest = (edge) => {
 		const index = lowerBoundNumbers(comparable, edge);
 		let nearestIndex = -1;
-		let nearestDistance = Infinity;
+		let nearestDistance = 1e400;
 		for (const candidate of [index - 1, index]) {
 			const distance = Math.abs(comparable[candidate] - edge);
 			if (distance < nearestDistance) {
@@ -731,5 +731,4 @@ function getYGridTickValues($$) {
 	if (generated?.length) return generated;
 	return config.grid_y_ticks ? cullTicks(getYTickValues($$, "y", void 0, false), config.grid_y_ticks) : getYTickValues($$, "y", void 0, false);
 }
-//#endregion
 export { getAdditionalAxisScale, getAdditionalAxisTickFormat, getAdditionalAxisTickValues, getSubXTickLineValues, getSubXTickValues, getXScale, getXTickLinePosition, getXTickLineValues, getXTickValues, getYGridTickValues, getYTickValues, isSameTickValue, normalizeXValue, normalizeYValue };

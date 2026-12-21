@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { requestAnimationFrame } from "../browser.js";
-import { isArray, isDefined, isFunction, isNumber, isObject, isString, notEmpty } from "./type-checks.js";
 import { sanitize } from "../sanitize.js";
-//#region src/module/util/object.ts
+import { isArray, isDefined, isFunction, isNumber, isObject, isString, notEmpty } from "./type-checks.js";
+// src/module/util/object.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -159,7 +159,15 @@ function getUnique(data) {
 * @private
 */
 function mergeArray(arr) {
-	return arr && arr.length ? arr.reduce((p, c) => p.concat(c)) : [];
+	if (!arr?.length) return [];
+	if (arr.length === 1) return arr[0];
+	const out = [];
+	for (let i = 0; i < arr.length; i++) {
+		const item = arr[i];
+		if (Array.isArray(item)) for (let j = 0; j < item.length; j++) out.push(item[j]);
+		else out.push(item);
+	}
+	return out;
 }
 /**
 * Merge object returning new object
@@ -208,7 +216,7 @@ function getMinMax(type, data) {
 	let res = data.filter((v) => notEmpty(v));
 	if (res.length) {
 		if (isNumber(res[0])) {
-			let result = type === "min" ? Infinity : -Infinity;
+			let result = type === "min" ? 1e400 : -1e400;
 			for (const v of res) if (type === "min" ? v < result : v > result) result = v;
 			res = result;
 		} else if (res[0] instanceof Date) res = sortValue(res, type === "min")[0];
@@ -352,5 +360,4 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
 	});
 	return map;
 }
-//#endregion
 export { callFn, camelize, capitalize, deepClone, endall, extend, findIndex, getMinMax, getOption, getRandom, getRange, getUnique, hasValue, mergeArray, mergeObj, parseDate, parseShorthand, runUntil, sortValue, toArray, toMap, toSet, tplProcess };

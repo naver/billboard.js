@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isFunction, isNumber, isObject, isString } from "../module/util/type-checks.js";
 import { parseShorthand, tplProcess } from "../module/util/object.js";
 import { getFontSize, isCanvasBubbleType, isCanvasCandlestickType, isCanvasLineType, isCanvasScatterType } from "./util.js";
-//#region src/canvas/labels.ts
+// src/canvas/labels.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -156,7 +156,7 @@ function getLabelImagePosition($$, option, text, x, y, d) {
 */
 function getLabelColor($$, d, fallback) {
 	const color = $$.updateTextColor?.(d);
-	return typeof color === "string" ? color : $$.isTreemapType?.(d) ? fallback : $$.color?.(d) || fallback;
+	return typeof color === "string" ? color : $$.getCustomTypeHooks?.(d)?.themeTextColor || $$.isTreemapType?.(d) ? fallback : $$.color?.(d) || fallback;
 }
 /**
 * Get canvas fill style for data label background.
@@ -375,5 +375,4 @@ function getPointLabelAnchor($$, ctx, d, x, y) {
 		y
 	};
 }
-//#endregion
 export { drawLabelDecorations, getCanvasTextAlign, getExpandedFocusMatcher, getLabelBackgroundColor, getLabelBorderOption, getLabelColor, getLabelDecorationBox, getLabelImageOption, getLabelImagePosition, getLabelImageUrl, getLabelPosition, getLabelRotateAnchor, getLabelRowKey, getLabelText, getLabelValue, getPointLabelAnchor, getRotatedLabelPosition };

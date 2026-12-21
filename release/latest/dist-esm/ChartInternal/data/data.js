@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $BAR, $CANDLESTICK, $COMMON } from "../../config/classes.js";
 import { TYPE } from "../../config/const.js";
-import { isArray, isBoolean, isDefined, isFunction, isNumber, isObject, isObjectType, isString, isUndefined, isValue, notEmpty } from "../../module/util/type-checks.js";
+import { KEY } from "../../module/Cache.js";
 import { findIndex, getUnique, hasValue, mergeArray, parseDate, sortValue } from "../../module/util/object.js";
 import { getScrollPosition, getTransformCTM, hasViewBox } from "../../module/util/dom.js";
-import { $BAR, $CANDLESTICK, $COMMON } from "../../config/classes.js";
-import { KEY } from "../../module/Cache.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/data/data.ts
+import { isArray, isBoolean, isDefined, isFunction, isNumber, isObject, isObjectType, isString, isUndefined, isValue, notEmpty } from "../../module/util/type-checks.js";
+// src/ChartInternal/data/data.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -221,8 +221,8 @@ var data_default = {
 	*/
 	getMinMaxValue(data) {
 		const getBaseValue = this.getBaseValue.bind(this);
-		let min = Infinity;
-		let max = -Infinity;
+		let min = 1e400;
+		let max = -1e400;
 		const targets = data || this.data.targets.map((t) => t.values);
 		for (let i = 0; i < targets.length; i++) {
 			const v = targets[i];
@@ -421,7 +421,7 @@ var data_default = {
 	},
 	mapToTargetIds(ids) {
 		const $$ = this;
-		return ids ? isArray(ids) ? ids.concat() : [ids] : $$.mapToIds($$.data.targets);
+		return ids || ids === "" ? normalizeTargetIds(ids).slice() : $$.mapToIds($$.data.targets);
 	},
 	hasTarget(targets, id) {
 		const ids = this.mapToIds(targets);
@@ -517,8 +517,10 @@ var data_default = {
 		}
 		targets.forEach((t) => {
 			const data = [];
+			const axisDomain = $$.getAxisTypeHooks?.(t)?.domainValues;
 			t.values.filter(({ value }) => isValue(value) || value === null).forEach((v) => {
 				let { value } = v;
+				if (axisDomain) value = axisDomain($$, v);
 				if (value !== null && $$.isCandlestickType(v)) value = isArray(value) ? value.slice(0, 4) : [
 					value.open,
 					value.high,
@@ -570,7 +572,12 @@ var data_default = {
 		let fn;
 		if (orderAsc || orderDesc) {
 			const reducer = (p, c) => p + Math.abs(c.value);
-			const sum = (v) => isNumber(v) ? v : "values" in v ? v.values.reduce(reducer, 0) : v.value;
+			const sums = /* @__PURE__ */ new WeakMap();
+			const sum = (v) => {
+				if (isNumber(v)) return v;
+				if (!sums.has(v)) sums.set(v, "values" in v ? v.values.reduce(reducer, 0) : v.value);
+				return sums.get(v);
+			};
 			fn = (t1, t2) => {
 				const t1Sum = sum(t1);
 				const t2Sum = sum(t2);
@@ -774,8 +781,7 @@ var data_default = {
 			const maxDx = sensitivity;
 			const scan = (index, direction) => {
 				for (let i = index; i >= 0 && i < len; i += direction) {
-					const v = values[i];
-					if (Math.abs(xScale(v.x) - pointerX) > maxDx) break;
+					if (Math.abs(xScale(values[i].x) - pointerX) > maxDx) break;
 					add(i);
 				}
 			};
@@ -804,8 +810,9 @@ var data_default = {
 			if (!v || !isValue(v.value)) continue;
 			const isBar = $$.isBarType(v.id);
 			const isCandle = $$.isCandlestickType(v.id);
-			if (isBar || isCandle) {
-				const selector = isBar ? `.${$BAR.chartBar}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$BAR.bar}-${v.index}` : `.${$CANDLESTICK.chartCandlestick}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$CANDLESTICK.candlestick}-${v.index} path`;
+			const axisHit = $$.getAxisTypeHooks(v.id)?.hit;
+			if (isBar || isCandle || axisHit) {
+				const selector = axisHit ? axisHit($$, v) : isBar ? `.${$BAR.chartBar}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$BAR.bar}-${v.index}` : `.${$CANDLESTICK.chartCandlestick}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$CANDLESTICK.candlestick}-${v.index} path`;
 				if (!closest && $$.isWithinBar(main.select(selector).node())) closest = v;
 			} else {
 				const d = $$.dist(v, pos);
@@ -1009,5 +1016,4 @@ var data_default = {
 		return d?.[0] ?? d;
 	}
 };
-//#endregion
 export { data_default as default };

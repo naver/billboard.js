@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { TYPE, TYPE_BY_CATEGORY } from "../config/const.js";
-//#region src/canvas/util.ts
+// src/canvas/util.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -314,5 +314,4 @@ function markCanvasPointOccupancy(grid, x, y) {
 	grid.data[index] = 1;
 	return true;
 }
-//#endregion
 export { DENSE_SCATTER_POINT_CULL_THRESHOLD, createCanvasPointOccupancyGrid, getCanvasComparableValue, getCanvasComparableXDomain, getCanvasShapeIndices, getCanvasTargetType, getCanvasTargetVisibleRange, getFontSize, hasCanvasDrawableValue, isCanvasAreaType, isCanvasBarType, isCanvasBubbleType, isCanvasCandlestickType, isCanvasLineType, isCanvasPointType, isCanvasScatterType, isCanvasTargetSupported, isCanvasTreemapType, isFiniteCanvasCoordinate, markCanvasPointOccupancy };

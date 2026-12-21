@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import axis_default from "../../Chart/api/axis.js";
 import group_default from "../../Chart/api/group.js";
@@ -16,7 +16,7 @@ import clip_default from "../../ChartInternal/internals/clip.js";
 import size_axis_default from "../../ChartInternal/internals/size.axis.js";
 import axis_default$1 from "../Options/axis/axis.js";
 import axis_default$2 from "../Options/data/axis.js";
-//#region src/config/resolver/axis.ts
+// src/config/resolver/axis.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -39,5 +39,4 @@ const options = {
 	optDataAxis: axis_default$2,
 	optAxis: axis_default$1
 };
-//#endregion
 export { api, internal, options };

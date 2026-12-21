@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { area, line } from "d3-shape";
-//#region src/ChartInternal/shape/core/path.ts
+// src/ChartInternal/shape/core/path.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -157,5 +157,4 @@ function generateDrawAreaPath($$, areaIndices, isSub, context) {
 		return path || (context ? void 0 : "M 0 0");
 	};
 }
-//#endregion
 export { generateDrawAreaPath, generateDrawLinePath };

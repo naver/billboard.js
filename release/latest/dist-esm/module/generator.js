@@ -5,13 +5,13 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { cancelAnimationFrame, cancelIdleCallback, requestAnimationFrame, requestIdleCallback, window as win } from "./browser.js";
 import { isArray, isNumber } from "./util/type-checks.js";
-import { runUntil } from "./util/object.js";
 import { isTabVisible } from "./util/dom.js";
-//#region src/module/generator.ts
+import { runUntil } from "./util/object.js";
+// src/module/generator.ts
 const { setTimeout, clearTimeout } = win;
 /**
 * Generate resize queue function
@@ -100,5 +100,4 @@ function generateWait() {
 	};
 	return f;
 }
-//#endregion
 export { generateResize, generateWait };

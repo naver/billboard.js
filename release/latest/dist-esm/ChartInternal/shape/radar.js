@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isDefined, isEmpty, isNumber, isUndefined } from "../../module/util/type-checks.js";
-import { getMinMax, getRange, toArray } from "../../module/util/object.js";
-import { getBoundingRect, getPathBox, setTextValue } from "../../module/util/dom.js";
+import { select } from "d3-selection";
 import { $AXIS, $COMMON, $LEVEL, $RADAR, $SHAPE, $TEXT } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/shape/radar.ts
+import { getBoundingRect, getPathBox, setTextValue } from "../../module/util/dom.js";
+import { getMinMax, getRange, toArray } from "../../module/util/object.js";
+import { isDefined, isEmpty, isNumber, isUndefined } from "../../module/util/type-checks.js";
+// src/ChartInternal/shape/radar.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -45,6 +45,11 @@ var radar_default = {
 			$el.radar.axes = $el.radar.append("g").attr("class", $AXIS.axis);
 			$el.radar.shapes = $el.radar.append("g").attr("class", $SHAPE.shapes);
 			current.dataMax = config.radar_axis_max || $$.getMinMaxData().max[0].value;
+			config.interaction_enabled && $el.radar.shapes.on("click", (event) => {
+				const { target } = event;
+				const data = /^circle$/i.test(target.tagName) ? select(target).datum() : null;
+				data?.id && config.data_onclick.bind($$.api)(data, target);
+			});
 			if (config.radar_axis_text_show) {
 				config.interaction_enabled && $$.bindRadarEvent();
 				$$.updateRadarLevel();
@@ -206,7 +211,15 @@ var radar_default = {
 			const index = $$.getDataIndexFromEvent(event);
 			$$.selectRectForSingle(svg.node(), index);
 			isMouse ? $$.setOverOut(true, index) : $$.callOverOutForTouch(index);
-		}, isMouse ? void 0 : { passive: true }).on("mouseout", isMouse ? hide : null);
+		}, isMouse ? void 0 : { passive: true }).on("mouseout", isMouse ? hide : null).on("click", (event) => {
+			const index = $$.getDataIndexFromEvent(event);
+			if (isUndefined(index)) return;
+			const target = /tspan/i.test(event.target.tagName) ? event.target.parentNode : event.target;
+			$$.filterTargetsToShow($$.data.targets).forEach((t) => {
+				const data = $$.getValueOnIndex(t.values, index);
+				data && config.data_onclick.bind($$.api)(data, target);
+			});
+		});
 		if (!isMouse) svg.on("touchstart", hide, { passive: true });
 	},
 	updateRadarShape() {
@@ -238,5 +251,4 @@ var radar_default = {
 		return this.cache.get(cacheKeyPoints)[d.id][d.index][1];
 	}
 };
-//#endregion
 export { radar_default as default };

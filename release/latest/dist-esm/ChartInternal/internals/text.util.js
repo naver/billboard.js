@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $TEXT } from "../../config/classes.js";
+import { getBBox, getBoundingRect } from "../../module/util/dom.js";
 import { isFunction, isNumber } from "../../module/util/type-checks.js";
 import { parseShorthand, toMap, tplProcess } from "../../module/util/object.js";
-import { getBBox, getBoundingRect } from "../../module/util/dom.js";
-import { $TEXT } from "../../config/classes.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/internals/text.util.ts
+// src/ChartInternal/internals/text.util.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -212,5 +212,4 @@ function updateTextImagePos(textNode, pos, textRect) {
 function batchGetBBox(elements) {
 	return toMap(elements, (element) => element, (element) => getBBox(element, true));
 }
-//#endregion
 export { batchGetBBox, getRotateAnchor, getTextPos, meetsLabelThreshold, setRotatePos, updateTextBorder, updateTextImage, updateTextImagePos };

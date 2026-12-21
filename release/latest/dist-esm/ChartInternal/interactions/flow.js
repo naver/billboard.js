@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { diffDomain } from "../../module/util/type-checks.js";
 import classes_default from "../../config/classes.js";
 import { generateWait } from "../../module/generator.js";
-//#region src/ChartInternal/interactions/flow.ts
+import { diffDomain } from "../../module/util/type-checks.js";
+// src/ChartInternal/interactions/flow.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -166,5 +166,4 @@ var flow_default = {
 		return `translate(${translateX},0) scale(${scaleX},1)`;
 	}
 };
-//#endregion
 export { flow_default as default };

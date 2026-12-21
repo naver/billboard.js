@@ -5,13 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { TYPE } from "../config/const.js";
-import { getTreemapNodeRect } from "../ChartInternal/shape/core/geometry.js";
-import { createCanvasPointOccupancyGrid, getCanvasShapeIndices, getCanvasTargetVisibleRange, hasCanvasDrawableValue, isCanvasBarType, isCanvasBubbleType, isCanvasCandlestickType, isCanvasPointType, isCanvasScatterType, isCanvasTargetSupported, isCanvasTreemapType, isFiniteCanvasCoordinate, markCanvasPointOccupancy } from "./util.js";
 import { getCanvasBarGeometry, getCanvasCandlestickGeometry } from "./geometry.js";
-//#region src/canvas/HitDetector.ts
+import { createCanvasPointOccupancyGrid, getCanvasShapeIndices, getCanvasTargetVisibleRange, hasCanvasDrawableValue, isCanvasBarType, isCanvasBubbleType, isCanvasCandlestickType, isCanvasPointType, isCanvasScatterType, isCanvasTargetSupported, isFiniteCanvasCoordinate, markCanvasPointOccupancy } from "./util.js";
+// src/canvas/HitDetector.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -132,7 +131,7 @@ var HitDetector = class {
 		this.pointGrid = /* @__PURE__ */ new Map();
 		this.maxPointSensitivity = HIT_DISTANCE;
 		this.indexAxis = $$.config.axis_rotated ? "y" : "x";
-		this.plot = $$.state.hasTreemap ? {
+		this.plot = $$.state.customType || $$.state.hasTreemap ? {
 			x: 0,
 			y: 0,
 			w: current.width,
@@ -143,7 +142,7 @@ var HitDetector = class {
 			w: width,
 			h: height
 		};
-		this.grouped = !!$$.config.tooltip_grouped && !$$.state.hasTreemap;
+		this.grouped = !!$$.config.tooltip_grouped && !$$.state.customType && !$$.state.hasTreemap;
 		this.pointBased = !($$.config.axis_x_forceAsSingle && this.grouped) && (!!$$.isMultipleX?.() || targets.some((target) => isCanvasScatterType($$, target) || isCanvasBubbleType($$, target)));
 		const indexMap = this.grouped && (!this.pointBased || $$.config.data_selection_enabled && $$.config.data_selection_grouped) ? /* @__PURE__ */ new Map() : null;
 		const addIndex = (x, y, data) => {
@@ -155,22 +154,14 @@ var HitDetector = class {
 				data
 			});
 		};
-		if ($$.state.hasTreemap) {
-			const root = $$.getTreemapRoot?.($$.data.targets);
-			const nodes = root?.children || [];
-			for (const node of nodes) {
-				const { data } = node;
-				if (!isCanvasTreemapType($$, data)) continue;
-				const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
-				if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h)) continue;
-				this.addBar({
-					x,
-					y,
-					w,
-					h,
-					data
-				});
-			}
+		if ($$.state.customType) {
+			$$.getCustomTypeParts()?.canvas?.hits?.call($$, this);
+			this.indices = [];
+			return;
+		}
+		const exclusive = $$.getCanvasTypeParts?.().find((part) => part.exclusive);
+		if (exclusive) {
+			exclusive.hits?.call($$, this);
 			this.indices = [];
 			return;
 		}
@@ -226,6 +217,12 @@ var HitDetector = class {
 				}
 			});
 		}
+		$$.getAxisTypeParts?.().forEach((part) => part.canvas?.hits?.call($$, this, {
+			shape,
+			targets,
+			margin,
+			addIndex
+		}));
 		const { cx, cy } = shape.pos;
 		if (cx && cy) targets.filter(isCanvasPointType.bind(null, $$)).filter((target) => isCanvasTargetSupported($$, target, HIT_GROUPED_TYPE_FILTERS)).forEach((target) => {
 			const range = getCanvasTargetVisibleRange($$, target);
@@ -260,7 +257,7 @@ var HitDetector = class {
 	hitBar(mx, my) {
 		for (const item of getGridItems(this.barGrid, mx, my, BAR_CELL_SIZE)) {
 			const { w = 0, h = 0 } = item;
-			if (mx >= item.x && mx <= item.x + w && my >= item.y && my <= item.y + h) return item.data;
+			if (mx >= item.x && mx <= item.x + w && my >= item.y && my <= item.y + h && (!item.hit || item.hit(mx, my))) return item.data;
 		}
 		return null;
 	}
@@ -420,5 +417,4 @@ var HitDetector = class {
 		return previous && Math.abs(previous[indexAxis] - value) < Math.abs(current[indexAxis] - value) ? previous : current;
 	}
 };
-//#endregion
 export { HitDetector as default };

@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isNumber } from "../../module/util/type-checks.js";
-//#region src/ChartInternal/internals/size.axis.ts
+// src/ChartInternal/internals/size.axis.ts
 var size_axis_default = {
 	/**
 	* Get Axis size according its position
@@ -97,5 +97,4 @@ var size_axis_default = {
 		return width > (tickCountWithPadding ? xAxisLength / tickCountWithPadding : 0);
 	}
 };
-//#endregion
 export { size_axis_default as default };

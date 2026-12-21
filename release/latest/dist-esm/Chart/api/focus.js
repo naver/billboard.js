@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { $FOCUS, $GAUGE } from "../../config/classes.js";
 import { select } from "d3-selection";
-//#region src/Chart/api/focus.ts
+import { $FOCUS, $GAUGE } from "../../config/classes.js";
+// src/Chart/api/focus.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -59,6 +59,7 @@ var focus_default = {
 		$$.toggleFocusLegend(targetIds, true);
 		state.focusedTargetIds = new Set(targetIds);
 		targetIds.forEach((id) => state.defocusedTargetIds.delete(id));
+		$$.customTypeHooks?.afterFocus?.($$);
 	},
 	/**
 	* This API fades out specified targets and reverts the others.<br><br>
@@ -97,6 +98,7 @@ var focus_default = {
 		$$.toggleFocusLegend(targetIds, false);
 		targetIds.forEach((id) => state.focusedTargetIds.delete(id));
 		state.defocusedTargetIds = new Set(targetIds);
+		$$.customTypeHooks?.afterFocus?.($$);
 	},
 	/**
 	* Revert focused or defocused state to initial state.<br><br>
@@ -140,7 +142,7 @@ var focus_default = {
 		resetLegend();
 		state.focusedTargetIds = /* @__PURE__ */ new Set();
 		state.defocusedTargetIds = /* @__PURE__ */ new Set();
+		$$.customTypeHooks?.afterFocus?.($$);
 	}
 };
-//#endregion
 export { focus_default as default };

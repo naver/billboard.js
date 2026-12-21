@@ -5,17 +5,17 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { TYPE } from "../../config/const.js";
-import { isFunction, isNumber, isObjectType, isUndefined, isValue, notEmpty } from "../../module/util/type-checks.js";
-import { capitalize, getUnique, parseDate } from "../../module/util/object.js";
-import { getPointer, getRectSegList } from "../../module/util/dom.js";
-import classes_default from "../../config/classes.js";
-import { KEY } from "../../module/Cache.js";
 import { select } from "d3-selection";
 import { curveBasis, curveBasisClosed, curveBasisOpen, curveBundle, curveCardinal, curveCardinalClosed, curveCardinalOpen, curveCatmullRom, curveCatmullRomClosed, curveCatmullRomOpen, curveLinear, curveLinearClosed, curveMonotoneX, curveMonotoneY, curveNatural, curveStep, curveStepAfter, curveStepBefore } from "d3-shape";
-//#region src/ChartInternal/shape/shape.ts
+import classes_default from "../../config/classes.js";
+import { TYPE } from "../../config/const.js";
+import { KEY } from "../../module/Cache.js";
+import { capitalize, getUnique, parseDate } from "../../module/util/object.js";
+import { getPointer, getRectSegList } from "../../module/util/dom.js";
+import { isFunction, isNumber, isObjectType, isUndefined, isValue, notEmpty } from "../../module/util/type-checks.js";
+// src/ChartInternal/shape/shape.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -194,7 +194,8 @@ var shape_default = {
 			"bar",
 			"candlestick",
 			"line",
-			"area"
+			"area",
+			...$$.getAxisTypes()
 		].forEach((v) => {
 			const name = capitalize(v);
 			if ($$.hasType(v) || $$.hasTypeOf(name) || v === "line" && ($$.hasType("bubble") || $$.hasType("scatter"))) {
@@ -815,5 +816,4 @@ var shape_default = {
 		return sx < mouse[0] && mouse[0] < ex && ey < mouse[1] && mouse[1] < sy;
 	}
 };
-//#endregion
 export { shape_default as default, getShapeColorWithGradient, initShapeElement, updateTargetsForShape };

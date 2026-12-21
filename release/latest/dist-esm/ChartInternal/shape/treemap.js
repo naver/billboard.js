@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isFunction } from "../../module/util/type-checks.js";
-import { getRandom } from "../../module/util/object.js";
+import { select } from "d3-selection";
 import { $COMMON, $TREEMAP } from "../../config/classes.js";
+import { getRandom } from "../../module/util/object.js";
+import { isFunction } from "../../module/util/type-checks.js";
 import { meetsLabelThreshold } from "../internals/text.util.js";
 import { getTreemapNodeRect } from "./core/geometry.js";
 import treemap_default$1 from "./core/treemap.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/shape/treemap.ts
+// src/ChartInternal/shape/treemap.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -73,6 +73,10 @@ var treemap_default = {
 					$$.hideTooltip();
 					$$.setOverOut(false, data);
 				}
+			}).on("click", (event) => {
+				const { target } = event;
+				const data = /^rect$/i.test(target.tagName) ? select(target).datum()?.data : null;
+				data && config.data_onclick.bind($$.api)(data, target);
 			});
 		}
 	},
@@ -161,5 +165,4 @@ var treemap_default = {
 		};
 	}
 };
-//#endregion
 export { treemap_default as default };

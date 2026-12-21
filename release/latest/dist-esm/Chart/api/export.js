@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { namespaces } from "d3-selection";
 import { document as doc, window as win } from "../../module/browser.js";
+import { getBBox, getBoundingRect, getCssRules } from "../../module/util/dom.js";
 import { isFunction } from "../../module/util/type-checks.js";
 import { mergeObj, toArray } from "../../module/util/object.js";
-import { getBBox, getBoundingRect, getCssRules } from "../../module/util/dom.js";
-import { namespaces } from "d3-selection";
-//#region src/Chart/api/export.ts
+// src/Chart/api/export.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -269,5 +269,4 @@ export(option, callback) {
 	}
 	return svgDataUrl;
 } };
-//#endregion
 export { export_default as default };

@@ -5,9 +5,8 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { deepClone } from "../../module/util/object.js";
 import boost_default from "./common/boost.js";
 import color_default from "./common/color.js";
 import legend_default from "./common/legend.js";
@@ -16,7 +15,8 @@ import title_default from "./common/title.js";
 import tooltip_default from "./common/tooltip.js";
 import data_default from "./data/data.js";
 import interaction_default from "./interaction/interaction.js";
-//#region src/config/Options/Options.ts
+import { deepClone } from "../../module/util/object.js";
+// src/config/Options/Options.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -36,5 +36,4 @@ var Options = class Options {
 		return deepClone(main_default, boost_default, data_default, color_default, interaction_default, legend_default, title_default, tooltip_default, Options.data);
 	}
 };
-//#endregion
 export { Options as default };

@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/common/legend.ts
+// src/config/Options/common/legend.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -187,5 +187,4 @@ var legend_default = {
 	legend_tooltip: false,
 	legend_usePoint: false
 };
-//#endregion
 export { legend_default as default };

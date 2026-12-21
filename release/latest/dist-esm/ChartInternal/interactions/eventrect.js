@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isBoolean, isFunction } from "../../module/util/type-checks.js";
-import { getBoundingRect, getPointer, getScrollPosition } from "../../module/util/dom.js";
 import { $COMMON, $EVENT, $SHAPE } from "../../config/classes.js";
-//#region src/ChartInternal/interactions/eventrect.ts
+import { getBoundingRect, getPointer, getScrollPosition } from "../../module/util/dom.js";
+import { isBoolean, isFunction } from "../../module/util/type-checks.js";
+// src/ChartInternal/interactions/eventrect.ts
 var eventrect_default = {
 	/**
 	* Initialize the area that detects the event.
@@ -460,5 +460,4 @@ var eventrect_default = {
 		});
 	}
 };
-//#endregion
 export { eventrect_default as default };

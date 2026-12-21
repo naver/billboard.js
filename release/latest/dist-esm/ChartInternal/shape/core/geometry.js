@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/ChartInternal/shape/core/geometry.ts
+// src/ChartInternal/shape/core/geometry.ts
 /**
 * Convert shared shape point coordinates into renderer coordinates.
 * Shared geometry keeps the x-index coordinate first and value coordinate second.
@@ -138,5 +138,4 @@ function getTreemapLabelText($$, data, width, height) {
 	}) : `${id}\n${(ratio * 100).toFixed(2)}%`;
 	return text === null || text === void 0 ? null : String(text);
 }
-//#endregion
 export { getCandlestickGeometry, getRenderDataPoint, getRenderPoint, getRenderRect, getShapePoint, getTreemapLabelText, getTreemapNodeRect };

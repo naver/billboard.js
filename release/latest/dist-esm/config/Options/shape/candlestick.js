@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/candlestick.ts
+// src/config/Options/shape/candlestick.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -68,5 +68,4 @@ var candlestick_default = {
 	candlestick_width_max: void 0,
 	candlestick_color_down: "red"
 };
-//#endregion
 export { candlestick_default as default };

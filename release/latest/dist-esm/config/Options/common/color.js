@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/common/color.ts
+// src/config/Options/common/color.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -95,5 +95,4 @@ var color_default = {
 	color_threshold: {},
 	color_onover: void 0
 };
-//#endregion
 export { color_default as default };

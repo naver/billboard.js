@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isObject, isUndefined, isValue } from "../../module/util/type-checks.js";
-import { getRandom } from "../../module/util/object.js";
-import { getBBox, getBoundingRect, getPointer } from "../../module/util/dom.js";
-import { $CIRCLE, $COMMON, $SELECT } from "../../config/classes.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/shape/point.ts
+import { $CIRCLE, $COMMON, $SELECT } from "../../config/classes.js";
+import { getBBox, getBoundingRect, getPointer } from "../../module/util/dom.js";
+import { getRandom } from "../../module/util/object.js";
+import { isObject, isUndefined, isValue } from "../../module/util/type-checks.js";
+// src/ChartInternal/shape/point.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -321,5 +321,4 @@ var point_default = {
 		}
 	}
 };
-//#endregion
 export { point_default as default };

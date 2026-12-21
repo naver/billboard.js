@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import Chart from "../../Chart/Chart.js";
 import category_default from "../../Chart/api/category.js";
-//#region src/config/resolver/category.ts
+import Chart from "../../Chart/Chart.js";
+// src/config/resolver/category.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -35,5 +35,4 @@ let category = () => {
 	Chart.prototype.categories = category_default.categories;
 	return (category = () => ({}))();
 };
-//#endregion
 export { category };

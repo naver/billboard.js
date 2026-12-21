@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { scaleLinear, scaleLog, scaleSymlog, scaleTime, scaleUtc } from "d3-scale";
 import { isString, isValue } from "../../module/util/type-checks.js";
 import { parseDate } from "../../module/util/object.js";
-import { scaleLinear, scaleLog, scaleSymlog, scaleTime, scaleUtc } from "d3-scale";
-//#region src/ChartInternal/internals/scale.ts
+// src/ChartInternal/internals/scale.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -195,5 +195,4 @@ var scale_default = {
 		return d ? this.scale.subX(d.x) : null;
 	}
 };
-//#endregion
 export { scale_default as default, getScale };

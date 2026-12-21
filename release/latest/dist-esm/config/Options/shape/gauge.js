@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/gauge.ts
+// src/config/Options/shape/gauge.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -244,5 +244,4 @@ var gauge_default = {
 	gauge_expand_rate: .98,
 	gauge_expand_duration: 50
 };
-//#endregion
 export { gauge_default as default };

@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import Chart from "./Chart/Chart.js";
 import { isObject } from "./module/util/type-checks.js";
 import { mergeObj } from "./module/util/object.js";
-import Chart from "./Chart/Chart.js";
-//#region src/core.ts
+// src/core.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard project is licensed under the MIT license
@@ -18,7 +18,7 @@ import Chart from "./Chart/Chart.js";
 let defaults = Object.create(null);
 /**
 * @namespace bb
-* @version 4.1.5
+* @version 4.2.0
 */
 const bb = {
 	/**
@@ -28,7 +28,7 @@ const bb = {
 	*    bb.version;  // "1.0.0"
 	* @memberof bb
 	*/
-	version: "4.1.5",
+	version: "4.2.0",
 	/**
 	* Generate chart
 	* - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
@@ -219,5 +219,4 @@ const bb = {
 	*/
 	plugin: {}
 };
-//#endregion
 export { bb, bb as default };

@@ -5,12 +5,17 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isDefined, isValue } from "../../module/util/type-checks.js";
 import { getBBox } from "../../module/util/dom.js";
+import { isDefined, isValue } from "../../module/util/type-checks.js";
 import { getScale } from "../internals/scale.js";
-//#region src/ChartInternal/Axis/AxisRendererHelper.ts
+// src/ChartInternal/Axis/AxisRendererHelper.ts
+/**
+* Size of one character per chart and font
+* @private
+*/
+const charSizeCache = /* @__PURE__ */ new WeakMap();
 var AxisRendererHelper = class {
 	owner;
 	config;
@@ -39,17 +44,41 @@ var AxisRendererHelper = class {
 			h: 11.5
 		};
 		if (this.charSize[orient] && memoize) return this.charSize[orient];
-		!text.empty() && text.text("0").call((el) => {
+		const node = text.node();
+		if (node) {
+			const chart = this.owner.params.owner;
+			const style = window.getComputedStyle(node);
+			const key = [
+				orient,
+				style.fontStyle,
+				style.fontWeight,
+				style.fontSize,
+				style.fontFamily,
+				style.letterSpacing
+			].join(" ");
+			const cache = charSizeCache.get(chart) ?? {};
+			const cached = cache[key];
+			charSizeCache.set(chart, cache);
 			try {
-				const { width, height } = getBBox(el.node(), true);
-				if (width && height) {
-					size.w = width;
-					size.h = height;
+				if (cached) {
+					size.w = cached.w;
+					size.h = cached.h;
+				} else {
+					node.textContent = "0";
+					const { width, height } = getBBox(node, true);
+					if (width && height) {
+						size.w = width;
+						size.h = height;
+						cache[key] = {
+							w: width,
+							h: height
+						};
+					}
 				}
 			} finally {
-				el.text("");
+				text.text("");
 			}
-		});
+		}
 		this.charSize[orient] = size;
 		return size;
 	}
@@ -118,5 +147,4 @@ var AxisRendererHelper = class {
 		return transitionSelection;
 	}
 };
-//#endregion
 export { AxisRendererHelper as default };

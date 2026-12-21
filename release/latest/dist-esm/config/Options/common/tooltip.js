@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/common/tooltip.ts
+// src/config/Options/common/tooltip.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -260,5 +260,4 @@ var tooltip_default = {
 	tooltip_onhidden: () => {},
 	tooltip_order: null
 };
-//#endregion
 export { tooltip_default as default };

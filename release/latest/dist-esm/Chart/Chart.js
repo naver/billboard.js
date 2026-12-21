@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isFunction, notEmpty } from "../module/util/type-checks.js";
-import { extend } from "../module/util/object.js";
 import ChartInternal from "../ChartInternal/ChartInternal.js";
 import { loadConfig } from "../config/config.js";
+import { extend } from "../module/util/object.js";
+import { isFunction, notEmpty } from "../module/util/type-checks.js";
 import chart_default from "./api/chart.js";
 import color_default from "./api/color.js";
 import data_default from "./api/data.js";
@@ -19,7 +19,7 @@ import legend_default from "./api/legend.js";
 import load_default from "./api/load.js";
 import show_default from "./api/show.js";
 import tooltip_default from "./api/tooltip.js";
-//#region src/Chart/Chart.ts
+// src/Chart/Chart.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -60,6 +60,7 @@ import tooltip_default from "./api/tooltip.js";
 * @property {object} $.bar Bar element object
 * @property {d3.selection} $.bar.bars Bar elements
 * @property {d3.selection} $.candlestick Candlestick elements
+* @property {d3.selection} $.boxplot Boxplot elements
 * @property {object} $.line Line element object
 * @property {d3.selection} $.line.lines Line elements
 * @property {d3.selection} $.line.areas Areas elements
@@ -145,5 +146,4 @@ extend(Chart.prototype, [
 	show_default,
 	tooltip_default
 ]);
-//#endregion
 export { Chart as default };

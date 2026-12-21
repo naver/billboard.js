@@ -5,19 +5,19 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { brushSelection, brushX, brushY } from "d3-brush";
+import { select } from "d3-selection";
+import classes_default from "../../config/classes.js";
 import { SUBCHART_BRUSH_HANDLE_PATH } from "../../config/const.js";
 import { window as win } from "../../module/browser.js";
-import { isArray } from "../../module/util/type-checks.js";
+import { brushEmpty } from "../../module/util/brush.js";
 import { capitalize } from "../../module/util/object.js";
 import { emulateEvent, getBoundingRect, getPointer } from "../../module/util/dom.js";
-import { brushEmpty } from "../../module/util/brush.js";
-import classes_default from "../../config/classes.js";
+import { isArray } from "../../module/util/type-checks.js";
 import { getMainCoordFromSubchartCoord, isContinuousGridFocusEnabled } from "../internals/subchart.util.js";
-import { select } from "d3-selection";
-import { brushSelection, brushX, brushY } from "d3-brush";
-//#region src/ChartInternal/interactions/subchart.ts
+// src/ChartInternal/interactions/subchart.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -433,5 +433,4 @@ var subchart_default = {
 		subY2Axis.attr("transform", $$.getTranslate("subY2"));
 	}
 };
-//#endregion
 export { subchart_default as default };

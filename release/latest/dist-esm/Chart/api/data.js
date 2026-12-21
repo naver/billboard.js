@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isArray, isUndefined } from "../../module/util/type-checks.js";
 import { extend } from "../../module/util/object.js";
-//#region src/Chart/api/data.ts
+import { isArray, isUndefined } from "../../module/util/type-checks.js";
+// src/Chart/api/data.ts
 /**
 * Get data loaded in the chart.
 * @function data
@@ -180,5 +180,4 @@ extend(data, {
 	}
 });
 var data_default = { data };
-//#endregion
 export { data_default as default };

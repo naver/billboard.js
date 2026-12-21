@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/module/util/type-checks.ts
+// src/module/util/type-checks.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -44,5 +44,4 @@ const isArray = (arr) => Array.isArray(arr);
 * @private
 */
 const isObject = (obj) => obj && !obj?.nodeType && isObjectType(obj) && !isArray(obj);
-//#endregion
 export { asHalfPixel, ceil10, diffDomain, isArray, isBoolean, isDefined, isEmpty, isEmptyObject, isFunction, isNumber, isObject, isObjectType, isString, isUndefined, isValue, notEmpty };

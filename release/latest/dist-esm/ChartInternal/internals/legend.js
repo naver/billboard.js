@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { namespaces, select } from "d3-selection";
+import { $FOCUS, $GAUGE, $LEGEND } from "../../config/classes.js";
 import { document as doc } from "../../module/browser.js";
+import { KEY } from "../../module/Cache.js";
+import { callFn, getOption, toMap, tplProcess } from "../../module/util/object.js";
 import { isBoolean, isDefined, isEmpty, isFunction } from "../../module/util/type-checks.js";
 import { sanitize } from "../../module/sanitize.js";
-import { callFn, getOption, toMap, tplProcess } from "../../module/util/object.js";
-import { $FOCUS, $GAUGE, $LEGEND } from "../../config/classes.js";
-import { KEY } from "../../module/Cache.js";
-import { namespaces, select } from "d3-selection";
-//#region src/ChartInternal/internals/legend.ts
+// src/ChartInternal/internals/legend.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -31,7 +31,8 @@ const LEGEND_TOUCH_CLICK_TIMEOUT = 750;
 function _getLegendColor(id) {
 	const $$ = this;
 	const data = $$.getDataById(id);
-	return $$.levelColor ? $$.levelColor(data.values[0].value) : $$.color(data);
+	const color = $$.levelColor ? $$.levelColor(data.values[0].value) : $$.color(data);
+	return $$.customTypeHooks?.legendColor?.($$, data) ?? color;
 }
 /**
 * Get formatted text value
@@ -371,7 +372,7 @@ var legend_default = {
 		const { cache, state } = $$;
 		let data;
 		const cacheKey = KEY.legendItemTextBox;
-		if (id) {
+		if (isDefined(id)) {
 			data = !state.redrawing && cache.get(cacheKey) || {};
 			if (!data[id]) {
 				data[id] = $$.getTextRect(textElement, $LEGEND.legendItem);
@@ -502,6 +503,7 @@ var legend_default = {
 			posMin: 10,
 			step: 0,
 			tileWidth: itemTileSize.width + 5,
+			tileHeight: itemTileSize.height,
 			totalLength: 0
 		};
 		const sizes = {
@@ -573,7 +575,7 @@ var legend_default = {
 			const isLast = index === targetIdz.length - 1;
 			const box = $$.getLegendItemTextBox(id, textElement);
 			const itemWidth = box.width + dimension.tileWidth + (isLast && !isLegendRightOrInset ? 0 : dimension.padding.right) + config.legend_padding;
-			const itemHeight = box.height + dimension.padding.top;
+			const itemHeight = Math.max(box.height, dimension.tileHeight) + dimension.padding.top;
 			const itemLength = isLegendRightOrInset ? itemHeight : itemWidth;
 			const areaLength = isLegendRightOrInset ? $$.getLegendHeight() : $$.getLegendWidth();
 			let margin;
@@ -714,5 +716,4 @@ var legend_default = {
 		});
 	}
 };
-//#endregion
 export { legend_default as default };

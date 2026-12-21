@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isNumber, isObject } from "../../module/util/type-checks.js";
-import { emulateEvent, getBoundingRect, getPointer, getTransformCTM, hasViewBox } from "../../module/util/dom.js";
+import { drag } from "d3-drag";
+import { select } from "d3-selection";
 import { $ARC, $AXIS, $COMMON, $SHAPE } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
-import { select } from "d3-selection";
-import { drag } from "d3-drag";
-//#region src/ChartInternal/interactions/interaction.ts
+import { emulateEvent, getBoundingRect, getPointer, getTransformCTM, hasViewBox } from "../../module/util/dom.js";
+import { isNumber, isObject } from "../../module/util/type-checks.js";
+// src/ChartInternal/interactions/interaction.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -51,19 +51,20 @@ var interaction_default = {
 	* Handle data.onover/out callback options
 	* @param {boolean} isOver Over or not
 	* @param {number|object} d data object
+	* @param {Element} [element] The element hovered, when it isn't the first shape of the data
 	* @private
 	*/
-	setOverOut(isOver, d) {
+	setOverOut(isOver, d, element) {
 		const $$ = this;
-		const { config, state: { hasFunnel, hasRadar, hasTreemap }, $el: { main } } = $$;
+		const { config, state: { customType, hasRadar, hasTreemap }, $el: { main } } = $$;
 		const isArcishData = isObject(d);
 		if (isArcishData || d !== -1) {
 			const callback = config[isOver ? "data_onover" : "data_onout"].bind($$.api);
 			config.color_onover && $$.setOverColor(isOver, d, isArcishData);
 			if (isArcishData) {
 				const suffix = $$.getTargetSelectorSuffix(d.id);
-				const selector = hasFunnel || hasTreemap ? `${$COMMON.target + suffix} .${$SHAPE.shape}` : $ARC.arc + suffix;
-				callback(d, main.select(`.${selector}`).node());
+				const selector = customType || hasTreemap ? `${$COMMON.target + suffix} .${$SHAPE.shape}` : $ARC.arc + suffix;
+				callback(d, element ?? main.select(`.${selector}`).node());
 			} else if (!config.tooltip_grouped) {
 				const last = $$.cache.get(KEY.setOverOut) || [];
 				const shapesAtIndex = main.selectAll(`.${$SHAPE.shape}-${d}`).filter(function(d) {
@@ -133,8 +134,8 @@ var interaction_default = {
 	*/
 	dispatchEvent(type, index, mouse) {
 		const $$ = this;
-		const { config, state: { eventReceiver, hasAxis, hasFunnel, hasRadar, hasTreemap }, $el: { eventRect, funnel, radar, svg, treemap } } = $$;
-		let element = ((hasFunnel || hasTreemap) && eventReceiver.rect || hasRadar && radar.axes.select(`.${$AXIS.axis}-${index} text`) || eventRect || $$.getArcElementByIdOrIndex?.(index))?.node?.();
+		const { config, state: { eventReceiver, hasAxis, customType, hasRadar, hasTreemap }, $el: { eventRect, radar, svg, treemap } } = $$;
+		let element = ((customType || hasTreemap) && eventReceiver.rect || hasRadar && radar.axes.select(`.${$AXIS.axis}-${index} text`) || eventRect || $$.getArcElementByIdOrIndex?.(index))?.node?.();
 		if (element) {
 			const isMultipleX = $$.isMultipleX();
 			const isRotated = config.axis_rotated;
@@ -165,7 +166,7 @@ var interaction_default = {
 				clientY: y,
 				bubbles: hasRadar
 			};
-			if (hasFunnel || hasTreemap) element = (funnel ?? treemap).node();
+			if (customType || hasTreemap) element = ($$.$el[customType] ?? treemap).node();
 			emulateEvent[/^(mouse|click)/.test(type) ? "mouse" : "touch"](element, type, params);
 		}
 	},
@@ -189,7 +190,7 @@ var interaction_default = {
 	*/
 	unbindAllEvents() {
 		const $$ = this;
-		const { $el: { arcs, eventRect, legend, region, svg, treemap }, brush } = $$;
+		const { $el: { arcs, eventRect, legend, region, svg, treemap }, brush, state: { customType } } = $$;
 		const list = [
 			"wheel",
 			"click",
@@ -215,10 +216,10 @@ var interaction_default = {
 			brush?.getSelection(),
 			arcs?.selectAll("path"),
 			legend?.selectAll("g"),
+			$$.$el[customType],
 			treemap
 		].forEach((v) => v?.on(list, null));
 		$$.unbindZoomEvent?.();
 	}
 };
-//#endregion
 export { interaction_default as default };

@@ -5,19 +5,19 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { document as doc } from "../../module/browser.js";
-import { isDefined, isFunction, isNumber, isObject, isUndefined } from "../../module/util/type-checks.js";
-import { callFn, endall, tplProcess } from "../../module/util/object.js";
-import { setTextValue } from "../../module/util/dom.js";
-import { $ARC, $COMMON, $FOCUS, $GAUGE } from "../../config/classes.js";
-import { meetsLabelThreshold, updateTextImage, updateTextImagePos } from "../internals/text.util.js";
-import { isLabelWithLine, redrawArcLabelLines } from "../internals/text.arc.js";
+import { interpolate } from "d3-interpolate";
 import { select } from "d3-selection";
 import { arc, pie } from "d3-shape";
-import { interpolate } from "d3-interpolate";
-//#region src/ChartInternal/shape/arc.ts
+import { $ARC, $COMMON, $FOCUS, $GAUGE } from "../../config/classes.js";
+import { document as doc } from "../../module/browser.js";
+import { callFn, endall, tplProcess } from "../../module/util/object.js";
+import { isDefined, isFunction, isNumber, isObject, isUndefined } from "../../module/util/type-checks.js";
+import { setTextValue } from "../../module/util/dom.js";
+import { isLabelWithLine, redrawArcLabelLines } from "../internals/text.arc.js";
+import { meetsLabelThreshold, updateTextImage, updateTextImagePos } from "../internals/text.util.js";
+// src/ChartInternal/shape/arc.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -850,5 +850,4 @@ var arc_default = {
 		return arcs?.selectAll(`.${$COMMON.target} path`).filter(filterFn);
 	}
 };
-//#endregion
 export { arc_default as default };

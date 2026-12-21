@@ -5,18 +5,18 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5
+ * @version 4.2.0
  */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
-		module.exports = factory(require("d3-brush"), require("d3-drag"), require("d3-hierarchy"), require("d3-interpolate"), require("d3-scale"), require("d3-selection"), require("d3-shape"), require("d3-time-format"), require("d3-transition"), require("d3-zoom"));
+		module.exports = factory(require("d3-axis"), require("d3-brush"), require("d3-drag"), require("d3-hierarchy"), require("d3-interpolate"), require("d3-scale"), require("d3-selection"), require("d3-shape"), require("d3-time-format"), require("d3-transition"), require("d3-zoom"));
 	else if(typeof define === 'function' && define.amd)
-		define(["d3-brush", "d3-drag", "d3-hierarchy", "d3-interpolate", "d3-scale", "d3-selection", "d3-shape", "d3-time-format", "d3-transition", "d3-zoom"], factory);
+		define(["d3-axis", "d3-brush", "d3-drag", "d3-hierarchy", "d3-interpolate", "d3-scale", "d3-selection", "d3-shape", "d3-time-format", "d3-transition", "d3-zoom"], factory);
 	else {
-		var a = typeof exports === 'object' ? factory(require("d3-brush"), require("d3-drag"), require("d3-hierarchy"), require("d3-interpolate"), require("d3-scale"), require("d3-selection"), require("d3-shape"), require("d3-time-format"), require("d3-transition"), require("d3-zoom")) : factory(root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"]);
+		var a = typeof exports === 'object' ? factory(require("d3-axis"), require("d3-brush"), require("d3-drag"), require("d3-hierarchy"), require("d3-interpolate"), require("d3-scale"), require("d3-selection"), require("d3-shape"), require("d3-time-format"), require("d3-transition"), require("d3-zoom")) : factory(root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"], root["d3"]);
 		for(var i in a) (typeof exports === 'object' ? exports : root)[i] = a[i];
 	}
-})(this, function(__WEBPACK_EXTERNAL_MODULE__7__, __WEBPACK_EXTERNAL_MODULE__6__, __WEBPACK_EXTERNAL_MODULE__11__, __WEBPACK_EXTERNAL_MODULE__10__, __WEBPACK_EXTERNAL_MODULE__3__, __WEBPACK_EXTERNAL_MODULE__2__, __WEBPACK_EXTERNAL_MODULE__4__, __WEBPACK_EXTERNAL_MODULE__5__, __WEBPACK_EXTERNAL_MODULE__8__, __WEBPACK_EXTERNAL_MODULE__9__) {
+})(this, function(__WEBPACK_EXTERNAL_MODULE__10__, __WEBPACK_EXTERNAL_MODULE__7__, __WEBPACK_EXTERNAL_MODULE__6__, __WEBPACK_EXTERNAL_MODULE__12__, __WEBPACK_EXTERNAL_MODULE__11__, __WEBPACK_EXTERNAL_MODULE__3__, __WEBPACK_EXTERNAL_MODULE__4__, __WEBPACK_EXTERNAL_MODULE__2__, __WEBPACK_EXTERNAL_MODULE__5__, __WEBPACK_EXTERNAL_MODULE__8__, __WEBPACK_EXTERNAL_MODULE__9__) {
 return /******/ (function() { // webpackBootstrap
 /******/ 	// runtime can't be in strict mode because 'output.globalObject' reads 'this'.
 /******/ 	var __webpack_modules__ = ([
@@ -91,6 +91,13 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__10__;
 "use strict";
 module.exports = __WEBPACK_EXTERNAL_MODULE__11__;
 
+/***/ }),
+/* 12 */
+/***/ (function(module) {
+
+"use strict";
+module.exports = __WEBPACK_EXTERNAL_MODULE__12__;
+
 /***/ })
 /******/ 	]);
 /************************************************************************/
@@ -161,19 +168,19 @@ __webpack_require__.d(__webpack_exports__, {
   "default": function() { return /* reexport */ bb; }
 });
 
-// NAMESPACE OBJECT (decoupled): ./src/config/resolver/interaction/index.ts
-var interaction_namespaceObject = {};
-__webpack_require__.r(interaction_namespaceObject);
-__webpack_require__.d(interaction_namespaceObject, {
+// NAMESPACE OBJECT: ./src/config/resolver/interaction/index.ts
+var resolver_interaction_namespaceObject = {};
+__webpack_require__.r(resolver_interaction_namespaceObject);
+__webpack_require__.d(resolver_interaction_namespaceObject, {
   selection: function() { return selectionModule; },
   subchart: function() { return subchartModule; },
   zoom: function() { return zoomModule; }
 });
 
-// NAMESPACE OBJECT (decoupled): ./src/config/resolver/shape/index.ts
-var shape_namespaceObject = {};
-__webpack_require__.r(shape_namespaceObject);
-__webpack_require__.d(shape_namespaceObject, {
+// NAMESPACE OBJECT: ./src/config/resolver/shape/index.ts
+var resolver_shape_namespaceObject = {};
+__webpack_require__.r(resolver_shape_namespaceObject);
+__webpack_require__.d(resolver_shape_namespaceObject, {
   area: function() { return area_area; },
   areaLineRange: function() { return areaLineRange; },
   areaSpline: function() { return areaSpline; },
@@ -181,139 +188,118 @@ __webpack_require__.d(shape_namespaceObject, {
   areaStep: function() { return areaStep; },
   areaStepRange: function() { return areaStepRange; },
   bar: function() { return bar_bar; },
+  boxplot: function() { return boxplot_boxplot; },
   bubble: function() { return bubble_bubble; },
+  bullet: function() { return bullet_bullet; },
   candlestick: function() { return candlestick_candlestick; },
   donut: function() { return donut_donut; },
   funnel: function() { return funnel_funnel; },
   gauge: function() { return gauge_gauge; },
+  heatmap: function() { return heatmap_heatmap; },
   line: function() { return line_line; },
   pie: function() { return pie_pie; },
   polar: function() { return polar_polar; },
   radar: function() { return radar_radar; },
+  sankey: function() { return sankey_sankey; },
   scatter: function() { return scatter_scatter; },
   spline: function() { return line_spline; },
   step: function() { return step; },
   treemap: function() { return treemap_treemap; }
 });
 
-// EXTERNAL MODULE: external {"commonjs":"d3-selection","commonjs2":"d3-selection","amd":"d3-selection","root":"d3"}
-var external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_ = __webpack_require__(2);
-;// ./src/config/const.ts
-const TYPE = {
-  AREA: "area",
-  AREA_LINE_RANGE: "area-line-range",
-  AREA_SPLINE: "area-spline",
-  AREA_SPLINE_RANGE: "area-spline-range",
-  AREA_STEP: "area-step",
-  AREA_STEP_RANGE: "area-step-range",
-  BAR: "bar",
-  BUBBLE: "bubble",
-  CANDLESTICK: "candlestick",
-  DONUT: "donut",
-  FUNNEL: "funnel",
-  GAUGE: "gauge",
-  LINE: "line",
-  PIE: "pie",
-  POLAR: "polar",
-  RADAR: "radar",
-  SCATTER: "scatter",
-  SPLINE: "spline",
-  STEP: "step",
-  TREEMAP: "treemap"
-};
-const API_MODULE_NEEDED = {
-  export: "exportApi",
-  flow: "flow",
-  xgrids: "grid",
-  ygrids: "grid",
-  regions: "regions",
-  category: "category",
-  categories: "category"
-};
-const RESIZE_FRAME_BUDGET = 16;
-const AXIS_DEFAULT_TICK_COUNT = 10;
-const AXIS_TICK_SIZE = 6;
-const AXIS_TICK_PADDING = 3;
-const AXIS_TICK_LENGTH = AXIS_TICK_SIZE + AXIS_TICK_PADDING;
-const AXIS_TICK_LINE_OVERLAP_PADDING = 1;
-const SUBCHART_BRUSH_HANDLE_PATH = {
-  x: {
-    start: "M0 -8.5 A6 6 0 0 0 -6.5 -3.5 V2.5 A6 6 0 0 0 0 8.5 Z M-2 -3.5 V3.5 M-4 -3.5 V3.5z",
-    end: "M0 -8.5 A6 6 0 0 1 6.5 -3.5 V2.5 A6 6 0 0 1 0 8.5 Z M2 -3.5 V3.5 M4 -3.5 V3.5z"
-  },
-  y: {
-    start: "M8.5 0 a6 6 0 0 0 -6 -6.5 H-2.5 a 6 6 0 0 0 -6 6.5 z m-5 -2 H-3.5 m7 -2 H-3.5z",
-    end: "M8.5 0 a6 -6 0 0 1 -6 6.5 H-2.5 a 6 -6 0 0 1 -6 -6.5z m-5 2 H-3.5 m7 2 H-3.5z"
+;// ./src/ChartInternal/shape/core/geometry.ts
+function getRenderPoint($$, point) {
+  return $$.config.axis_rotated ? [point[1], point[0]] : [point[0], point[1]];
+}
+function getRenderRect($$, points, minSize = 1) {
+  const renderPoints = points.map((point) => getRenderPoint($$, point));
+  const xs = renderPoints.map(([x]) => x);
+  const ys = renderPoints.map(([, y]) => y);
+  const rawX = Math.min(...xs);
+  const rawY = Math.min(...ys);
+  const rawW = Math.max(...xs) - rawX;
+  const rawH = Math.max(...ys) - rawY;
+  const w = Math.max(minSize, rawW);
+  const h = Math.max(minSize, rawH);
+  return {
+    x: rawX - (w - rawW) / 2,
+    y: rawY - (h - rawH) / 2,
+    w,
+    h
+  };
+}
+function getRenderDataPoint($$, d) {
+  var _a, _b;
+  const value = ((_a = $$.isGrouped) == null ? void 0 : _a.call($$, d.id)) && $$.circleY ? $$.circleY(d, d.index) : $$.getYScaleById(d.id)($$.getBaseValue(d));
+  const index = (_b = $$.xx(d)) != null ? _b : NaN;
+  return $$.config.axis_rotated ? { x: value, y: index } : { x: index, y: value };
+}
+function getShapePoint(pos, d, i) {
+  return {
+    x: pos.cx(d, i),
+    y: pos.cy(d, i)
+  };
+}
+function getCandlestickGeometry($$, points) {
+  return {
+    body: getRenderRect($$, [points[0], points[1]]),
+    wickStart: getRenderPoint($$, [points[2][0], points[2][1]]),
+    wickEnd: getRenderPoint($$, [points[2][0], points[2][2]])
+  };
+}
+function getTreemapNodeRect($$, node, root, clamp = false) {
+  if (node === root) {
+    return {
+      x: 0,
+      y: 0,
+      w: $$.state.width,
+      h: 0
+    };
   }
-};
-const TYPE_METHOD_NEEDED = {
-  AREA: "initArea",
-  AREA_LINE_RANGE: "initArea",
-  AREA_SPLINE: "initArea",
-  AREA_SPLINE_RANGE: "initArea",
-  AREA_STEP: "initArea",
-  AREA_STEP_RANGE: "initArea",
-  BAR: "initBar",
-  BUBBLE: "initCircle",
-  CANDLESTICK: "initCandlestick",
-  DONUT: "initArc",
-  FUNNEL: "initFunnel",
-  GAUGE: "initArc",
-  LINE: "initLine",
-  PIE: "initArc",
-  POLAR: "initPolar",
-  RADAR: "initCircle",
-  SCATTER: "initCircle",
-  SPLINE: "initLine",
-  STEP: "initLine",
-  TREEMAP: "initTreemap"
-};
-const TYPE_BY_CATEGORY = {
-  Area: [
-    TYPE.AREA,
-    TYPE.AREA_SPLINE,
-    TYPE.AREA_SPLINE_RANGE,
-    TYPE.AREA_LINE_RANGE,
-    TYPE.AREA_STEP,
-    TYPE.AREA_STEP_RANGE
-  ],
-  AreaRange: [
-    TYPE.AREA_SPLINE_RANGE,
-    TYPE.AREA_LINE_RANGE,
-    TYPE.AREA_STEP_RANGE
-  ],
-  Arc: [
-    TYPE.PIE,
-    TYPE.DONUT,
-    TYPE.GAUGE,
-    TYPE.POLAR,
-    TYPE.RADAR
-  ],
-  Line: [
-    TYPE.LINE,
-    TYPE.SPLINE,
-    TYPE.AREA,
-    TYPE.AREA_SPLINE,
-    TYPE.AREA_SPLINE_RANGE,
-    TYPE.AREA_LINE_RANGE,
-    TYPE.STEP,
-    TYPE.AREA_STEP,
-    TYPE.AREA_STEP_RANGE
-  ],
-  Step: [
-    TYPE.STEP,
-    TYPE.AREA_STEP,
-    TYPE.AREA_STEP_RANGE
-  ],
-  Spline: [
-    TYPE.SPLINE,
-    TYPE.AREA_SPLINE,
-    TYPE.AREA_SPLINE_RANGE
-  ]
-};
+  const { scale: { x, y } } = $$;
+  const left = x(node.x0);
+  const top = y(node.y0);
+  const w = x(node.x1) - left;
+  const h = y(node.y1) - top;
+  return {
+    x: left,
+    y: top,
+    w: clamp ? Math.max(0, w) : w,
+    h: clamp ? Math.max(0, h) : h
+  };
+}
+function getTreemapLabelText($$, data, width, height) {
+  const { config } = $$;
+  const { id, value, ratio = 0 } = data;
+  const format = config.treemap_label_format;
+  const text = typeof format === "function" ? format.bind($$.api)(value, ratio, id, { width, height }) : `${id}
+${(ratio * 100).toFixed(2)}%`;
+  return text === null || text === void 0 ? null : String(text);
+}
 
-// EXTERNAL MODULE: external {"commonjs":"d3-scale","commonjs2":"d3-scale","amd":"d3-scale","root":"d3"}
-var external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_ = __webpack_require__(3);
+;// ./src/ChartInternal/internals/subchart.util.ts
+function isContinuousGridFocusEnabled($$) {
+  const { config, state } = $$;
+  return !!(config.subchart_grid_focus_continuous && config.subchart_grid_focus !== false && config.subchart_show && config.subchart_brush_enabled === false && state.width2 > 0 && state.height2 > 0);
+}
+function getMainCoordFromSubchartCoord($$, subCoord) {
+  var _a;
+  const { config, scale, state } = $$;
+  const mainX = scale.zoom || scale.x;
+  const subX = scale.subX;
+  if (!mainX || !subX) {
+    return null;
+  }
+  const subLength = config.axis_rotated ? state.height2 : state.width2;
+  const mainLength = config.axis_rotated ? state.height : state.width;
+  const domainValue = (_a = subX.invert) == null ? void 0 : _a.call(subX, subCoord);
+  let mainCoord = domainValue == null ? NaN : mainX(domainValue);
+  if (!Number.isFinite(mainCoord) && subLength > 0) {
+    mainCoord = Math.max(0, Math.min(1, subCoord / subLength)) * mainLength;
+  }
+  return Number.isFinite(mainCoord) ? Math.max(0, Math.min(mainLength, mainCoord)) : null;
+}
+
 ;// ./src/module/util/type-checks.ts
 const isValue = (v) => v || v === 0;
 const isFunction = (v) => typeof v === "function";
@@ -339,6 +325,181 @@ const notEmpty = (o) => !isEmpty(o);
 const isArray = (arr) => Array.isArray(arr);
 const isObject = (obj) => obj && !(obj == null ? void 0 : obj.nodeType) && isObjectType(obj) && !isArray(obj);
 
+
+;// ./src/ChartInternal/shape/core/barRadius.ts
+
+const RE_PATH_NUMBER = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
+const RE_PATH_TOKEN = /([aAcChHlLmMqQsStTvVzZ])|([-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?)/g;
+function getArcFlagTokenIndexes(path) {
+  const flags = /* @__PURE__ */ new Set();
+  let numIndex = -1;
+  let argIndex = 0;
+  let inArc = false;
+  let token;
+  RE_PATH_TOKEN.lastIndex = 0;
+  while (token = RE_PATH_TOKEN.exec(path)) {
+    if (token[1]) {
+      inArc = token[1] === "a" || token[1] === "A";
+      argIndex = 0;
+    } else {
+      numIndex++;
+      if (inArc) {
+        const pos = argIndex % 7;
+        if (pos === 2 || pos === 3 || pos === 4) {
+          flags.add(numIndex);
+        }
+        argIndex++;
+      }
+    }
+  }
+  return flags;
+}
+function getBarPathInterpolator(a, b) {
+  const flagSet = getArcFlagTokenIndexes(b);
+  const segments = [];
+  const interpolators = [];
+  let bIndex = 0;
+  let segIndex = -1;
+  let numIndex = -1;
+  let am;
+  let bm;
+  const append = (text) => {
+    if (segments[segIndex]) {
+      segments[segIndex] += text;
+    } else {
+      segments[++segIndex] = text;
+    }
+  };
+  RE_PATH_NUMBER.lastIndex = 0;
+  const reA = RE_PATH_NUMBER;
+  const reB = new RegExp(RE_PATH_NUMBER.source, "g");
+  a += "";
+  b += "";
+  while ((am = reA.exec(a)) && (bm = reB.exec(b))) {
+    numIndex++;
+    if (bm.index > bIndex) {
+      append(b.slice(bIndex, bm.index));
+    }
+    if (am[0] === bm[0]) {
+      append(bm[0]);
+    } else {
+      const from = +am[0];
+      const to = +bm[0];
+      const isFlag = flagSet.has(numIndex);
+      segments[++segIndex] = null;
+      interpolators.push({
+        index: segIndex,
+        fn: isFlag ? (t) => Math.round(from + (to - from) * t) : (t) => from + (to - from) * t
+      });
+    }
+    bIndex = reB.lastIndex;
+  }
+  if (bIndex < b.length) {
+    append(b.slice(bIndex));
+  }
+  if (!interpolators.length) {
+    const result = segments.join("");
+    return () => result;
+  }
+  return (t) => {
+    for (let i = 0, len = interpolators.length; i < len; i++) {
+      const { index, fn } = interpolators[i];
+      segments[index] = String(fn(t));
+    }
+    return segments.join("");
+  };
+}
+function getBarRadiusResolver($$) {
+  const { bar_radius: radius, bar_radius_ratio: ratio } = $$.config;
+  return isNumber(radius) && radius > 0 ? () => radius : isNumber(ratio) ? (width) => width * ratio : null;
+}
+function getStackingBarRadiusSet($$) {
+  const { config, data } = $$;
+  const set = /* @__PURE__ */ new Set();
+  if (!config.data_groups.length) {
+    return set;
+  }
+  const orderedTargets = $$.orderTargets(
+    $$.filterTargetsToShow(data.targets.filter($$.isBarType, $$))
+  );
+  for (const group of config.data_groups) {
+    const ids = new Set(group);
+    const lastPosByIndex = /* @__PURE__ */ new Map();
+    const lastNegByIndex = /* @__PURE__ */ new Map();
+    for (const target of orderedTargets) {
+      if (!ids.has(target.id)) {
+        continue;
+      }
+      for (const d of target.values) {
+        if (d.value === null || d.value === 0) {
+          continue;
+        }
+        (d.value > 0 ? lastPosByIndex : lastNegByIndex).set(d.index, target.id);
+      }
+    }
+    for (const [index, id] of lastPosByIndex) {
+      set.add(`${id}:${index}`);
+    }
+    for (const [index, id] of lastNegByIndex) {
+      set.add(`${id}:${index}`);
+    }
+  }
+  return set;
+}
+function getBarRadiusCorners(isRotated, isNegative, radius) {
+  if (!radius) {
+    return 0;
+  }
+  return isRotated ? isNegative ? { tl: radius, bl: radius } : { tr: radius, br: radius } : isNegative ? { br: radius, bl: radius } : { tl: radius, tr: radius };
+}
+function getBarRadiusClipPath(init, pos, isRotated, isNegative) {
+  let clipPath = "";
+  if (isRotated) {
+    if (isNegative && init[0] < pos) {
+      clipPath = `0 ${pos - init[0]}px 0 0`;
+    } else if (!isNegative && init[0] > pos) {
+      clipPath = `0 0 0 ${init[0] - pos}px`;
+    }
+  } else {
+    if (isNegative && init[1] > pos) {
+      clipPath = `${init[1] - pos}px 0 0 0`;
+    } else if (!isNegative && init[1] < pos) {
+      clipPath = `0 0 ${pos - init[1]}px 0`;
+    }
+  }
+  return clipPath ? `inset(${clipPath})` : null;
+}
+function getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet, isStackingRadiusData) {
+  const { config, state } = $$;
+  const isRotated = config.axis_rotated;
+  const indexX = +isRotated;
+  const indexY = +!indexX;
+  const isUnderZero = d.value < 0;
+  const isInverted = config[`axis_${$$.axis.getId(d.id)}_inverted`];
+  const isNegative = !isInverted && isUnderZero || isInverted && !isUnderZero;
+  const isGrouped = $$.isGrouped(d.id);
+  const isRadiusData = getRadius && isGrouped && d.value !== 0 ? state.hiddenTargetIds.has(d.id) && isStackingRadiusData ? isStackingRadiusData(d) : stackingRadiusSet.has(`${d.id}:${d.index}`) : false;
+  const init = [
+    points[0][indexX],
+    points[0][indexY]
+  ];
+  let radius = 0;
+  if (getRadius) {
+    const index = isRotated ? indexY : indexX;
+    const barW = Math.abs(points[2][index] - points[0][index]);
+    radius = Math.max(0, !isGrouped || isRadiusData ? getRadius(barW) : 0);
+  }
+  const pos = isRotated ? points[1][indexX] + (isNegative ? radius : -radius) : points[1][indexY] + (isNegative ? -radius : radius);
+  return {
+    radius,
+    corners: getBarRadiusCorners(isRotated, isNegative, radius),
+    clipPath: radius ? getBarRadiusClipPath(init, pos, isRotated, isNegative) : null,
+    indexX,
+    indexY,
+    isNegative,
+    pos
+  };
+}
 
 ;// ./src/module/browser.ts
 function getGlobal() {
@@ -780,7 +941,24 @@ function getUnique(data) {
   return isDate ? d.map((v) => new Date(v)) : d;
 }
 function mergeArray(arr) {
-  return arr && arr.length ? arr.reduce((p, c) => p.concat(c)) : [];
+  if (!(arr == null ? void 0 : arr.length)) {
+    return [];
+  }
+  if (arr.length === 1) {
+    return arr[0];
+  }
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i];
+    if (Array.isArray(item)) {
+      for (let j = 0; j < item.length; j++) {
+        out.push(item[j]);
+      }
+    } else {
+      out.push(item);
+    }
+  }
+  return out;
 }
 function mergeObj(target, ...objectN) {
   if (!objectN.length || objectN.length === 1 && !objectN[0]) {
@@ -921,247 +1099,322 @@ function toMap(items, keyFn, valueFn = ((item) => item)) {
   });
   return map;
 }
+;
 
+;// ./src/ChartInternal/shape/core/dataRegion.ts
 
-;// ./src/ChartInternal/internals/scale.ts
-
-
-function getScale(type = "linear", min, max) {
-  const scale = {
-    linear: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear,
-    log: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleSymlog,
-    _log: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLog,
-    time: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleTime,
-    utc: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleUtc
-  }[type]();
-  scale.type = type;
-  /_?log/.test(type) && scale.clamp(true);
-  return scale.range([min != null ? min : 0, max != null ? max : 1]);
+const DEFAULT_DASHARRAY = "2 2";
+function normalizeDataRegions($$, values, regions) {
+  const isTimeSeries = $$.axis.isTimeSeries();
+  const getValue = (value, fallback) => isUndefined(value) ? fallback : isTimeSeries ? parseDate.call($$, value) : value;
+  return (regions || []).map((region) => {
+    var _a, _b;
+    return {
+      start: getValue(region.start, (_a = values[0]) == null ? void 0 : _a.x),
+      end: getValue(region.end, (_b = values[values.length - 1]) == null ? void 0 : _b.x),
+      style: region.style || { dasharray: DEFAULT_DASHARRAY }
+    };
+  });
 }
-/* harmony default export */ var scale = ({
-  /**
-   * Get x Axis scale function
-   * @param {number} min Min range value
-   * @param {number} max Max range value
-   * @param {Array} domain Domain value
-   * @param {function} offset The offset getter to be sum
-   * @returns {function} scale
-   * @private
-   */
-  getXScale(min, max, domain, offset) {
-    const $$ = this;
-    const scale = $$.state.loading !== "append" && $$.scale.zoom || getScale($$.axis.getAxisType("x"), min, max);
-    return $$.getCustomizedXScale(
-      domain ? scale.domain(domain) : scale,
-      offset
-    );
-  },
-  /**
-   * Get y Axis scale function
-   * @param {string} id Axis id: 'y' or 'y2'
-   * @param {number} min Min value
-   * @param {number} max Max value
-   * @param {Array} domain Domain value
-   * @param {object} [existing] Existing scale function to be updated
-   * @returns {function} Scale function
-   * @private
-   */
-  getYScale(id, min, max, domain, existing) {
-    const $$ = this;
-    const type = $$.axis.getAxisType(id);
-    if (existing && existing.type === type) {
-      existing.range([min, max]);
-      domain && existing.domain(domain);
-      return existing;
+function getDataRegionStyle(x, regions) {
+  for (let i = 0, region; region = regions[i]; i++) {
+    if (region.start < x && x <= region.end) {
+      return region.style;
     }
-    const scale = getScale(type, min, max);
-    domain && scale.domain(domain);
-    return scale;
-  },
-  /**
-   * Get y Axis scale
-   * @param {string} id Axis id
-   * @param {boolean} isSub Weather is sub Axis
-   * @returns {function} Scale function
-   * @private
-   */
-  getYScaleById(id, isSub = false) {
-    var _a;
-    const isY2 = ((_a = this.axis) == null ? void 0 : _a.getId(id)) === "y2";
-    const key = isSub ? isY2 ? "subY2" : "subY" : isY2 ? "y2" : "y";
-    return this.scale[key];
-  },
-  /**
-   * Get customized x axis scale
-   * @param {d3.scaleLinear|d3.scaleTime} scaleValue Scale function
-   * @param {function} offsetValue Offset getter to be sum
-   * @returns {function} Scale function
-   * @private
-   */
-  getCustomizedXScale(scaleValue, offsetValue) {
-    const $$ = this;
-    const offset = () => {
-      const value = offsetValue ? offsetValue() : $$.axis.x.tickOffset();
-      return value || ($$.axis.isCategorized() ? (scaleValue(1) - scaleValue(0)) / 2 : 0);
-    };
-    const isInverted = $$.config.axis_x_inverted;
-    const scale = function(d) {
-      return scaleValue(d) + offset();
-    };
-    for (const key in scaleValue) {
-      scale[key] = scaleValue[key];
-    }
-    scale.orgDomain = () => scaleValue.domain();
-    scale.orgScale = () => scaleValue;
-    if ($$.axis.isCategorized()) {
-      scale.domain = function(domainValue) {
-        let domain = domainValue;
-        if (!arguments.length) {
-          domain = this.orgDomain();
-          return isInverted ? [domain[0] + 1, domain[1]] : [domain[0], domain[1] + 1];
-        }
-        scaleValue.domain(domain);
-        return scale;
-      };
-    }
-    return scale;
-  },
-  /**
-   * Update scale
-   * @param {boolean} isInit Param is given at the init rendering
-   * @param {boolean} updateXDomain If update x domain
-   * @private
-   */
-  updateScales(isInit, updateXDomain = true) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i;
-    const $$ = this;
-    const {
-      axis,
-      config,
-      format,
-      org,
-      scale,
-      state: { current, width, height, width2, height2, hasAxis, hasTreemap }
-    } = $$;
-    if (hasAxis) {
-      const isRotated = config.axis_rotated;
-      const resettedPadding = $$.getResettedPadding(1);
-      const min = {
-        x: isRotated ? resettedPadding : 0,
-        y: isRotated ? 0 : height,
-        subX: isRotated ? 1 : 0,
-        subY: isRotated ? 0 : height2
-      };
-      const max = {
-        x: isRotated ? height : width,
-        y: isRotated ? width : resettedPadding,
-        subX: isRotated ? height : width,
-        subY: isRotated ? width2 : 1
-      };
-      const xDomain = updateXDomain ? (_a = scale.x) == null ? void 0 : _a.orgDomain() : scale.zoom ? void 0 : (_c = (_b = scale.x) == null ? void 0 : _b.domain) == null ? void 0 : _c.call(_b);
-      const xSubDomain = updateXDomain ? org.xDomain : scale.zoom ? void 0 : (_e = (_d = scale.subX) == null ? void 0 : _d.domain) == null ? void 0 : _e.call(_d);
-      scale.x = $$.getXScale(min.x, max.x, xDomain, () => axis.x.tickOffset());
-      scale.subX = $$.getXScale(min.x, max.x, xSubDomain, (d) => {
-        var _a2;
-        return d % 1 ? 0 : ((_a2 = axis.subX) != null ? _a2 : axis.x).tickOffset();
-      });
-      format.xAxisTick = axis.getXAxisTickFormat();
-      format.subXAxisTick = axis.getXAxisTickFormat(true);
-      axis.setAxis("x", scale.x, config.axis_x_tick_outer, isInit);
-      if (config.subchart_show) {
-        axis.setAxis(
-          "subX",
-          scale.subX,
-          (_f = config.subchart_axis_x_tick_outer) != null ? _f : config.axis_x_tick_outer,
-          isInit
-        );
-      }
-      scale.y = $$.getYScale(
-        "y",
-        min.y,
-        max.y,
-        scale.y ? scale.y.domain() : config.axis_y_default,
-        scale.y
-      );
-      scale.subY = $$.getYScale(
-        "y",
-        min.subY,
-        max.subY,
-        scale.subY ? scale.subY.domain() : config.axis_y_default,
-        scale.subY
-      );
-      axis.setAxis("y", scale.y, config.axis_y_tick_outer, isInit);
-      config.subchart_show && config.subchart_axis_y_show && axis.setAxis(
-        "subY",
-        scale.subY,
-        (_g = config.subchart_axis_y_tick_outer) != null ? _g : config.axis_y_tick_outer,
-        isInit
-      );
-      if (config.axis_y2_show || config.subchart_axis_y2_show) {
-        scale.y2 = $$.getYScale(
-          "y2",
-          min.y,
-          max.y,
-          scale.y2 ? scale.y2.domain() : config.axis_y2_default,
-          scale.y2
-        );
-        scale.subY2 = $$.getYScale(
-          "y2",
-          min.subY,
-          max.subY,
-          scale.subY2 ? scale.subY2.domain() : config.axis_y2_default,
-          scale.subY2
-        );
-        axis.setAxis("y2", scale.y2, config.axis_y2_tick_outer, isInit);
-        config.subchart_show && config.subchart_axis_y2_show && axis.setAxis(
-          "subY2",
-          scale.subY2,
-          (_h = config.subchart_axis_y2_tick_outer) != null ? _h : config.axis_y2_tick_outer,
-          isInit
-        );
-      }
-    } else if (hasTreemap) {
-      const padding = $$.getCurrentPadding();
-      scale.x = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().rangeRound([padding.left, current.width - padding.right]);
-      scale.y = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().rangeRound([padding.top, current.height - padding.bottom]);
-    } else {
-      (_i = $$.updateArc) == null ? void 0 : _i.call($$);
-    }
-  },
-  /**
-   * Get the zoom or unzoomed scaled value
-   * @param {Date|number|object} d Data value
-   * @returns {number|null}
-   * @private
-   */
-  xx(d) {
-    const $$ = this;
-    const { config, scale: { x, zoom } } = $$;
-    const fn = config.zoom_enabled && zoom ? zoom : x;
-    return d ? fn(isValue(d.x) ? d.x : d) : null;
-  },
-  xv(d) {
-    const $$ = this;
-    const { axis, config, scale: { x, zoom } } = $$;
-    const fn = config.zoom_enabled && zoom ? zoom : x;
-    let value = $$.getBaseValue(d);
-    if (axis.isTimeSeries()) {
-      value = parseDate.call($$, value);
-    } else if (axis.isCategorized() && isString(value)) {
-      value = config.axis_x_categories.indexOf(value);
-    }
-    return fn(value);
-  },
-  yv(d) {
-    const $$ = this;
-    const { scale: { y, y2 } } = $$;
-    const yScale = d.axis && d.axis === "y2" ? y2 : y;
-    return yScale($$.getBaseValue(d));
-  },
-  subxx(d) {
-    return d ? this.scale.subX(d.x) : null;
   }
-});
+  return false;
+}
+function getDataRegionDash(style) {
+  const dash = String((style == null ? void 0 : style.dasharray) || DEFAULT_DASHARRAY).split(/[\s,]+/).map(Number).filter(Number.isFinite);
+  return dash.length ? dash : [2, 2];
+}
+function getLineRegionSegments($$, values, x, y, regions) {
+  const isRotated = $$.config.axis_rotated;
+  const normalizedRegions = normalizeDataRegions($$, values, regions);
+  const segments = [];
+  for (let i = 1; i < values.length; i++) {
+    const prev = values[i - 1];
+    const current = values[i];
+    if (!isValue(prev.value) || !isValue(current.value)) {
+      segments.push({ isBreak: true });
+      continue;
+    }
+    const style = getDataRegionStyle(current.x, normalizedRegions);
+    const x0 = x(prev.x);
+    const y0 = y(prev.value);
+    const x1 = x(current.x);
+    const y1 = y(current.value);
+    segments.push({
+      start: isRotated ? [y0, x0] : [x0, y0],
+      end: isRotated ? [y1, x1] : [x1, y1],
+      dash: style ? getDataRegionDash(style) : []
+    });
+  }
+  return segments;
+}
+
+// EXTERNAL MODULE: external {"commonjs":"d3-shape","commonjs2":"d3-shape","amd":"d3-shape","root":"d3"}
+var external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_ = __webpack_require__(2);
+;// ./src/ChartInternal/shape/core/path.ts
+var path_defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var path_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var path_hasOwnProp = Object.prototype.hasOwnProperty;
+var path_propIsEnum = Object.prototype.propertyIsEnumerable;
+var path_defNormalProp = (obj, key, value) => key in obj ? path_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var path_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (path_hasOwnProp.call(b, prop))
+      path_defNormalProp(a, prop, b[prop]);
+  if (path_getOwnPropSymbols)
+    for (var prop of path_getOwnPropSymbols(b)) {
+      if (path_propIsEnum.call(b, prop))
+        path_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+
+function getPathValueFn($$, isSub) {
+  if (!isSub) {
+    return (d) => $$.getBaseValue(d);
+  }
+  return (d) => {
+    var _a;
+    const value = (_a = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _a.call($$, d, true);
+    return value === void 0 ? $$.getBaseValue(d) : value;
+  };
+}
+function getProjectedValues($$, values, isSub) {
+  if (!isSub) {
+    return values;
+  }
+  return values.map((d) => {
+    var _a;
+    const value = (_a = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _a.call($$, d, isSub);
+    return value === void 0 ? d : __spreadProps(path_spreadValues({}, d), { value });
+  });
+}
+function getLineValues($$, d, values) {
+  return $$.isStepType(d) ? $$.convertValuesToStep(values) : values;
+}
+function generateDrawLinePath($$, lineIndices, isSub, context) {
+  const { config, scale } = $$;
+  const lineConnectNull = config.line_connectNull;
+  const isRotated = config.axis_rotated;
+  const getPoints = $$.generateGetLinePoints(lineIndices, isSub);
+  const yScale = $$.getYScaleById.bind($$);
+  const pathValue = getPathValueFn($$, isSub);
+  const xValue = (d) => (isSub ? $$.subxx : $$.xx).call($$, d);
+  const yValue = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[0][1] : yScale(d.id, isSub)(
+    pathValue(d)
+  );
+  let line = (0,external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_.line)();
+  line = isRotated ? line.x(yValue).y(xValue) : line.x(xValue).y(yValue);
+  context && (line = line.context(context));
+  if (!lineConnectNull) {
+    line = line.defined((d) => pathValue(d) !== null);
+  }
+  const x = isSub ? scale.subX : scale.x;
+  return (d) => {
+    const y = yScale(d.id, isSub);
+    let values = lineConnectNull ? $$.filterRemoveNull(d.values) : d.values;
+    let x0 = 0;
+    let y0 = 0;
+    let path;
+    if ($$.isLineType(d)) {
+      const regions = config.data_regions[d.id];
+      if (regions && !context && $$.lineWithRegions) {
+        values = getProjectedValues($$, values, isSub);
+        if ($$.isAreaRangeType(d)) {
+          values = values.map((dv) => __spreadProps(path_spreadValues({}, dv), { value: $$.getRangedData(dv, "mid") }));
+        }
+        if ($$.isStepType(d)) {
+          values = $$.convertValuesToStep(values);
+        }
+        path = $$.lineWithRegions(values, scale.zoom || x, y, regions);
+      } else {
+        path = line.curve($$.getCurve(d))(getLineValues($$, d, values));
+      }
+    } else {
+      if (values[0]) {
+        x0 = x(values[0].x);
+        y0 = y(pathValue(values[0]));
+      }
+      path = isRotated ? `M ${y0} ${x0}` : `M ${x0} ${y0}`;
+    }
+    return path || (context ? void 0 : "M 0 0");
+  };
+}
+function generateDrawAreaPath($$, areaIndices, isSub, context) {
+  const { config } = $$;
+  const lineConnectNull = config.line_connectNull;
+  const isRotated = config.axis_rotated;
+  const getPoints = $$.generateGetAreaPoints(areaIndices, isSub);
+  const yScale = $$.getYScaleById.bind($$);
+  const pathValue = getPathValueFn($$, isSub);
+  const shapeYMin = /* @__PURE__ */ new Map();
+  const getShapeYMin = (id) => {
+    let min = shapeYMin.get(id);
+    if (min === void 0) {
+      min = $$.getShapeYMin(id, isSub);
+      shapeYMin.set(id, min);
+    }
+    return min;
+  };
+  const xValue = (d) => (isSub ? $$.subxx : $$.xx).call($$, d);
+  const value0 = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[0][1] : yScale(d.id, isSub)(
+    $$.isAreaRangeType(d) ? $$.getRangedData(d, "high") : getShapeYMin(d.id)
+  );
+  const value1 = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[1][1] : yScale(d.id, isSub)(
+    $$.isAreaRangeType(d) ? $$.getRangedData(d, "low") : pathValue(d)
+  );
+  return (d) => {
+    let values = lineConnectNull ? $$.filterRemoveNull(d.values) : d.values;
+    let x0 = 0;
+    let y0 = 0;
+    let path;
+    if ($$.isAreaType(d)) {
+      let area = (0,external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_.area)();
+      area = isRotated ? area.y(xValue).x0(value0).x1(value1) : area.x(xValue).y0(config.area_above ? 0 : config.area_below ? isSub ? $$.state.height2 : $$.state.height : value0).y1(value1);
+      context && (area = area.context(context));
+      if (!lineConnectNull) {
+        area = area.defined((d2) => pathValue(d2) !== null);
+      }
+      values = getProjectedValues($$, values, isSub);
+      if ($$.isStepType(d)) {
+        values = $$.convertValuesToStep(values);
+      }
+      path = area.curve($$.getCurve(d))(values);
+    } else {
+      if (values[0]) {
+        x0 = (isSub ? $$.scale.subX : $$.scale.x)(values[0].x);
+        y0 = $$.getYScaleById(d.id, isSub)(pathValue(values[0]));
+      }
+      path = isRotated ? `M ${y0} ${x0}` : `M ${x0} ${y0}`;
+    }
+    return path || (context ? void 0 : "M 0 0");
+  };
+}
+
+;// ./src/config/const.ts
+const TYPE = {
+  AREA: "area",
+  AREA_LINE_RANGE: "area-line-range",
+  AREA_SPLINE: "area-spline",
+  AREA_SPLINE_RANGE: "area-spline-range",
+  AREA_STEP: "area-step",
+  AREA_STEP_RANGE: "area-step-range",
+  BAR: "bar",
+  BUBBLE: "bubble",
+  CANDLESTICK: "candlestick",
+  DONUT: "donut",
+  FUNNEL: "funnel",
+  GAUGE: "gauge",
+  LINE: "line",
+  PIE: "pie",
+  POLAR: "polar",
+  RADAR: "radar",
+  SCATTER: "scatter",
+  SPLINE: "spline",
+  STEP: "step",
+  TREEMAP: "treemap"
+};
+const API_MODULE_NEEDED = {
+  export: "exportApi",
+  flow: "flow",
+  xgrids: "grid",
+  ygrids: "grid",
+  regions: "regions",
+  category: "category",
+  categories: "category"
+};
+const RESIZE_FRAME_BUDGET = 16;
+const AXIS_DEFAULT_TICK_COUNT = 10;
+const AXIS_TICK_SIZE = 6;
+const AXIS_TICK_PADDING = 3;
+const AXIS_TICK_LENGTH = AXIS_TICK_SIZE + AXIS_TICK_PADDING;
+const AXIS_TICK_LINE_OVERLAP_PADDING = 1;
+const SUBCHART_BRUSH_HANDLE_PATH = {
+  x: {
+    start: "M0 -8.5 A6 6 0 0 0 -6.5 -3.5 V2.5 A6 6 0 0 0 0 8.5 Z M-2 -3.5 V3.5 M-4 -3.5 V3.5z",
+    end: "M0 -8.5 A6 6 0 0 1 6.5 -3.5 V2.5 A6 6 0 0 1 0 8.5 Z M2 -3.5 V3.5 M4 -3.5 V3.5z"
+  },
+  y: {
+    start: "M8.5 0 a6 6 0 0 0 -6 -6.5 H-2.5 a 6 6 0 0 0 -6 6.5 z m-5 -2 H-3.5 m7 -2 H-3.5z",
+    end: "M8.5 0 a6 -6 0 0 1 -6 6.5 H-2.5 a 6 -6 0 0 1 -6 -6.5z m-5 2 H-3.5 m7 2 H-3.5z"
+  }
+};
+const TYPE_METHOD_NEEDED = {
+  area: "initArea",
+  "area-line-range": "initArea",
+  "area-spline": "initArea",
+  "area-spline-range": "initArea",
+  "area-step": "initArea",
+  "area-step-range": "initArea",
+  bar: "initBar",
+  bubble: "initCircle",
+  boxplot: "initBoxplot",
+  bullet: "getBulletData",
+  candlestick: "initCandlestick",
+  donut: "initArc",
+  funnel: "initFunnel",
+  gauge: "initArc",
+  line: "initLine",
+  pie: "initArc",
+  polar: "initPolar",
+  radar: "initCircle",
+  heatmap: "getHeatmapLayout",
+  sankey: "getSankeyLayout",
+  scatter: "initCircle",
+  spline: "initLine",
+  step: "initLine",
+  treemap: "initTreemap"
+};
+const TYPE_BY_CATEGORY = {
+  Area: [
+    TYPE.AREA,
+    TYPE.AREA_SPLINE,
+    TYPE.AREA_SPLINE_RANGE,
+    TYPE.AREA_LINE_RANGE,
+    TYPE.AREA_STEP,
+    TYPE.AREA_STEP_RANGE
+  ],
+  AreaRange: [
+    TYPE.AREA_SPLINE_RANGE,
+    TYPE.AREA_LINE_RANGE,
+    TYPE.AREA_STEP_RANGE
+  ],
+  Arc: [
+    TYPE.PIE,
+    TYPE.DONUT,
+    TYPE.GAUGE,
+    TYPE.POLAR,
+    TYPE.RADAR
+  ],
+  Line: [
+    TYPE.LINE,
+    TYPE.SPLINE,
+    TYPE.AREA,
+    TYPE.AREA_SPLINE,
+    TYPE.AREA_SPLINE_RANGE,
+    TYPE.AREA_LINE_RANGE,
+    TYPE.STEP,
+    TYPE.AREA_STEP,
+    TYPE.AREA_STEP_RANGE
+  ],
+  Step: [
+    TYPE.STEP,
+    TYPE.AREA_STEP,
+    TYPE.AREA_STEP_RANGE
+  ],
+  Spline: [
+    TYPE.SPLINE,
+    TYPE.AREA_SPLINE,
+    TYPE.AREA_SPLINE_RANGE
+  ]
+};
 
 ;// ./src/canvas/util.ts
 
@@ -1327,614 +1580,6 @@ function markCanvasPointOccupancy(grid, x, y) {
   }
   grid.data[index] = 1;
   return true;
-}
-
-;// ./src/canvas/axisTicks.ts
-
-
-
-
-function getAxisTickOption(config, id, key, prefix = `axis_${id}`) {
-  const value = config[`${prefix}_tick_${key}`];
-  return value !== void 0 ? value : config[`axis_${id}_tick_${key}`];
-}
-function getOptionTickValues(values, api) {
-  const resolved = typeof values === "function" ? values.call(api) : values;
-  return (resolved == null ? void 0 : resolved.length) ? resolved : void 0;
-}
-function normalizeAxisValue($$, value, id) {
-  var _a, _b, _c, _d, _e, _f;
-  if ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a, id)) {
-    return value instanceof Date ? value : parseDate.call($$, value);
-  }
-  if (id === "x" && ((_d = (_c = $$.axis) == null ? void 0 : _c.isCategorized) == null ? void 0 : _d.call(_c)) && typeof value === "string") {
-    const index = $$.config.axis_x_categories.indexOf(value);
-    return index >= 0 ? index : value;
-  }
-  if (((_f = (_e = $$.axis) == null ? void 0 : _e.isLog) == null ? void 0 : _f.call(_e, id)) && value !== null && value !== void 0) {
-    return +value;
-  }
-  return value;
-}
-function normalizeXValue($$, value) {
-  return normalizeAxisValue($$, value, "x");
-}
-function normalizeYValue($$, value, id = "y") {
-  return normalizeAxisValue($$, value, id);
-}
-function normalizeYTickValues($$, values, id = "y") {
-  return values.map((value) => normalizeYValue($$, value, id));
-}
-function normalizeXTickValues($$, values) {
-  return values.map((value) => normalizeXValue($$, value)).filter((value) => {
-    var _a, _b;
-    return !(typeof value === "string" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)));
-  });
-}
-function getScaleTicks(scale, count) {
-  const tickCount = typeof count === "function" ? count() : count;
-  return scale.ticks ? scale.ticks(tickCount) : scale.domain();
-}
-function getLogScaleTicks(scale, count) {
-  const [start, end] = scale.domain();
-  const numericStart = +start;
-  const numericEnd = +end;
-  if (count || !Number.isFinite(numericStart) || !Number.isFinite(numericEnd) || numericEnd <= 0) {
-    return getScaleTicks(scale, count);
-  }
-  const logScale = getScale("_log").domain([numericStart > 0 ? numericStart : 1, numericEnd]).range(scale.range());
-  let ticks = logScale.ticks();
-  for (let cnt = numericEnd.toFixed().length; ticks.length > 15; cnt--) {
-    ticks = logScale.ticks(cnt);
-  }
-  if (ticks.length) {
-    ticks.splice(0, 1, start);
-    ticks.splice(ticks.length - 1, 1, end);
-  }
-  return ticks;
-}
-function isSameTickValue(a, b) {
-  const av = +a;
-  const bv = +b;
-  return Number.isFinite(av) && Number.isFinite(bv) ? Math.abs(av - bv) < 1e-6 : a === b;
-}
-function includeDomainEndpoints(ticks, domain) {
-  const [start, end] = domain;
-  const values = ticks.slice();
-  if (start !== void 0 && !values.some((value) => isSameTickValue(value, start))) {
-    values.unshift(start);
-  }
-  if (end !== void 0 && !values.some((value) => isSameTickValue(value, end))) {
-    values.push(end);
-  }
-  return values;
-}
-function toComparableValue($$, value) {
-  const normalized = normalizeXValue($$, value);
-  return getCanvasComparableValue(normalized);
-}
-function hasActiveXZoom($$) {
-  var _a, _b, _c, _d, _e, _f, _g, _h;
-  const { scale } = $$;
-  const zoomDomain = (_b = (_a = scale.zoom) == null ? void 0 : _a.domain) == null ? void 0 : _b.call(_a);
-  const xDomain = ((_d = (_c = scale.subX) == null ? void 0 : _c.domain) == null ? void 0 : _d.call(_c)) || ((_f = (_e = scale.x) == null ? void 0 : _e.orgDomain) == null ? void 0 : _f.call(_e)) || ((_h = (_g = scale.x) == null ? void 0 : _g.domain) == null ? void 0 : _h.call(_g));
-  if (!(zoomDomain == null ? void 0 : zoomDomain.length) || !(xDomain == null ? void 0 : xDomain.length)) {
-    return false;
-  }
-  return !isSameTickValue(zoomDomain[0], xDomain[0]) || !isSameTickValue(zoomDomain[1], xDomain[1]);
-}
-function getXScale($$) {
-  return hasActiveXZoom($$) ? $$.scale.zoom : $$.scale.x;
-}
-function isInCurrentXDomain($$, value, tolerance = 0) {
-  var _a, _b;
-  const domain = (_b = (_a = getXScale($$)).domain) == null ? void 0 : _b.call(_a);
-  if (!(domain == null ? void 0 : domain.length)) {
-    return true;
-  }
-  const target = toComparableValue($$, value);
-  const min = +domain[0];
-  const max = +domain[1];
-  if (target === null || !Number.isFinite(min) || !Number.isFinite(max)) {
-    return true;
-  }
-  return target >= Math.min(min, max) - tolerance && target <= Math.max(min, max) + tolerance;
-}
-function getHalfNeighborDistance(comparableValues, index) {
-  const distances = [
-    index > 0 ? Math.abs(comparableValues[index] - comparableValues[index - 1]) : Infinity,
-    index < comparableValues.length - 1 ? Math.abs(comparableValues[index + 1] - comparableValues[index]) : Infinity
-  ].filter(Number.isFinite);
-  const distance = Math.min(...distances);
-  return Number.isFinite(distance) ? distance / 2 : 0;
-}
-function lowerBoundNumbers(values, target) {
-  let low = 0;
-  let high = values.length;
-  while (low < high) {
-    const mid = low + high >> 1;
-    if (values[mid] < target) {
-      low = mid + 1;
-    } else {
-      high = mid;
-    }
-  }
-  return low;
-}
-function upperBoundNumbers(values, target) {
-  let low = 0;
-  let high = values.length;
-  while (low < high) {
-    const mid = low + high >> 1;
-    if (values[mid] <= target) {
-      low = mid + 1;
-    } else {
-      high = mid;
-    }
-  }
-  return low;
-}
-function getCachedXDataTicks($$, targets) {
-  var _a;
-  const { axis, state } = $$;
-  const key = [
-    state.dataGeneration,
-    ((_a = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _a.call(axis)) ? 1 : 0,
-    targets.map((target) => `${target.id}:${target.values.length}`).join(",")
-  ].join("|");
-  const cached = state._canvasXDataTickCache;
-  if ((cached == null ? void 0 : cached.key) === key) {
-    return cached;
-  }
-  const values = $$.mapTargetsToUniqueXs(targets);
-  const entry = {
-    key,
-    values,
-    comparable: values.map((value) => {
-      var _a2;
-      return (_a2 = toComparableValue($$, value)) != null ? _a2 : NaN;
-    })
-  };
-  state._canvasXDataTickCache = entry;
-  return entry;
-}
-function filterXDataTicksForZoom($$, dataTicks) {
-  const { values: ticks, comparable } = dataTicks;
-  if (!hasActiveXZoom($$)) {
-    return ticks;
-  }
-  const domain = getCanvasComparableXDomain($$);
-  if (!domain || comparable.length !== ticks.length || !Number.isFinite(comparable[0])) {
-    return ticks.filter((value) => isInCurrentXDomain($$, value));
-  }
-  const [start, end] = domain;
-  let startIndex = lowerBoundNumbers(comparable, start);
-  let endIndex = upperBoundNumbers(comparable, end);
-  const includeNearest = (edge) => {
-    const index = lowerBoundNumbers(comparable, edge);
-    let nearestIndex = -1;
-    let nearestDistance = Infinity;
-    for (const candidate of [index - 1, index]) {
-      const value = comparable[candidate];
-      const distance = Math.abs(value - edge);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = candidate;
-      }
-    }
-    if (nearestIndex > -1 && nearestIndex < comparable.length && nearestDistance <= getHalfNeighborDistance(comparable, nearestIndex) + 1e-6) {
-      startIndex = Math.min(startIndex, nearestIndex);
-      endIndex = Math.max(endIndex, nearestIndex + 1);
-    }
-  };
-  includeNearest(start);
-  includeNearest(end);
-  return ticks.slice(
-    Math.max(0, startIndex),
-    Math.min(ticks.length, endIndex)
-  );
-}
-function getTickOptionCacheKey(values, generation) {
-  if (typeof values === "function") {
-    return `fn:${generation}`;
-  }
-  return Array.isArray(values) ? values.map((value) => value instanceof Date ? +value : String(value)).join(",") : "";
-}
-function getXTickCacheKey($$, cull) {
-  var _a, _b, _c;
-  const { config, state } = $$;
-  const domain = ((_b = (_a = getXScale($$)).domain) == null ? void 0 : _b.call(_a)) || [];
-  const domainKey = domain.map((value) => value instanceof Date ? +value : String(value)).join(",");
-  const size = config.axis_rotated ? state.height : state.width;
-  return [
-    cull ? 1 : 0,
-    state.dataGeneration,
-    domainKey,
-    size,
-    config.axis_x_tick_fit ? 1 : 0,
-    config.axis_x_tick_count || "",
-    config.axis_x_tick_culling,
-    config.axis_x_tick_culling_max || "",
-    config.axis_x_tick_culling_reverse ? 1 : 0,
-    ((_c = config.axis_x_categories) == null ? void 0 : _c.length) || 0,
-    getTickOptionCacheKey(config.axis_x_tick_values, state.redrawGeneration)
-  ].join("|");
-}
-function generateTickValues($$, values, count, forTimeSeries = false) {
-  var _a;
-  return ((_a = $$.axis) == null ? void 0 : _a.generateTickValues) ? $$.axis.generateTickValues(values, count, forTimeSeries) : values;
-}
-function getStepTicks(domain, stepSize) {
-  const [start, end] = domain;
-  const ticks = [];
-  if (!stepSize || !Number.isFinite(stepSize)) {
-    return ticks;
-  }
-  for (let value = Math.round(start); value <= end; value += stepSize) {
-    ticks.push(value);
-  }
-  return ticks;
-}
-function getXTickValues($$, cull = true) {
-  var _a, _b, _c, _d, _e, _f, _g;
-  const { axis, config } = $$;
-  const targetScale = getXScale($$);
-  const targetsToShow = ((_a = $$.getTargetsToShow) == null ? void 0 : _a.call($$)) || $$.filterTargetsToShow();
-  const cache = $$.state._canvasXTickValuesCache || ($$.state._canvasXTickValuesCache = /* @__PURE__ */ new Map());
-  const cacheKey = getXTickCacheKey($$, cull);
-  const cached = cache.get(cacheKey);
-  if (cached) {
-    return cached;
-  }
-  const setCache = (ticks) => {
-    cache.set(cacheKey, ticks);
-    return ticks;
-  };
-  if (!(targetsToShow == null ? void 0 : targetsToShow.length)) {
-    return setCache([]);
-  }
-  const explicit = getOptionTickValues(config.axis_x_tick_values, $$.api);
-  if (explicit) {
-    const values = normalizeXTickValues($$, explicit);
-    return setCache(cull ? cullDataTicks($$, values) : values);
-  }
-  if (config.axis_x_tick_fit && (targetsToShow == null ? void 0 : targetsToShow.length) && $$.mapTargetsToUniqueXs) {
-    const dataTicks = getCachedXDataTicks($$, targetsToShow);
-    const values = filterXDataTicksForZoom($$, dataTicks);
-    const generated2 = generateTickValues(
-      $$,
-      values,
-      config.axis_x_tick_count,
-      (_b = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _b.call(axis)
-    );
-    return setCache(cull ? cullDataTicks($$, generated2, true) : generated2);
-  }
-  if (hasActiveXZoom($$) && !((_c = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _c.call(axis))) {
-    const domain = ((_e = (_d = $$.zoom) == null ? void 0 : _d.getDomain) == null ? void 0 : _e.call(_d)) || targetScale.domain();
-    const generated2 = includeDomainEndpoints(
-      getScaleTicks(targetScale, config.axis_x_tick_count || AXIS_DEFAULT_TICK_COUNT),
-      domain
-    );
-    return setCache(cull ? cullTicks(generated2, getXTickCullMax($$)) : generated2);
-  }
-  if (((_f = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _f.call(axis)) && ((_g = config.axis_x_categories) == null ? void 0 : _g.length)) {
-    const generated2 = config.axis_x_categories.map((_, i) => i);
-    return setCache(cull ? cullTicks(generated2, getXTickCullMax($$)) : generated2);
-  }
-  const generated = getScaleTicks(
-    targetScale,
-    config.axis_x_tick_count || AXIS_DEFAULT_TICK_COUNT
-  );
-  return setCache(cull ? cullTicks(generated, getXTickCullMax($$)) : generated);
-}
-function getSubXTickCullMax($$) {
-  const { config, state: { height2, width2 } } = $$;
-  const size = config.axis_rotated ? height2 : width2;
-  const count = getAxisTickOption(config, "x", "count", "subchart_axis_x");
-  const culling = getAxisTickOption(config, "x", "culling", "subchart_axis_x");
-  const cullingMax = getAxisTickOption(config, "x", "culling_max", "subchart_axis_x");
-  if (count) {
-    return count;
-  }
-  if (culling !== false) {
-    return Math.min(
-      cullingMax || AXIS_DEFAULT_TICK_COUNT,
-      Math.max(2, Math.floor(size / 70))
-    );
-  }
-  return void 0;
-}
-function getSubXTickValues($$, culling = true) {
-  var _a, _b, _c, _d;
-  const { axis, config, scale } = $$;
-  const targetScale = scale.subX;
-  const targetsToShow = ((_a = $$.getTargetsToShow) == null ? void 0 : _a.call($$)) || $$.filterTargetsToShow();
-  const tickCount = getAxisTickOption(config, "x", "count", "subchart_axis_x");
-  const cullMax = getSubXTickCullMax($$);
-  const cullData = (ticks, sorted = false) => culling ? cullDataTicks($$, ticks, sorted, "subchart_axis_x", cullMax) : ticks;
-  if (!targetScale || !(targetsToShow == null ? void 0 : targetsToShow.length)) {
-    return [];
-  }
-  const explicit = getOptionTickValues(
-    getAxisTickOption(config, "x", "values", "subchart_axis_x"),
-    $$.api
-  );
-  if (explicit) {
-    return cullData(normalizeXTickValues($$, explicit));
-  }
-  if (config.axis_x_tick_fit && $$.mapTargetsToUniqueXs) {
-    const generated2 = generateTickValues(
-      $$,
-      $$.mapTargetsToUniqueXs(targetsToShow),
-      tickCount,
-      (_b = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _b.call(axis)
-    );
-    return cullData(generated2, true);
-  }
-  if (((_c = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _c.call(axis)) && ((_d = config.axis_x_categories) == null ? void 0 : _d.length)) {
-    return cullData(config.axis_x_categories.map((_, i) => i), true);
-  }
-  const generated = getScaleTicks(
-    targetScale,
-    tickCount || AXIS_DEFAULT_TICK_COUNT
-  );
-  return cullData(generated, true);
-}
-function getCategoryXTickLineValues($$, targetScale = getXScale($$), outerTick = $$.config.axis_x_tick_outer) {
-  var _a, _b;
-  const scale = targetScale;
-  const domain = ((_a = scale.orgDomain) == null ? void 0 : _a.call(scale)) || ((_b = scale.domain) == null ? void 0 : _b.call(scale));
-  if (!(domain == null ? void 0 : domain.length)) {
-    return [];
-  }
-  const start = +domain[0];
-  const end = +domain[domain.length - 1];
-  if (!Number.isFinite(start) || !Number.isFinite(end)) {
-    return [];
-  }
-  const min = Math.ceil(Math.min(start, end));
-  const max = Math.floor(Math.max(start, end));
-  const values = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
-  return outerTick ? values.slice(1, -1) : values;
-}
-function getXTickLinePosition($$, value, targetScale = getXScale($$)) {
-  var _a, _b, _c, _d, _e;
-  const scale = targetScale;
-  const normalized = normalizeXValue($$, value);
-  if ((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) {
-    const rawScale = (_c = scale.orgScale) == null ? void 0 : _c.call(scale);
-    if (rawScale) {
-      return rawScale(normalized);
-    }
-    const offset = ((_e = (_d = $$.axis.x) == null ? void 0 : _d.tickOffset) == null ? void 0 : _e.call(_d)) || (scale(1) - scale(0)) / 2;
-    return scale(normalized) - offset;
-  }
-  return scale(normalized);
-}
-function hasOverlappedXTickLineIntervals($$, ticks, tickLineWidth, targetScale = getXScale($$)) {
-  if (ticks.length < 2) {
-    return false;
-  }
-  const halfWidth = Math.max(1, tickLineWidth) / 2;
-  const positions = ticks.map((tick) => getXTickLinePosition($$, tick, targetScale)).filter(Number.isFinite).sort((a, b) => a - b);
-  if (positions.length < 2) {
-    return false;
-  }
-  let previousEnd = positions[0] + halfWidth;
-  for (let i = 1; i < positions.length; i++) {
-    const start = positions[i] - halfWidth;
-    const end = positions[i] + halfWidth;
-    if (start <= previousEnd + AXIS_TICK_LINE_OVERLAP_PADDING) {
-      return true;
-    }
-    previousEnd = Math.max(previousEnd, end);
-  }
-  return false;
-}
-function dedupeXTickLineValues($$, ticks, targetScale = getXScale($$)) {
-  const seen = /* @__PURE__ */ new Set();
-  return ticks.filter((tick) => {
-    const pos = getXTickLinePosition($$, tick, targetScale);
-    const key = Math.round(pos);
-    if (!Number.isFinite(pos) || seen.has(key)) {
-      return false;
-    }
-    seen.add(key);
-    return true;
-  });
-}
-function getXTickLineValues($$, textTicks, tickLineWidth = 1) {
-  var _a;
-  const { axis, config } = $$;
-  if ((_a = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _a.call(axis)) {
-    const categoryLineTicks = getCategoryXTickLineValues($$);
-    return dedupeXTickLineValues($$, categoryLineTicks);
-  }
-  if (config.axis_x_tick_culling === false || config.axis_x_tick_culling_lines === false) {
-    return textTicks;
-  }
-  const lineTicks = getXTickValues($$, false);
-  return hasOverlappedXTickLineIntervals($$, lineTicks, tickLineWidth) ? textTicks : dedupeXTickLineValues($$, lineTicks);
-}
-function getSubXTickLineValues($$, textTicks, tickLineWidth = 1) {
-  var _a;
-  const { axis, config, scale } = $$;
-  const targetScale = scale.subX;
-  const culling = getAxisTickOption(config, "x", "culling", "subchart_axis_x");
-  const cullingLines = getAxisTickOption(config, "x", "culling_lines", "subchart_axis_x");
-  const outerTick = getAxisTickOption(config, "x", "outer", "subchart_axis_x");
-  if (!targetScale) {
-    return [];
-  }
-  if ((_a = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _a.call(axis)) {
-    const categoryLineTicks = getCategoryXTickLineValues($$, targetScale, outerTick);
-    return dedupeXTickLineValues($$, categoryLineTicks, targetScale);
-  }
-  if (culling === false || cullingLines === false) {
-    return textTicks;
-  }
-  const lineTicks = getSubXTickValues($$, false);
-  return hasOverlappedXTickLineIntervals($$, lineTicks, tickLineWidth, targetScale) ? textTicks : dedupeXTickLineValues($$, lineTicks, targetScale);
-}
-function getYTickValues($$, id = "y", count, culling = true, targetScale = $$.scale[id], optionPrefix = `axis_${id}`) {
-  var _a, _b, _c;
-  const { axis, config } = $$;
-  const prefix = `axis_${id}`;
-  const explicit = getOptionTickValues(
-    getAxisTickOption(config, id, "values", optionPrefix),
-    $$.api
-  );
-  const maybeCull = (ticks) => culling ? cullAxisTicks($$, id, ticks, optionPrefix) : ticks;
-  if (explicit) {
-    return maybeCull(normalizeYTickValues($$, explicit, id));
-  }
-  const stepTicks = getStepTicks(targetScale.domain(), config[`${prefix}_tick_stepSize`]);
-  if (stepTicks.length) {
-    return maybeCull(stepTicks);
-  }
-  const tickCount = count != null ? count : getAxisTickOption(config, id, "count", optionPrefix);
-  if (((_a = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _a.call(axis, id)) && config[`${prefix}_tick_time_value`]) {
-    return maybeCull(getScaleTicks(targetScale, config[`${prefix}_tick_time_value`]));
-  }
-  if ((_b = axis == null ? void 0 : axis.isLog) == null ? void 0 : _b.call(axis, id)) {
-    return maybeCull(getLogScaleTicks(targetScale, tickCount));
-  }
-  if (tickCount) {
-    const domain = targetScale.domain();
-    return maybeCull(generateTickValues(
-      $$,
-      domain,
-      domain.every((v) => v === 0) ? 1 : tickCount,
-      (_c = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _c.call(axis, id)
-    ));
-  }
-  return maybeCull(getScaleTicks(targetScale, AXIS_DEFAULT_TICK_COUNT));
-}
-function getAdditionalAxisScale($$, id, axisConfig) {
-  const baseScale = id === "x" ? getXScale($$) : $$.scale[id];
-  const scale = (baseScale == null ? void 0 : baseScale.copy) ? baseScale.copy() : baseScale;
-  if (axisConfig.domain && (scale == null ? void 0 : scale.domain)) {
-    scale.domain(axisConfig.domain);
-  }
-  return scale;
-}
-function getAdditionalAxisTickValues($$, id, scale, axisConfig) {
-  var _a, _b, _c;
-  const tick = axisConfig.tick || {};
-  const explicit = getOptionTickValues(tick.values, $$.api);
-  if (explicit) {
-    return id === "x" ? normalizeXTickValues($$, explicit) : normalizeYTickValues($$, explicit, id);
-  }
-  if (id !== "x" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isLog) == null ? void 0 : _b.call(_a, id))) {
-    return getLogScaleTicks(scale, tick.count);
-  }
-  return getScaleTicks(scale, (_c = tick.count) != null ? _c : AXIS_DEFAULT_TICK_COUNT);
-}
-function getAdditionalAxisTickFormat($$, axisConfig) {
-  var _a;
-  const format = (_a = axisConfig.tick) == null ? void 0 : _a.format;
-  return typeof format === "function" ? format.bind($$.api) : ((value) => value);
-}
-function cullTicks(ticks, count) {
-  const len = ticks.length - 1;
-  if (count && len > count) {
-    const last = ticks.length - 1;
-    if (count <= 1) {
-      return [ticks[0]];
-    }
-    return Array.from({ length: count }, (_, i) => ticks[Math.round(i * last / (count - 1))]);
-  }
-  return ticks;
-}
-function cullAxisTicks($$, id, ticks, optionPrefix = `axis_${id}`) {
-  const { config } = $$;
-  const culling = getAxisTickOption(config, id, "culling", optionPrefix);
-  if (!culling) {
-    return ticks;
-  }
-  const cullingMax = getAxisTickOption(config, id, "culling_max", optionPrefix) || AXIS_DEFAULT_TICK_COUNT;
-  const reverse = getAxisTickOption(config, id, "culling_reverse", optionPrefix);
-  const sortedTicks = ticks.slice().sort((a, b) => {
-    const av = +a;
-    const bv = +b;
-    const order = Number.isFinite(av) && Number.isFinite(bv) ? av - bv : String(a).localeCompare(String(b));
-    return reverse ? -order : order;
-  });
-  const tickSize = sortedTicks.length;
-  let intervalForCulling = 0;
-  for (let i = 1; i < tickSize; i++) {
-    if (tickSize / i < cullingMax) {
-      intervalForCulling = i;
-      break;
-    }
-  }
-  if (!intervalForCulling) {
-    return ticks;
-  }
-  const visible = new Set(
-    sortedTicks.filter((_, i) => i % intervalForCulling === 0)
-  );
-  return ticks.filter((tick) => visible.has(tick));
-}
-function cullDataTicks($$, ticks, sorted = false, optionPrefix = "axis_x", max) {
-  const { config } = $$;
-  const culling = getAxisTickOption(config, "x", "culling", optionPrefix);
-  if (culling === false) {
-    return ticks;
-  }
-  const cullingMax = max || getAxisTickOption(config, "x", "culling_max", optionPrefix) || AXIS_DEFAULT_TICK_COUNT;
-  const reverse = getAxisTickOption(config, "x", "culling_reverse", optionPrefix);
-  const sortedTicks = sorted ? ticks : ticks.slice().sort((a, b) => {
-    const av = +a;
-    const bv = +b;
-    if (Number.isFinite(av) && Number.isFinite(bv)) {
-      return reverse ? bv - av : av - bv;
-    }
-    return reverse ? String(b).localeCompare(String(a)) : String(a).localeCompare(String(b));
-  });
-  const tickSize = sortedTicks.length;
-  let intervalForCulling = 0;
-  for (let i = 1; i < tickSize; i++) {
-    if (tickSize / i < cullingMax) {
-      intervalForCulling = i;
-      break;
-    }
-  }
-  if (!intervalForCulling) {
-    return ticks;
-  }
-  if (sorted) {
-    return ticks.filter(
-      (_, i) => reverse ? (tickSize - 1 - i) % intervalForCulling === 0 : i % intervalForCulling === 0
-    );
-  }
-  const visible = new Set(
-    sortedTicks.filter((_, i) => i % intervalForCulling === 0)
-  );
-  return ticks.filter((tick) => visible.has(tick));
-}
-function getXTickCullMax($$) {
-  const { config, state: { height, width } } = $$;
-  const size = config.axis_rotated ? height : width;
-  if (config.axis_x_tick_count) {
-    return config.axis_x_tick_count;
-  }
-  if (config.axis_x_tick_culling !== false) {
-    return Math.min(
-      config.axis_x_tick_culling_max || AXIS_DEFAULT_TICK_COUNT,
-      Math.max(2, Math.floor(size / 70))
-    );
-  }
-  return void 0;
-}
-function getYGridTickValues($$) {
-  var _a, _b;
-  const { axis, config } = $$;
-  const generated = (_b = (_a = axis == null ? void 0 : axis.y) == null ? void 0 : _a.getGeneratedTicks) == null ? void 0 : _b.call(_a, config.grid_y_ticks);
-  if (generated == null ? void 0 : generated.length) {
-    return generated;
-  }
-  return config.grid_y_ticks ? cullTicks(getYTickValues($$, "y", void 0, false), config.grid_y_ticks) : getYTickValues($$, "y", void 0, false);
 }
 
 ;// ./src/canvas/CanvasPainter.ts
@@ -2334,2006 +1979,6 @@ class CanvasPainter {
   }
 }
 
-;// ./src/canvas/CanvasAxisRenderer.ts
-var CanvasAxisRenderer_defProp = Object.defineProperty;
-var __defProps = Object.defineProperties;
-var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
-var CanvasAxisRenderer_getOwnPropSymbols = Object.getOwnPropertySymbols;
-var CanvasAxisRenderer_hasOwnProp = Object.prototype.hasOwnProperty;
-var CanvasAxisRenderer_propIsEnum = Object.prototype.propertyIsEnumerable;
-var CanvasAxisRenderer_defNormalProp = (obj, key, value) => key in obj ? CanvasAxisRenderer_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var CanvasAxisRenderer_spreadValues = (a, b) => {
-  for (var prop in b || (b = {}))
-    if (CanvasAxisRenderer_hasOwnProp.call(b, prop))
-      CanvasAxisRenderer_defNormalProp(a, prop, b[prop]);
-  if (CanvasAxisRenderer_getOwnPropSymbols)
-    for (var prop of CanvasAxisRenderer_getOwnPropSymbols(b)) {
-      if (CanvasAxisRenderer_propIsEnum.call(b, prop))
-        CanvasAxisRenderer_defNormalProp(a, prop, b[prop]);
-    }
-  return a;
-};
-var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
-var CanvasAxisRenderer_publicField = (obj, key, value) => CanvasAxisRenderer_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-
-
-
-
-const X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING = 20;
-const X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING = 15;
-function getXTickTextDirection(isRotated) {
-  return isRotated ? -1 : 1;
-}
-function getYTickTextDirection(isRotated, isY2) {
-  return isRotated ? isY2 ? -1 : 1 : isY2 ? 1 : -1;
-}
-function getSubYTickFormat($$, id) {
-  var _a, _b, _c;
-  const subAxisId = id === "y2" ? "subY2" : "subY";
-  const axisFormat = (_c = (_b = (_a = $$.axis) == null ? void 0 : _a[subAxisId]) == null ? void 0 : _b.tickFormat) == null ? void 0 : _c.call(_b);
-  const configFormat = $$.config[`subchart_axis_${id}_tick_format`] || $$.config[`axis_${id}_tick_format`];
-  if (axisFormat) {
-    return axisFormat;
-  }
-  return typeof configFormat === "function" ? configFormat.bind($$.api) : ((v) => v);
-}
-function getGridLineCanvasStyle(style) {
-  return style ? {
-    stroke: style.lineColor,
-    lineWidth: style.lineWidth,
-    lineDash: style.dashArray
-  } : void 0;
-}
-function getGridTextCanvasStyle(style) {
-  return style ? {
-    fill: style.labelColor,
-    font: style.labelFont
-  } : void 0;
-}
-function getHorizontalXAxisClipRect(margin, width, height) {
-  return {
-    x: margin.left - X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING,
-    y: 0,
-    w: width + X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING * 2,
-    h: height
-  };
-}
-function getRotatedXAxisClipRect(margin, width, height) {
-  return {
-    x: 0,
-    y: margin.top - X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING,
-    w: width,
-    h: height + X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING * 2
-  };
-}
-function getAxisTooltipBackgroundColor($$, id) {
-  var _a, _b;
-  const bgColor = (_b = (_a = $$.config.axis_tooltip) == null ? void 0 : _a.backgroundColor) != null ? _b : "black";
-  return typeof bgColor === "string" ? bgColor : (bgColor == null ? void 0 : bgColor[id]) || null;
-}
-function formatAxisTooltipValue($$, id, value) {
-  var _a, _b;
-  const scale = $$.scale[id];
-  if (!(scale == null ? void 0 : scale.invert)) {
-    return null;
-  }
-  const scaleValue = scale.invert(value);
-  if (scaleValue === null || scaleValue === void 0) {
-    return null;
-  }
-  if (id === "x" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a))) {
-    return $$.format.xAxisTick(scaleValue);
-  }
-  const numeric = Number(scaleValue);
-  return Number.isFinite(numeric) ? numeric.toFixed(2) : `${scaleValue}`;
-}
-function getAxisLabelBasePosition($$, id) {
-  const { config, state: { height, margin, width } } = $$;
-  const isRotated = config.axis_rotated;
-  const base = {
-    x: margin.left,
-    y: margin.top
-  };
-  if (id === "x") {
-    !isRotated && (base.y += height);
-  } else if (id === "y") {
-    isRotated && (base.y += height);
-  } else if (isRotated) {
-    base.y -= 1;
-  } else {
-    base.x += width;
-  }
-  return base;
-}
-function getAxisLabelCanvasPosition(base, localX, localY, isRotated) {
-  return isRotated ? {
-    x: base.x + localY,
-    y: base.y - localX
-  } : {
-    x: base.x + localX,
-    y: base.y + localY
-  };
-}
-function formatTick(format, tick) {
-  const value = format ? format(tick) : tick;
-  return value == null ? "" : String(value);
-}
-function getAxisTickFont(axisStyle, id) {
-  return axisStyle[`${id}TickFont`] || axisStyle.labelFont;
-}
-function getXTickTextLineHeight(painter, fontSize) {
-  const metrics = painter.measureText("0");
-  const fontBoxHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0);
-  const actualBoxHeight = (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
-  const svgFallbackHeight = (fontSize || 10) * (11.5 / 10);
-  return Math.max(fontSize, fontBoxHeight, actualBoxHeight, svgFallbackHeight);
-}
-function getRotatedXTickTextY(rotate) {
-  const r2 = rotate / 15;
-  return 11.5 - 2.5 * r2 * (rotate > 0 ? 1 : -1);
-}
-function getRotatedXTickTextDx(rotate) {
-  return 8 * Math.sin(Math.PI * (rotate / 180));
-}
-function resolveTextOffset(value, fontSize) {
-  if (typeof value === "number") {
-    return value;
-  }
-  if (typeof value === "string") {
-    const parsed = parseFloat(value);
-    if (!Number.isFinite(parsed)) {
-      return 0;
-    }
-    return /em$/.test(value.trim()) ? parsed * fontSize : parsed;
-  }
-  return 0;
-}
-function splitTickTextByWidth(text, width, painter) {
-  if (!width) {
-    return [text];
-  }
-  const charWidth = painter.measureText("0").width || 5.5;
-  const lines = [];
-  let start = 0;
-  while (true) {
-    let spaceIndex;
-    let splitAt = -1;
-    for (let i = 1; start + i < text.length; i++) {
-      if (text.charAt(start + i) === " ") {
-        spaceIndex = i;
-      }
-      if (width < charWidth * (i + 1)) {
-        splitAt = i;
-        break;
-      }
-    }
-    if (splitAt === -1) {
-      lines.push(text.slice(start));
-      return lines;
-    }
-    lines.push(text.slice(start, start + (spaceIndex || splitAt)));
-    start += spaceIndex ? spaceIndex + 1 : splitAt;
-  }
-}
-function getXTickTextWidth($$, ticks, isRotated, targetScale) {
-  var _a, _b;
-  const configured = $$.config.axis_x_tick_width;
-  if (configured && configured > 0) {
-    return configured;
-  }
-  if (isRotated) {
-    return 95;
-  }
-  if (((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && ticks.length > 1) {
-    const start = targetScale(normalizeXValue($$, ticks[0]));
-    const end = targetScale(normalizeXValue($$, ticks[1]));
-    return Math.max(0, Math.abs(end - start) - 12);
-  }
-  return 110;
-}
-function getXTickTextLines($$, painter, format, tick, ticks = [], isRotated = false, targetScale = getXScale($$), maxWidth) {
-  const value = format ? format(tick) : tick;
-  if (value == null) {
-    return [""];
-  }
-  if (Array.isArray(value)) {
-    return value.map((v) => String(v));
-  }
-  const text = String(value);
-  if (text.indexOf("\n") > -1) {
-    return text.split("\n");
-  }
-  return $$.config.axis_x_tick_multiline ? splitTickTextByWidth(
-    text,
-    maxWidth != null ? maxWidth : getXTickTextWidth($$, ticks, isRotated, targetScale),
-    painter
-  ) : [text];
-}
-function getXTickTextAlign($$, options) {
-  const {
-    isRotated,
-    tickCount,
-    tickIndex,
-    tickRotate,
-    tickTextDirection
-  } = options;
-  const inner = $$.config.axis_x_tick_text_inner;
-  let align = isRotated ? tickTextDirection > 0 ? "left" : "right" : tickRotate ? tickRotate > 0 ? "left" : "right" : "center";
-  if (!isRotated && tickIndex === 0 && (inner === true || (inner == null ? void 0 : inner.first))) {
-    align = "left";
-  } else if (!isRotated && tickIndex === tickCount - 1 && (inner === true || (inner == null ? void 0 : inner.last))) {
-    align = "right";
-  }
-  return align;
-}
-function getTitleTextPosition(position, width) {
-  var _a, _b;
-  if (((_a = position == null ? void 0 : position.indexOf("center")) != null ? _a : -1) > -1) {
-    return { x: width / 2, align: "center" };
-  }
-  if (((_b = position == null ? void 0 : position.indexOf("right")) != null ? _b : -1) > -1) {
-    return { x: width, align: "right" };
-  }
-  return { x: 0, align: "left" };
-}
-function isDrawable(value) {
-  return Number.isFinite(value);
-}
-function isInAxisRange(value, start, end) {
-  return isDrawable(value) && value >= Math.min(start, end) && value <= Math.max(start, end);
-}
-function getXOuterTickDirection(isRotated) {
-  return isRotated ? -1 : 1;
-}
-function getYOuterTickDirection(config, isRotated, isY2) {
-  if (isRotated) {
-    return isY2 ? config.axis_y2_inner ? 1 : -1 : config.axis_y_inner ? -1 : 1;
-  }
-  return isY2 ? config.axis_y2_inner ? -1 : 1 : config.axis_y_inner ? 1 : -1;
-}
-function getXPosition($$, value, targetScale = getXScale($$)) {
-  return targetScale(normalizeXValue($$, value));
-}
-function normalizeXRegionBoundaryValue($$, value) {
-  var _a, _b;
-  if (((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && typeof value === "string" && Number.isNaN(Number(value))) {
-    return $$.config.axis_x_categories.indexOf(value);
-  }
-  return normalizeXValue($$, value);
-}
-function hasCategoryRegionBoundaryOffset($$, value) {
-  var _a, _b;
-  return Boolean(((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && Number.isNaN(Number(value)));
-}
-function getXBoundary($$, value, fallback, key) {
-  var _a, _b;
-  if (value === void 0) {
-    return fallback;
-  }
-  let pos = getXScale($$)(normalizeXRegionBoundaryValue($$, value));
-  if (hasCategoryRegionBoundaryOffset($$, value)) {
-    const xScale = getXScale($$);
-    const tickOffset = ((_b = (_a = $$.axis.x) == null ? void 0 : _a.tickOffset) == null ? void 0 : _b.call(_a)) || (xScale(1) - xScale(0)) / 2;
-    pos += tickOffset * (key === "start" ? -1 : 1);
-  }
-  return pos;
-}
-function getYPosition($$, value, axis = "y") {
-  return $$.scale[axis || "y"](normalizeYValue($$, value, axis));
-}
-function getLineTextPosition(position, start, end) {
-  if (position === "start") {
-    return start + 4;
-  }
-  if (position === "middle") {
-    return (start + end) / 2;
-  }
-  return end - 4;
-}
-function getRotatedLineTextPosition(position, start, end) {
-  if (position === "start") {
-    return end - 4;
-  }
-  if (position === "middle") {
-    return (start + end) / 2;
-  }
-  return start + 4;
-}
-function getRegionRect($$, region) {
-  const { config, scale, state: { width, height } } = $$;
-  const axis = region.axis || "x";
-  const isRotated = config.axis_rotated;
-  if (axis === "x") {
-    const start2 = getXBoundary($$, region.start, 0, "start");
-    const end2 = getXBoundary($$, region.end, isRotated ? height : width, "end");
-    const min2 = Math.min(start2, end2);
-    const size2 = Math.abs(end2 - start2);
-    return isRotated ? { x: 0, y: min2, w: width, h: size2 } : { x: min2, y: 0, w: size2, h: height };
-  }
-  if (!scale[axis]) {
-    return null;
-  }
-  const start = region.start === void 0 ? isRotated ? 0 : height : getYPosition($$, region.start, axis);
-  const end = region.end === void 0 ? isRotated ? width : 0 : getYPosition($$, region.end, axis);
-  const min = Math.min(start, end);
-  const size = Math.abs(end - start);
-  return isRotated ? { x: min, y: 0, w: size, h: height } : { x: 0, y: min, w: width, h: size };
-}
-class CanvasAxisRenderer {
-  /**
-   * Constructor.
-   * @param {CanvasEngine} engine Canvas drawing engine
-   * @param {CanvasTheme} theme Canvas theme resolver
-   * @private
-   */
-  constructor(engine, theme) {
-    CanvasAxisRenderer_publicField(this, "engine", engine);
-    CanvasAxisRenderer_publicField(this, "theme", theme);
-    CanvasAxisRenderer_publicField(this, "painter");
-    this.painter = new CanvasPainter(engine.ctx);
-  }
-  /**
-   * Get the drawing context for the main canvas.
-   * @returns {CanvasRenderingContext2D} Canvas drawing context
-   * @private
-   */
-  get ctx() {
-    return this.painter.context;
-  }
-  /**
-   * Run axis renderer draw calls on another canvas context.
-   * @param {CanvasRenderingContext2D} ctx Canvas drawing context
-   * @param {function} draw Draw callback
-   * @private
-   */
-  withContext(ctx, draw) {
-    this.painter.withContext(ctx, draw);
-  }
-  /**
-   * Draw grid and axis layers.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  draw($$) {
-    this.drawRegions($$);
-    this.drawGrid($$);
-    this.drawAxis($$);
-  }
-  /**
-   * Draw visible axes.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawAxis($$) {
-    const { config } = $$;
-    config.axis_x_show && this.drawXAxis($$);
-    config.axis_y_show && this.drawYAxis($$);
-    config.axis_y2_show && $$.scale.y2 && this.drawYAxis($$, "y2");
-    this.drawAdditionalAxes($$);
-    this.drawAxisLabels($$);
-  }
-  /**
-   * Draw the canvas subchart x axis.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawSubXAxis($$) {
-    var _a, _b, _c, _d;
-    const { ctx, painter, theme: { style: { axis } } } = this;
-    const {
-      config,
-      format,
-      scale,
-      state: { current, margin2, width2, height2 }
-    } = $$;
-    if (!config.subchart_show || !config.subchart_axis_x_show || !scale.subX || width2 <= 0 || height2 <= 0) {
-      return;
-    }
-    const isRotated = config.axis_rotated;
-    const x = painter.crisp(margin2.left, axis.lineWidth);
-    const y = painter.crisp(margin2.top + height2, axis.lineWidth);
-    const x1 = margin2.left;
-    const x2 = margin2.left + width2;
-    const y1 = margin2.top;
-    const y2 = margin2.top + height2;
-    const rangeStart = isRotated ? y1 : x1;
-    const rangeEnd = isRotated ? y2 : x2;
-    const ticks = getSubXTickValues($$);
-    const lineTicks = getSubXTickLineValues($$, ticks, axis.tickWidth);
-    const outerTick = (_a = config.subchart_axis_x_tick_outer) != null ? _a : config.axis_x_tick_outer;
-    const tickDirection = isRotated ? config.axis_x_tick_inner ? 1 : -1 : config.axis_x_tick_inner ? -1 : 1;
-    const outerTickDirection = getXOuterTickDirection(isRotated);
-    const tickTextDirection = getXTickTextDirection(isRotated);
-    const tickTextPosition = config.axis_x_tick_text_position;
-    const tickRotate = !isRotated ? ((_b = $$.getAxisTickRotate) == null ? void 0 : _b.call($$, "x")) || 0 : 0;
-    const tickFormat = format.subXAxisTick || ((_d = (_c = $$.axis) == null ? void 0 : _c.getXAxisTickFormat) == null ? void 0 : _d.call(_c, true));
-    painter.clipRect(
-      isRotated ? getRotatedXAxisClipRect(margin2, current.width, height2) : __spreadProps(CanvasAxisRenderer_spreadValues({}, getHorizontalXAxisClipRect(
-        margin2,
-        width2,
-        current.height - margin2.top
-      )), {
-        y: margin2.top
-      }),
-      () => {
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = axis.lineColor;
-        ctx.lineWidth = axis.lineWidth;
-        ctx.setLineDash([]);
-        painter.strokePath(() => {
-          if (isRotated) {
-            painter.traceLine(x, y1, x, y2);
-          } else {
-            painter.traceLine(x1, y, x2, y);
-          }
-          if (outerTick) {
-            if (isRotated) {
-              painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
-              painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
-            } else {
-              painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
-              painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
-            }
-          }
-        });
-        const tickFont = getAxisTickFont(axis, "x");
-        ctx.font = tickFont;
-        ctx.fillStyle = axis.labelColor;
-        ctx.textAlign = isRotated ? tickTextDirection > 0 ? "left" : "right" : "center";
-        ctx.textBaseline = isRotated ? "middle" : tickTextDirection > 0 ? "top" : "bottom";
-        ctx.strokeStyle = axis.tickColor;
-        ctx.lineWidth = axis.tickWidth;
-        const lineHeight = getXTickTextLineHeight(painter, getFontSize(tickFont));
-        const tickTextWidth = getXTickTextWidth($$, ticks, isRotated, scale.subX);
-        if (config.subchart_axis_x_tick_show) {
-          for (const tick of lineTicks) {
-            const tickPos = scale.subX(normalizeXValue($$, tick));
-            const tx = margin2.left + tickPos;
-            const ty = margin2.top + tickPos;
-            const pos = isRotated ? ty : tx;
-            if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
-              continue;
-            }
-            painter.strokePath(() => {
-              if (isRotated) {
-                painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
-              } else {
-                painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
-              }
-            });
-          }
-        }
-        for (const tick of ticks) {
-          const tickPos = scale.subX(normalizeXValue($$, tick));
-          const tx = margin2.left + tickPos;
-          const ty = margin2.top + tickPos;
-          const pos = isRotated ? ty : tx;
-          if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
-            continue;
-          }
-          if (!config.subchart_axis_x_tick_text_show) {
-            continue;
-          }
-          const lines = getXTickTextLines(
-            $$,
-            painter,
-            tickFormat,
-            tick,
-            ticks,
-            isRotated,
-            scale.subX,
-            tickTextWidth
-          );
-          let textX;
-          let textY;
-          if (isRotated) {
-            textX = x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0);
-            textY = ty + (tickTextPosition.y || 0);
-            ctx.textAlign = tickTextDirection > 0 ? "left" : "right";
-            ctx.textBaseline = "middle";
-          } else {
-            textX = tx + (tickTextPosition.x || 0);
-            textY = y + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.y || 0);
-            ctx.textAlign = tickRotate ? tickRotate > 0 ? "left" : "right" : "center";
-            ctx.textBaseline = tickTextDirection > 0 ? "top" : "bottom";
-          }
-          painter.withState((textCtx) => {
-            textCtx.translate(textX, textY);
-            tickRotate && textCtx.rotate(tickRotate * Math.PI / 180);
-            lines.forEach((line, i) => {
-              textCtx.fillText(line, 0, i * lineHeight);
-            });
-          });
-        }
-      }
-    );
-  }
-  /**
-   * Draw the canvas subchart y/y2 axes.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawSubYAxes($$) {
-    const {
-      config,
-      scale,
-      state: { margin2, width2, height2 }
-    } = $$;
-    if (!config.subchart_show || width2 <= 0 || height2 <= 0) {
-      return;
-    }
-    ["y", "y2"].forEach((id) => {
-      var _a;
-      const subScale = id === "y2" ? scale.subY2 : scale.subY;
-      if (!config[`subchart_axis_${id}_show`] || !subScale) {
-        return;
-      }
-      this.drawYAxis($$, id, {
-        scale: subScale,
-        ticks: getYTickValues($$, id, void 0, true, subScale, `subchart_axis_${id}`),
-        format: getSubYTickFormat($$, id),
-        index: 0,
-        outerTick: (_a = config[`subchart_axis_${id}_tick_outer`]) != null ? _a : config[`axis_${id}_tick_outer`],
-        margin: margin2,
-        width: width2,
-        height: height2,
-        prefix: `subchart_axis_${id}`,
-        tickShow: config[`subchart_axis_${id}_tick_show`],
-        tickTextShow: config[`subchart_axis_${id}_tick_text_show`],
-        tickTextPosition: config[`axis_${id}_tick_text_position`]
-      });
-    });
-  }
-  /**
-   * Draw chart title.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawTitle($$) {
-    var _a, _b;
-    const { ctx, painter, theme: { style: { title } } } = this;
-    const { config, state: { current } } = $$;
-    if (!config.title_text) {
-      return;
-    }
-    const lines = String(config.title_text).split("\n");
-    const fontSize = getFontSize(title.font);
-    const lineHeight = fontSize * 1.5;
-    const { x, align } = getTitleTextPosition(config.title_position, current.width);
-    const titleHeight = (_b = (_a = $$.getCanvasTitleHeight) == null ? void 0 : _a.call($$)) != null ? _b : fontSize;
-    const y = (config.title_padding.top || 0) + titleHeight;
-    painter.withState(() => {
-      ctx.font = title.font;
-      ctx.fillStyle = title.color;
-      ctx.textAlign = align;
-      ctx.textBaseline = "alphabetic";
-      lines.forEach((line, i) => {
-        ctx.fillText(line, x, y + (i ? fontSize + (i - 1) * lineHeight : 0));
-      });
-    });
-  }
-  /**
-   * Draw axis labels.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawAxisLabels($$) {
-    const { ctx, painter, theme: { style: { axis: style } } } = this;
-    const { axis, config } = $$;
-    const fontSize = getFontSize(style.labelFont);
-    const ids = ["x", "y", "y2"];
-    const labelColorById = {
-      x: style.xLabelColor,
-      y: style.yLabelColor,
-      y2: style.y2LabelColor
-    };
-    const alignMap = {
-      start: "left",
-      middle: "center",
-      end: "right"
-    };
-    if (!axis) {
-      return;
-    }
-    painter.withState(() => {
-      ctx.font = style.labelFont;
-      ctx.textBaseline = "alphabetic";
-      ids.forEach((id) => {
-        const text = axis.getLabelText(id);
-        if (!text || !config[`axis_${id}_show`] || id === "y2" && !$$.scale.y2) {
-          return;
-        }
-        const isRotatedLabel = id === "x" && config.axis_rotated || id !== "x" && !config.axis_rotated;
-        const base = getAxisLabelBasePosition($$, id);
-        const localX = axis.xForAxisLabel(id) + resolveTextOffset(axis.dxForAxisLabel(id), fontSize);
-        const localY = resolveTextOffset(axis.dyForAxisLabel(id), fontSize);
-        const { x, y } = getAxisLabelCanvasPosition(
-          base,
-          localX,
-          localY,
-          isRotatedLabel
-        );
-        const anchor = axis.textAnchorForAxisLabel(id);
-        ctx.fillStyle = labelColorById[id] || style.labelColor;
-        ctx.textAlign = alignMap[anchor] || "center";
-        painter.text(String(text), x, y, {
-          angle: isRotatedLabel ? -90 : 0
-        });
-      });
-    });
-  }
-  /**
-   * Draw visible grid lines.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawGrid($$) {
-    const { ctx, painter, theme: { style: { grid } } } = this;
-    const { config, scale, state: { height, margin, width } } = $$;
-    if (!grid.lineColor) {
-      return;
-    }
-    const isRotated = config.axis_rotated;
-    const x1 = margin.left;
-    const x2 = margin.left + width;
-    const y1 = margin.top;
-    const y2 = margin.top + height;
-    painter.withState(() => {
-      ctx.strokeStyle = grid.lineColor;
-      ctx.lineWidth = grid.lineWidth;
-      grid.dashArray.length && ctx.setLineDash(grid.dashArray);
-      if (config.grid_x_show && scale.x) {
-        painter.strokePath(() => {
-          for (const tick of getXTickValues($$)) {
-            const pos = getXPosition($$, tick);
-            if (!isDrawable(pos)) {
-              continue;
-            }
-            if (isRotated) {
-              painter.traceCrispLine(
-                x1,
-                margin.top + pos,
-                x2,
-                margin.top + pos,
-                grid.lineWidth
-              );
-            } else {
-              painter.traceCrispLine(
-                margin.left + pos,
-                y1,
-                margin.left + pos,
-                y2,
-                grid.lineWidth
-              );
-            }
-          }
-        });
-      }
-      if (config.grid_y_show && scale.y) {
-        painter.strokePath(() => {
-          for (const tick of getYGridTickValues($$)) {
-            const value = normalizeYValue($$, tick);
-            const pos = scale.y(value);
-            if (!isDrawable(pos)) {
-              continue;
-            }
-            if (isRotated) {
-              painter.traceCrispLine(
-                margin.left + pos,
-                y1,
-                margin.left + pos,
-                y2,
-                grid.lineWidth
-              );
-            } else {
-              painter.traceCrispLine(
-                x1,
-                margin.top + pos,
-                x2,
-                margin.top + pos,
-                grid.lineWidth
-              );
-            }
-          }
-        });
-      }
-      !config.grid_lines_front && this.drawGridLines($$);
-    });
-  }
-  /**
-   * Draw configured global regions.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawRegions($$) {
-    const { ctx, painter, theme: { style: { region: style } } } = this;
-    const { config, state: { height, margin, width } } = $$;
-    const regions = config.regions || [];
-    if (!regions.length) {
-      return;
-    }
-    painter.clipRect({ x: margin.left, y: margin.top, w: width, h: height }, () => {
-      var _a;
-      ctx.fillStyle = style.fill;
-      ctx.font = style.labelFont;
-      ctx.textBaseline = "top";
-      for (const region of regions) {
-        const rect = getRegionRect($$, region);
-        if (!rect || !isDrawable(rect.x) || !isDrawable(rect.y) || !rect.w || !rect.h) {
-          continue;
-        }
-        const x = margin.left + rect.x;
-        const y = margin.top + rect.y;
-        const w = rect.w;
-        const h = rect.h;
-        ctx.globalAlpha = Number.isFinite(region.opacity) ? region.opacity : style.opacity;
-        painter.fillRect({ x, y, w, h });
-        if ((_a = region.label) == null ? void 0 : _a.text) {
-          const label = region.label;
-          const center = label.center || "";
-          const text = String(label.text);
-          const textWidth = painter.measureText(text).width;
-          const lineHeight = parseFloat(ctx.font) || 12;
-          let tx = x + (label.x || 0);
-          let ty = y + (label.y || 0);
-          if (center.indexOf("x") > -1) {
-            tx += (w - textWidth) / 2;
-          }
-          if (center.indexOf("y") > -1) {
-            ty += (h - lineHeight) / 2;
-          }
-          painter.text(text, tx, ty, {
-            angle: label.rotated ? -90 : 0,
-            alpha: 1,
-            fill: label.color || style.labelColor
-          });
-        }
-      }
-    });
-  }
-  /**
-   * Draw configured x/y grid lines and labels.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawGridLines($$) {
-    const { ctx, painter, theme: { style: { axis, grid } } } = this;
-    const { config, scale, state: { height, margin, width } } = $$;
-    const isRotated = config.axis_rotated;
-    const x1 = margin.left;
-    const x2 = margin.left + width;
-    const y1 = margin.top;
-    const y2 = margin.top + height;
-    if (!grid.lineColor) {
-      return;
-    }
-    painter.withState(() => {
-      ctx.strokeStyle = grid.lineColor;
-      ctx.lineWidth = grid.lineWidth;
-      ctx.font = grid.labelFont || axis.labelFont;
-      ctx.fillStyle = grid.labelColor;
-      ctx.textBaseline = "middle";
-      ctx.setLineDash([]);
-      const drawLabel = (text, x, y, rotated = false, style) => {
-        if (!text) {
-          return;
-        }
-        painter.text(text, x, y, __spreadProps(CanvasAxisRenderer_spreadValues({}, style), {
-          angle: rotated ? -90 : 0
-        }));
-      };
-      const drawLine = (line, axisId, draw) => {
-        const style = getGridLineCanvasStyle(
-          this.theme.getGridLineStyle(axisId, line, "line")
-        );
-        painter.strokePath(draw, style);
-      };
-      const getTextStyle = (axisId, line) => getGridTextCanvasStyle(this.theme.getGridLineStyle(axisId, line, "text"));
-      const drawXLine = (line) => {
-        if (line.value === void 0 || !scale.x) {
-          return;
-        }
-        const pos = getXPosition($$, line.value);
-        if (!isDrawable(pos)) {
-          return;
-        }
-        if (isRotated) {
-          const y = margin.top + pos;
-          drawLine(line, "x", () => {
-            painter.traceLine(x1, y, x2, y);
-          });
-          ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-          drawLabel(
-            line.text,
-            getLineTextPosition(line.position, x1, x2),
-            y - 5,
-            false,
-            getTextStyle("x", line)
-          );
-        } else {
-          const x = margin.left + pos;
-          drawLine(line, "x", () => {
-            painter.traceLine(x, y1, x, y2);
-          });
-          ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-          drawLabel(
-            line.text,
-            x - 5,
-            getRotatedLineTextPosition(line.position, y1, y2),
-            true,
-            getTextStyle("x", line)
-          );
-        }
-      };
-      const drawYLine = (line) => {
-        const targetScale = line.axis === "y2" ? scale.y2 : scale.y;
-        const axisId = line.axis === "y2" ? "y2" : "y";
-        if (line.value === void 0 || !targetScale) {
-          return;
-        }
-        const value = normalizeYValue($$, line.value, axisId);
-        const pos = targetScale(value);
-        if (!isDrawable(pos)) {
-          return;
-        }
-        if (isRotated) {
-          const x = margin.left + pos;
-          drawLine(line, "y", () => {
-            painter.traceLine(x, y1, x, y2);
-          });
-          ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-          drawLabel(
-            line.text,
-            x - 5,
-            getRotatedLineTextPosition(line.position, y1, y2),
-            true,
-            getTextStyle("y", line)
-          );
-        } else {
-          const y = margin.top + pos;
-          drawLine(line, "y", () => {
-            painter.traceLine(x1, y, x2, y);
-          });
-          ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
-          drawLabel(
-            line.text,
-            getLineTextPosition(line.position, x1, x2),
-            y - 5,
-            false,
-            getTextStyle("y", line)
-          );
-        }
-      };
-      (config.grid_x_lines || []).forEach(drawXLine);
-      (config.grid_y_lines || []).forEach(drawYLine);
-    });
-  }
-  /**
-   * Draw axes configured with axis.x/y/y2.axes.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawAdditionalAxes($$) {
-    ["x", "y", "y2"].forEach((id) => {
-      const axesConfig = $$.config[`axis_${id}_axes`] || [];
-      if (!axesConfig.length || !$$.scale[id] || !$$.config[`axis_${id}_show`]) {
-        return;
-      }
-      axesConfig.forEach((axisConfig, index) => {
-        var _a;
-        const scale = getAdditionalAxisScale($$, id, axisConfig);
-        if (!scale) {
-          return;
-        }
-        const options = {
-          scale,
-          ticks: getAdditionalAxisTickValues($$, id, scale, axisConfig),
-          format: getAdditionalAxisTickFormat($$, axisConfig),
-          index: index + 1,
-          outerTick: ((_a = axisConfig.tick) == null ? void 0 : _a.outer) !== false
-        };
-        id === "x" ? this.drawXAxis($$, options) : this.drawYAxis($$, id, options);
-      });
-    });
-  }
-  /**
-   * Draw the x axis.
-   * @param {object} $$ ChartInternal instance
-   * @param {object} axisOptions Additional axis options
-   * @private
-   */
-  drawXAxis($$, axisOptions) {
-    var _a;
-    const { ctx, painter, theme: { style: { axis } } } = this;
-    const { axis: axisInstance, config, state: { current, margin, width, height } } = $$;
-    const isRotated = config.axis_rotated;
-    const axisOffset = (axisOptions == null ? void 0 : axisOptions.index) ? $$.getAxisSize("x") * axisOptions.index : 0;
-    const targetScale = (axisOptions == null ? void 0 : axisOptions.scale) || getXScale($$);
-    const x = painter.crisp(margin.left - (isRotated ? axisOffset : 0), axis.lineWidth);
-    const y = painter.crisp(
-      margin.top + height + (isRotated ? 0 : axisOffset),
-      axis.lineWidth
-    );
-    const x1 = margin.left;
-    const x2 = margin.left + width;
-    const y1 = margin.top;
-    const y2 = margin.top + height;
-    const rangeStart = isRotated ? y1 : x1;
-    const rangeEnd = isRotated ? y2 : x2;
-    const ticks = (axisOptions == null ? void 0 : axisOptions.ticks) || getXTickValues($$);
-    const lineTicks = (axisOptions == null ? void 0 : axisOptions.ticks) || getXTickLineValues($$, ticks, axis.tickWidth);
-    const format = (axisOptions == null ? void 0 : axisOptions.format) || axisInstance.getXAxisTickFormat();
-    const outerTick = axisOptions ? axisOptions.outerTick : config.axis_x_tick_outer;
-    const tickDirection = isRotated ? config.axis_x_tick_inner ? 1 : -1 : config.axis_x_tick_inner ? -1 : 1;
-    const outerTickDirection = getXOuterTickDirection(isRotated);
-    const tickTextDirection = getXTickTextDirection(isRotated);
-    const tickTextPosition = config.axis_x_tick_text_position;
-    const tickRotate = !isRotated ? ((_a = $$.getAxisTickRotate) == null ? void 0 : _a.call($$, "x")) || 0 : 0;
-    painter.clipRect(
-      isRotated ? getRotatedXAxisClipRect(margin, current.width, height) : getHorizontalXAxisClipRect(margin, width, current.height),
-      () => {
-        ctx.strokeStyle = axis.lineColor;
-        ctx.lineWidth = axis.lineWidth;
-        painter.strokePath(() => {
-          if (isRotated) {
-            painter.traceLine(x, y1, x, y2);
-          } else {
-            painter.traceLine(x1, y, x2, y);
-          }
-          if (outerTick) {
-            if (isRotated) {
-              painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
-              painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
-            } else {
-              painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
-              painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
-            }
-          }
-        });
-        ctx.font = getAxisTickFont(axis, "x");
-        ctx.fillStyle = axis.labelColor;
-        ctx.textAlign = isRotated ? tickTextDirection > 0 ? "left" : "right" : "center";
-        ctx.textBaseline = isRotated ? "middle" : tickTextDirection > 0 ? "top" : "bottom";
-        ctx.strokeStyle = axis.tickColor;
-        ctx.lineWidth = axis.tickWidth;
-        if (config.axis_x_tick_show) {
-          painter.strokePath(() => {
-            for (const tick of lineTicks) {
-              const tickPos = getXTickLinePosition($$, tick, targetScale);
-              const tx = margin.left + tickPos;
-              const ty = margin.top + tickPos;
-              const pos = isRotated ? ty : tx;
-              if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
-                continue;
-              }
-              if (isRotated) {
-                painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
-              } else {
-                painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
-              }
-            }
-          });
-        }
-        if (!axisOptions && !config.axis_x_tick_text_show) {
-          return;
-        }
-        const tickFont = getAxisTickFont(axis, "x");
-        const tickLineHeight = getXTickTextLineHeight(painter, getFontSize(tickFont));
-        const tickTextWidth = getXTickTextWidth($$, ticks, isRotated, targetScale);
-        ticks.forEach((tick, tickIndex) => {
-          this.drawXAxisTickText($$, tick, format, axis.labelColor, {
-            isRotated,
-            rangeEnd,
-            rangeStart,
-            tickCount: ticks.length,
-            tickFont,
-            tickIndex,
-            tickLineHeight,
-            tickTextDirection,
-            tickTextWidth,
-            tickRotate,
-            tickTextPosition,
-            targetScale,
-            ticks,
-            x,
-            y
-          });
-        });
-      }
-    );
-  }
-  /**
-   * Draw the focused x-axis tick text with the SVG active tick color.
-   * @param {object} $$ ChartInternal instance
-   * @param {Array} focusData Focused data rows
-   * @private
-   */
-  drawFocusedXAxisTick($$, focusData) {
-    var _a;
-    const { painter, theme: { style: { axis } } } = this;
-    const { axis: axisInstance, config, state: { current, margin, width, height } } = $$;
-    const focusX = (_a = focusData == null ? void 0 : focusData[0]) == null ? void 0 : _a.x;
-    if (focusX === void 0 || !axisInstance || !config.axis_x_show || !config.axis_x_tick_text_show || !axis.activeLabelColor || axis.activeLabelColor === axis.labelColor) {
-      return;
-    }
-    const ticks = getXTickValues($$);
-    const tickIndex = ticks.findIndex((value) => isSameTickValue(value, focusX));
-    const tick = ticks[tickIndex];
-    if (tick === void 0) {
-      return;
-    }
-    const isRotated = config.axis_rotated;
-    const x = painter.crisp(margin.left, axis.lineWidth);
-    const y = painter.crisp(margin.top + height, axis.lineWidth);
-    const rangeStart = isRotated ? margin.top : margin.left;
-    const rangeEnd = isRotated ? margin.top + height : margin.left + width;
-    const format = axisInstance.getXAxisTickFormat();
-    const tickTextDirection = getXTickTextDirection(isRotated);
-    painter.clipRect(
-      isRotated ? getRotatedXAxisClipRect(margin, current.width, height) : getHorizontalXAxisClipRect(margin, width, current.height),
-      () => {
-        var _a2;
-        this.drawXAxisTickText($$, tick, format, axis.activeLabelColor, {
-          isRotated,
-          rangeEnd,
-          rangeStart,
-          targetScale: getXScale($$),
-          tickCount: ticks.length,
-          tickIndex,
-          tickTextDirection,
-          tickRotate: !isRotated ? ((_a2 = $$.getAxisTickRotate) == null ? void 0 : _a2.call($$, "x")) || 0 : 0,
-          tickTextPosition: config.axis_x_tick_text_position,
-          ticks,
-          x,
-          y
-        });
-      }
-    );
-  }
-  /**
-   * Draw axis tooltip guide lines and scale labels on canvas overlay.
-   * @param {object} $$ ChartInternal instance
-   * @param {Array} point Canvas-local pointer coordinate
-   * @private
-   */
-  drawAxisTooltip($$, point) {
-    const { ctx, painter, theme: { style: { axis, grid } } } = this;
-    const { config, state: { margin, width, height } } = $$;
-    if (!config.axis_tooltip || !point) {
-      return;
-    }
-    const isRotated = config.axis_rotated;
-    const localX = point[0] - margin.left;
-    const localY = point[1] - margin.top;
-    const isInXRange = localX >= 0 && localX <= width;
-    const isInYRange = localY >= 0 && localY <= height;
-    if (!isInXRange && !isInYRange) {
-      return;
-    }
-    const absX = margin.left + localX;
-    const absY = margin.top + localY;
-    const fontSize = getFontSize(axis.labelFont);
-    const lineHeight = fontSize || 10;
-    const drawLabel = (id, scaleValue, x, y, textAlign) => {
-      const bg = getAxisTooltipBackgroundColor($$, id);
-      const text = bg && formatAxisTooltipValue($$, id, scaleValue);
-      if (!text) {
-        return;
-      }
-      ctx.font = axis.labelFont;
-      ctx.textAlign = textAlign;
-      ctx.textBaseline = "alphabetic";
-      const metrics = ctx.measureText(text);
-      const textWidth = metrics.width;
-      const ascent = metrics.actualBoundingBoxAscent || lineHeight * 0.8;
-      const descent = metrics.actualBoundingBoxDescent || lineHeight * 0.2;
-      const paddingX = Math.max(2, textWidth * 0.15);
-      const paddingY = Math.max(3, lineHeight * 0.25);
-      const textLeft = textAlign === "right" ? x - textWidth : textAlign === "center" ? x - textWidth / 2 : x;
-      const textTop = y - ascent;
-      ctx.fillStyle = bg;
-      ctx.fillRect(
-        textLeft - paddingX,
-        textTop - paddingY,
-        textWidth + paddingX * 2,
-        ascent + descent + paddingY * 2
-      );
-      ctx.fillStyle = "#fff";
-      ctx.fillText(text, x, y);
-    };
-    painter.withState(() => {
-      ctx.strokeStyle = grid.lineColor;
-      ctx.lineWidth = grid.lineWidth;
-      ctx.setLineDash([]);
-      painter.strokePath(() => {
-        if (isInXRange) {
-          painter.traceLine(absX, margin.top, absX, margin.top + height);
-        }
-        if (isInYRange) {
-          painter.traceLine(margin.left, absY, margin.left + width, absY);
-        }
-      });
-      ctx.setLineDash([]);
-      if (isRotated) {
-        isInYRange && config.axis_x_show && drawLabel(
-          "x",
-          localY,
-          margin.left - fontSize * 0.3,
-          absY + fontSize * 0.4,
-          "right"
-        );
-        isInXRange && config.axis_y_show && drawLabel(
-          "y",
-          localX,
-          absX - fontSize * 1.3,
-          margin.top + height + fontSize * 1.15,
-          "left"
-        );
-        isInXRange && config.axis_y2_show && $$.scale.y2 && drawLabel(
-          "y2",
-          localX,
-          absX - fontSize * 1.3,
-          margin.top - fontSize * 0.4,
-          "left"
-        );
-      } else {
-        isInXRange && config.axis_x_show && drawLabel(
-          "x",
-          localX,
-          absX - fontSize,
-          margin.top + height + fontSize * 1.15,
-          "left"
-        );
-        isInYRange && config.axis_y_show && drawLabel(
-          "y",
-          localY,
-          margin.left - fontSize * 0.4,
-          absY + fontSize * 0.3,
-          "right"
-        );
-        isInYRange && config.axis_y2_show && $$.scale.y2 && drawLabel(
-          "y2",
-          localY,
-          margin.left + width + fontSize * 0.4,
-          absY + fontSize * 0.3,
-          "left"
-        );
-      }
-    });
-  }
-  /**
-   * Draw one x-axis tick text using the same layout as SVG axis ticks.
-   * @param {object} $$ ChartInternal instance
-   * @param {number|string|Date} tick Tick value
-   * @param {function} format Tick formatter
-   * @param {string} fill Text fill color
-   * @param {object} options X-axis drawing options
-   * @private
-   */
-  drawXAxisTickText($$, tick, format, fill, options) {
-    var _a, _b;
-    const { ctx, painter, theme: { style: { axis } } } = this;
-    const { state: { margin } } = $$;
-    const {
-      isRotated,
-      rangeEnd,
-      rangeStart,
-      tickTextDirection,
-      tickRotate,
-      tickTextPosition,
-      targetScale,
-      ticks,
-      x,
-      y
-    } = options;
-    const tickPos = getXPosition($$, tick, targetScale);
-    const tx = margin.left + tickPos;
-    const ty = margin.top + tickPos;
-    const pos = isRotated ? ty : tx;
-    if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
-      return;
-    }
-    const tickFont = (_a = options.tickFont) != null ? _a : getAxisTickFont(axis, "x");
-    ctx.font = tickFont;
-    ctx.fillStyle = fill;
-    const lines = getXTickTextLines(
-      $$,
-      painter,
-      format,
-      tick,
-      ticks,
-      isRotated,
-      targetScale,
-      options.tickTextWidth
-    );
-    const lineHeight = (_b = options.tickLineHeight) != null ? _b : getXTickTextLineHeight(painter, getFontSize(tickFont));
-    let textX;
-    let textY;
-    if (isRotated) {
-      textX = x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0);
-      textY = ty + (tickTextPosition.y || 0);
-      ctx.textAlign = getXTickTextAlign($$, options);
-      ctx.textBaseline = "middle";
-    } else if (tickRotate) {
-      const fontSize = getFontSize(tickFont);
-      const firstDy = tickTextPosition.y ? resolveTextOffset(tickTextPosition.y, fontSize) : 0.71 * fontSize;
-      const textDx = getRotatedXTickTextDx(tickRotate) + (tickTextPosition.x || 0);
-      const textY2 = getRotatedXTickTextY(tickRotate) + firstDy;
-      ctx.textAlign = getXTickTextAlign($$, options);
-      ctx.textBaseline = "alphabetic";
-      painter.withState((textCtx) => {
-        textCtx.translate(tx, y);
-        textCtx.rotate(tickRotate * Math.PI / 180);
-        lines.forEach((line, i) => {
-          textCtx.fillText(line, textDx, textY2 + i * lineHeight);
-        });
-      });
-      return;
-    } else {
-      textX = tx + (tickTextPosition.x || 0);
-      textY = y + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.y || 0);
-      ctx.textAlign = getXTickTextAlign($$, options);
-      ctx.textBaseline = tickTextDirection > 0 ? "top" : "bottom";
-    }
-    painter.withState((textCtx) => {
-      textCtx.translate(textX, textY);
-      tickRotate && textCtx.rotate(tickRotate * Math.PI / 180);
-      lines.forEach((line, i) => {
-        textCtx.fillText(line, 0, i * lineHeight);
-      });
-    });
-  }
-  /**
-   * Draw the y axis.
-   * @param {object} $$ ChartInternal instance
-   * @param {string} id Axis id
-   * @param {object} axisOptions Additional axis options
-   * @private
-   */
-  drawYAxis($$, id = "y", axisOptions) {
-    var _a, _b, _c, _d, _e, _f, _g, _h;
-    const { ctx, painter, theme: { style: { axis } } } = this;
-    const { config, scale, state } = $$;
-    const { margin, width, height } = state;
-    const plotMargin = (axisOptions == null ? void 0 : axisOptions.margin) || margin;
-    const plotWidth = (_a = axisOptions == null ? void 0 : axisOptions.width) != null ? _a : width;
-    const plotHeight = (_b = axisOptions == null ? void 0 : axisOptions.height) != null ? _b : height;
-    const prefix = (axisOptions == null ? void 0 : axisOptions.prefix) || `axis_${id}`;
-    const targetScale = (axisOptions == null ? void 0 : axisOptions.scale) || scale[id];
-    const isY2 = id === "y2";
-    const isRotated = config.axis_rotated;
-    const axisOffset = (axisOptions == null ? void 0 : axisOptions.index) ? $$.getAxisSize(id) * axisOptions.index : 0;
-    const x = painter.crisp(
-      plotMargin.left + (isY2 ? plotWidth + (isRotated ? 0 : axisOffset) : -axisOffset),
-      axis.lineWidth
-    );
-    const y = painter.crisp(plotMargin.top + (isRotated ? isY2 ? -axisOffset - 1 : plotHeight + axisOffset : 0), axis.lineWidth);
-    const x1 = plotMargin.left;
-    const x2 = plotMargin.left + plotWidth;
-    const y1 = plotMargin.top;
-    const y2 = plotMargin.top + plotHeight;
-    const ticks = (axisOptions == null ? void 0 : axisOptions.ticks) || getYTickValues($$, id);
-    const lineTicks = (axisOptions == null ? void 0 : axisOptions.ticks) || (config[`${prefix}_tick_culling`] && config[`${prefix}_tick_culling_lines`] !== false ? getYTickValues($$, id, void 0, false) : ticks);
-    const format = (axisOptions == null ? void 0 : axisOptions.format) || ((_e = (_d = (_c = $$.axis) == null ? void 0 : _c[id]) == null ? void 0 : _d.tickFormat) == null ? void 0 : _e.call(_d)) || ((_f = config[`${prefix}_tick_format`]) == null ? void 0 : _f.bind($$.api)) || ((v) => v);
-    const outerTick = axisOptions ? axisOptions.outerTick : config[`${prefix}_tick_outer`];
-    const tickDirection = isRotated ? isY2 ? config.axis_y2_tick_inner ? 1 : -1 : config.axis_y_tick_inner ? -1 : 1 : isY2 ? config.axis_y2_tick_inner ? -1 : 1 : config.axis_y_tick_inner ? 1 : -1;
-    const outerTickDirection = getYOuterTickDirection(config, isRotated, isY2);
-    const tickTextDirection = getYTickTextDirection(isRotated, isY2);
-    const tickTextPosition = (axisOptions == null ? void 0 : axisOptions.tickTextPosition) || config[`${prefix}_tick_text_position`] || config[`axis_${id}_tick_text_position`];
-    const tickShow = (_g = axisOptions == null ? void 0 : axisOptions.tickShow) != null ? _g : axisOptions ? true : config[`${prefix}_tick_show`];
-    const tickTextShow = (_h = axisOptions == null ? void 0 : axisOptions.tickTextShow) != null ? _h : axisOptions ? true : config[`${prefix}_tick_text_show`];
-    painter.withState(() => {
-      ctx.strokeStyle = axis.lineColor;
-      ctx.lineWidth = axis.lineWidth;
-      painter.strokePath(() => {
-        if (isRotated) {
-          painter.traceLine(x1, y, x2, y);
-        } else {
-          painter.traceLine(x, y1, x, y2);
-        }
-        if (outerTick) {
-          if (isRotated) {
-            painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
-            painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
-          } else {
-            painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
-            painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
-          }
-        }
-      });
-      const tickFont = getAxisTickFont(axis, id);
-      ctx.font = tickFont;
-      ctx.fillStyle = axis.labelColor;
-      ctx.textAlign = isRotated ? "center" : tickTextDirection > 0 ? "left" : "right";
-      ctx.textBaseline = isRotated ? tickTextDirection > 0 ? "top" : "bottom" : "middle";
-      ctx.strokeStyle = axis.tickColor;
-      ctx.lineWidth = axis.tickWidth;
-      const drawableTicks = [];
-      const drawableLineTicks = [];
-      const addDrawableTick = (tick, target) => {
-        const value = normalizeYValue($$, tick, id);
-        const tx = plotMargin.left + targetScale(value);
-        const ty = plotMargin.top + targetScale(value);
-        const pos = isRotated ? tx : ty;
-        if (!isDrawable(pos)) {
-          return;
-        }
-        target.push({ tick, tx, ty });
-      };
-      for (const tick of ticks) {
-        addDrawableTick(tick, drawableTicks);
-      }
-      for (const tick of lineTicks) {
-        addDrawableTick(tick, drawableLineTicks);
-      }
-      if (tickShow) {
-        painter.strokePath(() => {
-          for (const { tx, ty } of drawableLineTicks) {
-            if (isRotated) {
-              painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
-            } else {
-              painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
-            }
-          }
-        });
-      }
-      if (tickTextShow) {
-        for (const { tick, tx, ty } of drawableTicks) {
-          if (isRotated) {
-            painter.text(
-              formatTick(format, tick),
-              tx + (tickTextPosition.x || 0),
-              y + AXIS_TICK_SIZE * tickTextDirection + (tickTextPosition.y || 0)
-            );
-          } else {
-            painter.text(
-              formatTick(format, tick),
-              x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0),
-              ty + (tickTextPosition.y || 0)
-            );
-          }
-        }
-      }
-    });
-  }
-}
-
-;// ./src/canvas/classes.ts
-const $CANVAS = {
-  canvas: "bb-canvas",
-  overlay: "bb-canvas-overlay",
-  legend: "bb-canvas-legend",
-  legendBottom: "bb-canvas-legend-bottom",
-  legendInset: "bb-canvas-legend-inset",
-  legendItemInteractive: "bb-legend-item-interactive",
-  legendItemTileCircle: "bb-legend-item-tile-circle",
-  legendItemTitle: "bb-legend-item-title",
-  legendRight: "bb-canvas-legend-right"
-};
-/* harmony default export */ var classes = ($CANVAS);
-
-;// ./src/canvas/CanvasEngine.ts
-var CanvasEngine_defProp = Object.defineProperty;
-var CanvasEngine_defNormalProp = (obj, key, value) => key in obj ? CanvasEngine_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var CanvasEngine_publicField = (obj, key, value) => CanvasEngine_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-
-
-class CanvasEngine {
-  constructor() {
-    CanvasEngine_publicField(this, "canvas");
-    CanvasEngine_publicField(this, "ctx");
-    CanvasEngine_publicField(this, "dpr", 1);
-    CanvasEngine_publicField(this, "frame", null);
-    CanvasEngine_publicField(this, "frameCtx", null);
-    CanvasEngine_publicField(this, "frameValid", false);
-  }
-  /**
-   * Create and attach the canvas element.
-   * @param {HTMLElement} container Chart container
-   * @param {number} w Canvas width
-   * @param {number} h Canvas height
-   * @private
-   */
-  init(container, w, h) {
-    this.canvas = browser_doc.createElement("canvas");
-    this.canvas.className = $CANVAS.canvas;
-    this.canvas.style.display = "block";
-    container.appendChild(this.canvas);
-    this.dpr = win.devicePixelRatio || 1;
-    this.ctx = this.canvas.getContext("2d");
-    this.resize(w, h);
-  }
-  /**
-   * Resize the canvas backing store and CSS box.
-   * @param {number} w Canvas width
-   * @param {number} h Canvas height
-   * @private
-   */
-  resize(w, h) {
-    const width = Math.max(0, w);
-    const height = Math.max(0, h);
-    this.dpr = win.devicePixelRatio || 1;
-    this.canvas.width = width * this.dpr;
-    this.canvas.height = height * this.dpr;
-    this.canvas.style.width = `${width}px`;
-    this.canvas.style.height = `${height}px`;
-    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    this.frame = null;
-    this.frameCtx = null;
-    this.frameValid = false;
-  }
-  /**
-   * Clear transient overlay drawings by restoring the captured frame.
-   * @private
-   */
-  clearOverlay() {
-    this.frameValid && this.restoreFrame();
-  }
-  /**
-   * Draw transient overlay content on the single visible canvas.
-   * @param {function} draw Draw callback
-   * @private
-   */
-  withOverlay(draw) {
-    const { ctx } = this;
-    const hasFrame = this.frameValid;
-    if (hasFrame) {
-      this.clearOverlay();
-    } else {
-      this.captureFrame();
-    }
-    ctx.save();
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    try {
-      draw(ctx);
-    } finally {
-      ctx.restore();
-    }
-  }
-  /**
-   * Prepare the context for a new frame.
-   * @param {number} w Canvas width
-   * @param {number} h Canvas height
-   * @private
-   */
-  beginFrame(w, h) {
-    const { ctx } = this;
-    this.frameValid = false;
-    ctx.save();
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-  }
-  /**
-   * Restore context state after drawing a frame.
-   * @private
-   */
-  endFrame() {
-    this.ctx.restore();
-  }
-  /**
-   * Capture the rendered frame for focus overlay restoration.
-   * @private
-   */
-  captureFrame() {
-    const { canvas } = this;
-    this.frameValid = false;
-    if (canvas.width && canvas.height) {
-      let { frame, frameCtx } = this;
-      if (!frame) {
-        const newFrame = browser_doc.createElement("canvas");
-        frame = newFrame;
-        frameCtx = newFrame.getContext("2d");
-        this.frame = frame;
-        this.frameCtx = frameCtx;
-      }
-      if (!frame || !frameCtx) {
-        return;
-      }
-      frameCtx.setTransform(1, 0, 0, 1, 0, 0);
-      if (frame.width !== canvas.width || frame.height !== canvas.height) {
-        frame.width = canvas.width;
-        frame.height = canvas.height;
-      } else {
-        frameCtx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      frameCtx.drawImage(canvas, 0, 0);
-      this.frameValid = true;
-    }
-  }
-  /**
-   * Restore the latest captured frame.
-   * @private
-   */
-  restoreFrame() {
-    if (!this.frameValid || !this.frame || !this.frameCtx) {
-      return;
-    }
-    const { canvas, ctx } = this;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(this.frame, 0, 0);
-    ctx.restore();
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-  }
-  /**
-   * Remove canvas resources.
-   * @private
-   */
-  destroy() {
-    var _a;
-    (_a = this.canvas) == null ? void 0 : _a.remove();
-    this.frame = null;
-    this.frameCtx = null;
-    this.frameValid = false;
-  }
-}
-
-;// ./src/ChartInternal/internals/subchart.util.ts
-function isContinuousGridFocusEnabled($$) {
-  const { config, state } = $$;
-  return !!(config.subchart_grid_focus_continuous && config.subchart_grid_focus !== false && config.subchart_show && config.subchart_brush_enabled === false && state.width2 > 0 && state.height2 > 0);
-}
-function getMainCoordFromSubchartCoord($$, subCoord) {
-  var _a;
-  const { config, scale, state } = $$;
-  const mainX = scale.zoom || scale.x;
-  const subX = scale.subX;
-  if (!mainX || !subX) {
-    return null;
-  }
-  const subLength = config.axis_rotated ? state.height2 : state.width2;
-  const mainLength = config.axis_rotated ? state.height : state.width;
-  const domainValue = (_a = subX.invert) == null ? void 0 : _a.call(subX, subCoord);
-  let mainCoord = domainValue == null ? NaN : mainX(domainValue);
-  if (!Number.isFinite(mainCoord) && subLength > 0) {
-    mainCoord = Math.max(0, Math.min(1, subCoord / subLength)) * mainLength;
-  }
-  return Number.isFinite(mainCoord) ? Math.max(0, Math.min(mainLength, mainCoord)) : null;
-}
-
-;// ./src/ChartInternal/shape/core/barRadius.ts
-
-const RE_PATH_NUMBER = /[-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?/g;
-const RE_PATH_TOKEN = /([aAcChHlLmMqQsStTvVzZ])|([-+]?(?:\d+\.?\d*|\.?\d+)(?:[eE][-+]?\d+)?)/g;
-function getArcFlagTokenIndexes(path) {
-  const flags = /* @__PURE__ */ new Set();
-  let numIndex = -1;
-  let argIndex = 0;
-  let inArc = false;
-  let token;
-  RE_PATH_TOKEN.lastIndex = 0;
-  while (token = RE_PATH_TOKEN.exec(path)) {
-    if (token[1]) {
-      inArc = token[1] === "a" || token[1] === "A";
-      argIndex = 0;
-    } else {
-      numIndex++;
-      if (inArc) {
-        const pos = argIndex % 7;
-        if (pos === 2 || pos === 3 || pos === 4) {
-          flags.add(numIndex);
-        }
-        argIndex++;
-      }
-    }
-  }
-  return flags;
-}
-function getBarPathInterpolator(a, b) {
-  const flagSet = getArcFlagTokenIndexes(b);
-  const segments = [];
-  const interpolators = [];
-  let bIndex = 0;
-  let segIndex = -1;
-  let numIndex = -1;
-  let am;
-  let bm;
-  const append = (text) => {
-    if (segments[segIndex]) {
-      segments[segIndex] += text;
-    } else {
-      segments[++segIndex] = text;
-    }
-  };
-  RE_PATH_NUMBER.lastIndex = 0;
-  const reA = RE_PATH_NUMBER;
-  const reB = new RegExp(RE_PATH_NUMBER.source, "g");
-  a += "";
-  b += "";
-  while ((am = reA.exec(a)) && (bm = reB.exec(b))) {
-    numIndex++;
-    if (bm.index > bIndex) {
-      append(b.slice(bIndex, bm.index));
-    }
-    if (am[0] === bm[0]) {
-      append(bm[0]);
-    } else {
-      const from = +am[0];
-      const to = +bm[0];
-      const isFlag = flagSet.has(numIndex);
-      segments[++segIndex] = null;
-      interpolators.push({
-        index: segIndex,
-        fn: isFlag ? (t) => Math.round(from + (to - from) * t) : (t) => from + (to - from) * t
-      });
-    }
-    bIndex = reB.lastIndex;
-  }
-  if (bIndex < b.length) {
-    append(b.slice(bIndex));
-  }
-  if (!interpolators.length) {
-    const result = segments.join("");
-    return () => result;
-  }
-  return (t) => {
-    for (let i = 0, len = interpolators.length; i < len; i++) {
-      const { index, fn } = interpolators[i];
-      segments[index] = String(fn(t));
-    }
-    return segments.join("");
-  };
-}
-function getBarRadiusResolver($$) {
-  const { bar_radius: radius, bar_radius_ratio: ratio } = $$.config;
-  return isNumber(radius) && radius > 0 ? () => radius : isNumber(ratio) ? (width) => width * ratio : null;
-}
-function getStackingBarRadiusSet($$) {
-  const { config, data } = $$;
-  const set = /* @__PURE__ */ new Set();
-  if (!config.data_groups.length) {
-    return set;
-  }
-  const orderedTargets = $$.orderTargets(
-    $$.filterTargetsToShow(data.targets.filter($$.isBarType, $$))
-  );
-  for (const group of config.data_groups) {
-    const ids = new Set(group);
-    const lastPosByIndex = /* @__PURE__ */ new Map();
-    const lastNegByIndex = /* @__PURE__ */ new Map();
-    for (const target of orderedTargets) {
-      if (!ids.has(target.id)) {
-        continue;
-      }
-      for (const d of target.values) {
-        if (d.value === null || d.value === 0) {
-          continue;
-        }
-        (d.value > 0 ? lastPosByIndex : lastNegByIndex).set(d.index, target.id);
-      }
-    }
-    for (const [index, id] of lastPosByIndex) {
-      set.add(`${id}:${index}`);
-    }
-    for (const [index, id] of lastNegByIndex) {
-      set.add(`${id}:${index}`);
-    }
-  }
-  return set;
-}
-function getBarRadiusCorners(isRotated, isNegative, radius) {
-  if (!radius) {
-    return 0;
-  }
-  return isRotated ? isNegative ? { tl: radius, bl: radius } : { tr: radius, br: radius } : isNegative ? { br: radius, bl: radius } : { tl: radius, tr: radius };
-}
-function getBarRadiusClipPath(init, pos, isRotated, isNegative) {
-  let clipPath = "";
-  if (isRotated) {
-    if (isNegative && init[0] < pos) {
-      clipPath = `0 ${pos - init[0]}px 0 0`;
-    } else if (!isNegative && init[0] > pos) {
-      clipPath = `0 0 0 ${init[0] - pos}px`;
-    }
-  } else {
-    if (isNegative && init[1] > pos) {
-      clipPath = `${init[1] - pos}px 0 0 0`;
-    } else if (!isNegative && init[1] < pos) {
-      clipPath = `0 0 ${pos - init[1]}px 0`;
-    }
-  }
-  return clipPath ? `inset(${clipPath})` : null;
-}
-function getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet, isStackingRadiusData) {
-  const { config, state } = $$;
-  const isRotated = config.axis_rotated;
-  const indexX = +isRotated;
-  const indexY = +!indexX;
-  const isUnderZero = d.value < 0;
-  const isInverted = config[`axis_${$$.axis.getId(d.id)}_inverted`];
-  const isNegative = !isInverted && isUnderZero || isInverted && !isUnderZero;
-  const isGrouped = $$.isGrouped(d.id);
-  const isRadiusData = getRadius && isGrouped && d.value !== 0 ? state.hiddenTargetIds.has(d.id) && isStackingRadiusData ? isStackingRadiusData(d) : stackingRadiusSet.has(`${d.id}:${d.index}`) : false;
-  const init = [
-    points[0][indexX],
-    points[0][indexY]
-  ];
-  let radius = 0;
-  if (getRadius) {
-    const index = isRotated ? indexY : indexX;
-    const barW = Math.abs(points[2][index] - points[0][index]);
-    radius = Math.max(0, !isGrouped || isRadiusData ? getRadius(barW) : 0);
-  }
-  const pos = isRotated ? points[1][indexX] + (isNegative ? radius : -radius) : points[1][indexY] + (isNegative ? -radius : radius);
-  return {
-    radius,
-    corners: getBarRadiusCorners(isRotated, isNegative, radius),
-    clipPath: radius ? getBarRadiusClipPath(init, pos, isRotated, isNegative) : null,
-    indexX,
-    indexY,
-    isNegative,
-    pos
-  };
-}
-
-;// ./src/ChartInternal/shape/core/dataRegion.ts
-
-const DEFAULT_DASHARRAY = "2 2";
-function normalizeDataRegions($$, values, regions) {
-  const isTimeSeries = $$.axis.isTimeSeries();
-  const getValue = (value, fallback) => isUndefined(value) ? fallback : isTimeSeries ? parseDate.call($$, value) : value;
-  return (regions || []).map((region) => {
-    var _a, _b;
-    return {
-      start: getValue(region.start, (_a = values[0]) == null ? void 0 : _a.x),
-      end: getValue(region.end, (_b = values[values.length - 1]) == null ? void 0 : _b.x),
-      style: region.style || { dasharray: DEFAULT_DASHARRAY }
-    };
-  });
-}
-function getDataRegionStyle(x, regions) {
-  for (let i = 0, region; region = regions[i]; i++) {
-    if (region.start < x && x <= region.end) {
-      return region.style;
-    }
-  }
-  return false;
-}
-function getDataRegionDash(style) {
-  const dash = String((style == null ? void 0 : style.dasharray) || DEFAULT_DASHARRAY).split(/[\s,]+/).map(Number).filter(Number.isFinite);
-  return dash.length ? dash : [2, 2];
-}
-function getLineRegionSegments($$, values, x, y, regions) {
-  const isRotated = $$.config.axis_rotated;
-  const normalizedRegions = normalizeDataRegions($$, values, regions);
-  const segments = [];
-  for (let i = 1; i < values.length; i++) {
-    const prev = values[i - 1];
-    const current = values[i];
-    if (!isValue(prev.value) || !isValue(current.value)) {
-      segments.push({ isBreak: true });
-      continue;
-    }
-    const style = getDataRegionStyle(current.x, normalizedRegions);
-    const x0 = x(prev.x);
-    const y0 = y(prev.value);
-    const x1 = x(current.x);
-    const y1 = y(current.value);
-    segments.push({
-      start: isRotated ? [y0, x0] : [x0, y0],
-      end: isRotated ? [y1, x1] : [x1, y1],
-      dash: style ? getDataRegionDash(style) : []
-    });
-  }
-  return segments;
-}
-
-;// ./src/ChartInternal/shape/core/geometry.ts
-function getRenderPoint($$, point) {
-  return $$.config.axis_rotated ? [point[1], point[0]] : [point[0], point[1]];
-}
-function getRenderRect($$, points, minSize = 1) {
-  const renderPoints = points.map((point) => getRenderPoint($$, point));
-  const xs = renderPoints.map(([x]) => x);
-  const ys = renderPoints.map(([, y]) => y);
-  const rawX = Math.min(...xs);
-  const rawY = Math.min(...ys);
-  const rawW = Math.max(...xs) - rawX;
-  const rawH = Math.max(...ys) - rawY;
-  const w = Math.max(minSize, rawW);
-  const h = Math.max(minSize, rawH);
-  return {
-    x: rawX - (w - rawW) / 2,
-    y: rawY - (h - rawH) / 2,
-    w,
-    h
-  };
-}
-function getRenderDataPoint($$, d) {
-  var _a, _b;
-  const value = ((_a = $$.isGrouped) == null ? void 0 : _a.call($$, d.id)) && $$.circleY ? $$.circleY(d, d.index) : $$.getYScaleById(d.id)($$.getBaseValue(d));
-  const index = (_b = $$.xx(d)) != null ? _b : NaN;
-  return $$.config.axis_rotated ? { x: value, y: index } : { x: index, y: value };
-}
-function getShapePoint(pos, d, i) {
-  return {
-    x: pos.cx(d, i),
-    y: pos.cy(d, i)
-  };
-}
-function getCandlestickGeometry($$, points) {
-  return {
-    body: getRenderRect($$, [points[0], points[1]]),
-    wickStart: getRenderPoint($$, [points[2][0], points[2][1]]),
-    wickEnd: getRenderPoint($$, [points[2][0], points[2][2]])
-  };
-}
-function getTreemapNodeRect($$, node, root, clamp = false) {
-  if (node === root) {
-    return {
-      x: 0,
-      y: 0,
-      w: $$.state.width,
-      h: 0
-    };
-  }
-  const { scale: { x, y } } = $$;
-  const left = x(node.x0);
-  const top = y(node.y0);
-  const w = x(node.x1) - left;
-  const h = y(node.y1) - top;
-  return {
-    x: left,
-    y: top,
-    w: clamp ? Math.max(0, w) : w,
-    h: clamp ? Math.max(0, h) : h
-  };
-}
-function getTreemapLabelText($$, data, width, height) {
-  const { config } = $$;
-  const { id, value, ratio = 0 } = data;
-  const format = config.treemap_label_format;
-  const text = typeof format === "function" ? format.bind($$.api)(value, ratio, id, { width, height }) : `${id}
-${(ratio * 100).toFixed(2)}%`;
-  return text === null || text === void 0 ? null : String(text);
-}
-
-// EXTERNAL MODULE: external {"commonjs":"d3-shape","commonjs2":"d3-shape","amd":"d3-shape","root":"d3"}
-var external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_ = __webpack_require__(4);
-;// ./src/ChartInternal/shape/core/path.ts
-var path_defProp = Object.defineProperty;
-var path_defProps = Object.defineProperties;
-var path_getOwnPropDescs = Object.getOwnPropertyDescriptors;
-var path_getOwnPropSymbols = Object.getOwnPropertySymbols;
-var path_hasOwnProp = Object.prototype.hasOwnProperty;
-var path_propIsEnum = Object.prototype.propertyIsEnumerable;
-var path_defNormalProp = (obj, key, value) => key in obj ? path_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var path_spreadValues = (a, b) => {
-  for (var prop in b || (b = {}))
-    if (path_hasOwnProp.call(b, prop))
-      path_defNormalProp(a, prop, b[prop]);
-  if (path_getOwnPropSymbols)
-    for (var prop of path_getOwnPropSymbols(b)) {
-      if (path_propIsEnum.call(b, prop))
-        path_defNormalProp(a, prop, b[prop]);
-    }
-  return a;
-};
-var path_spreadProps = (a, b) => path_defProps(a, path_getOwnPropDescs(b));
-
-function getPathValueFn($$, isSub) {
-  if (!isSub) {
-    return (d) => $$.getBaseValue(d);
-  }
-  return (d) => {
-    var _a;
-    const value = (_a = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _a.call($$, d, true);
-    return value === void 0 ? $$.getBaseValue(d) : value;
-  };
-}
-function getProjectedValues($$, values, isSub) {
-  if (!isSub) {
-    return values;
-  }
-  return values.map((d) => {
-    var _a;
-    const value = (_a = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _a.call($$, d, isSub);
-    return value === void 0 ? d : path_spreadProps(path_spreadValues({}, d), { value });
-  });
-}
-function getLineValues($$, d, values) {
-  return $$.isStepType(d) ? $$.convertValuesToStep(values) : values;
-}
-function generateDrawLinePath($$, lineIndices, isSub, context) {
-  const { config, scale } = $$;
-  const lineConnectNull = config.line_connectNull;
-  const isRotated = config.axis_rotated;
-  const getPoints = $$.generateGetLinePoints(lineIndices, isSub);
-  const yScale = $$.getYScaleById.bind($$);
-  const pathValue = getPathValueFn($$, isSub);
-  const xValue = (d) => (isSub ? $$.subxx : $$.xx).call($$, d);
-  const yValue = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[0][1] : yScale(d.id, isSub)(
-    pathValue(d)
-  );
-  let line = (0,external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_.line)();
-  line = isRotated ? line.x(yValue).y(xValue) : line.x(xValue).y(yValue);
-  context && (line = line.context(context));
-  if (!lineConnectNull) {
-    line = line.defined((d) => pathValue(d) !== null);
-  }
-  const x = isSub ? scale.subX : scale.x;
-  return (d) => {
-    const y = yScale(d.id, isSub);
-    let values = lineConnectNull ? $$.filterRemoveNull(d.values) : d.values;
-    let x0 = 0;
-    let y0 = 0;
-    let path;
-    if ($$.isLineType(d)) {
-      const regions = config.data_regions[d.id];
-      if (regions && !context && $$.lineWithRegions) {
-        values = getProjectedValues($$, values, isSub);
-        if ($$.isAreaRangeType(d)) {
-          values = values.map((dv) => path_spreadProps(path_spreadValues({}, dv), { value: $$.getRangedData(dv, "mid") }));
-        }
-        if ($$.isStepType(d)) {
-          values = $$.convertValuesToStep(values);
-        }
-        path = $$.lineWithRegions(values, scale.zoom || x, y, regions);
-      } else {
-        path = line.curve($$.getCurve(d))(getLineValues($$, d, values));
-      }
-    } else {
-      if (values[0]) {
-        x0 = x(values[0].x);
-        y0 = y(pathValue(values[0]));
-      }
-      path = isRotated ? `M ${y0} ${x0}` : `M ${x0} ${y0}`;
-    }
-    return path || (context ? void 0 : "M 0 0");
-  };
-}
-function generateDrawAreaPath($$, areaIndices, isSub, context) {
-  const { config } = $$;
-  const lineConnectNull = config.line_connectNull;
-  const isRotated = config.axis_rotated;
-  const getPoints = $$.generateGetAreaPoints(areaIndices, isSub);
-  const yScale = $$.getYScaleById.bind($$);
-  const pathValue = getPathValueFn($$, isSub);
-  const shapeYMin = /* @__PURE__ */ new Map();
-  const getShapeYMin = (id) => {
-    let min = shapeYMin.get(id);
-    if (min === void 0) {
-      min = $$.getShapeYMin(id, isSub);
-      shapeYMin.set(id, min);
-    }
-    return min;
-  };
-  const xValue = (d) => (isSub ? $$.subxx : $$.xx).call($$, d);
-  const value0 = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[0][1] : yScale(d.id, isSub)(
-    $$.isAreaRangeType(d) ? $$.getRangedData(d, "high") : getShapeYMin(d.id)
-  );
-  const value1 = (d, i) => $$.isGrouped(d.id) ? getPoints(d, i)[1][1] : yScale(d.id, isSub)(
-    $$.isAreaRangeType(d) ? $$.getRangedData(d, "low") : pathValue(d)
-  );
-  return (d) => {
-    let values = lineConnectNull ? $$.filterRemoveNull(d.values) : d.values;
-    let x0 = 0;
-    let y0 = 0;
-    let path;
-    if ($$.isAreaType(d)) {
-      let area = (0,external_commonjs_d3_shape_commonjs2_d3_shape_amd_d3_shape_root_d3_.area)();
-      area = isRotated ? area.y(xValue).x0(value0).x1(value1) : area.x(xValue).y0(config.area_above ? 0 : config.area_below ? isSub ? $$.state.height2 : $$.state.height : value0).y1(value1);
-      context && (area = area.context(context));
-      if (!lineConnectNull) {
-        area = area.defined((d2) => pathValue(d2) !== null);
-      }
-      values = getProjectedValues($$, values, isSub);
-      if ($$.isStepType(d)) {
-        values = $$.convertValuesToStep(values);
-      }
-      path = area.curve($$.getCurve(d))(values);
-    } else {
-      if (values[0]) {
-        x0 = (isSub ? $$.scale.subX : $$.scale.x)(values[0].x);
-        y0 = $$.getYScaleById(d.id, isSub)(pathValue(values[0]));
-      }
-      path = isRotated ? `M ${y0} ${x0}` : `M ${x0} ${y0}`;
-    }
-    return path || (context ? void 0 : "M 0 0");
-  };
-}
-
 ;// ./src/canvas/color.ts
 
 
@@ -4489,9 +2134,9 @@ function getLabelImagePosition($$, option, text, x, y, d) {
   };
 }
 function getLabelColor($$, d, fallback) {
-  var _a, _b, _c;
+  var _a, _b, _c, _d, _e;
   const color = (_a = $$.updateTextColor) == null ? void 0 : _a.call($$, d);
-  return typeof color === "string" ? color : ((_b = $$.isTreemapType) == null ? void 0 : _b.call($$, d)) ? fallback : ((_c = $$.color) == null ? void 0 : _c.call($$, d)) || fallback;
+  return typeof color === "string" ? color : ((_c = (_b = $$.getCustomTypeHooks) == null ? void 0 : _b.call($$, d)) == null ? void 0 : _c.themeTextColor) || ((_d = $$.isTreemapType) == null ? void 0 : _d.call($$, d)) ? fallback : ((_e = $$.color) == null ? void 0 : _e.call($$, d)) || fallback;
 }
 function getLabelBackgroundColor($$, d) {
   var _a;
@@ -5195,7 +2840,6 @@ const RENDERER_GROUPED_TYPE_FILTERS = [
 ];
 const MAX_BATCHED_CIRCLE_POINTS = 1e3;
 const canvasFocusLookupCache = /* @__PURE__ */ new WeakMap();
-const subchartBrushHandlePathCache = /* @__PURE__ */ new Map();
 function applyCssMatrixTransform(ctx, transform) {
   if (!transform || transform === "none") {
     return;
@@ -5228,7 +2872,7 @@ function getPreservedAspectRatioRect(image, width, height) {
 }
 function getBackgroundImageOffset($$) {
   const { state } = $$;
-  return state.hasFunnel || state.hasTreemap ? { x: 0, y: 0 } : {
+  return state.customType || state.hasTreemap ? { x: 0, y: 0 } : {
     x: asHalfPixel(state.margin.left),
     y: asHalfPixel(state.margin.top)
   };
@@ -5271,20 +2915,6 @@ function getFocusedCanvasDatum(focusData, d) {
     canvasFocusLookupCache.set(focusData, lookup);
   }
   return "index" in d ? lookup.get(`${d.id}:${d.index}`) || null : lookup.get(`${d.id}:*`) || null;
-}
-function getSubchartBrushHandlePath(axis, type) {
-  const Path2DCtor = win.Path2D;
-  if (!Path2DCtor) {
-    return null;
-  }
-  const key = `${axis}:${type}`;
-  const cached = subchartBrushHandlePathCache.get(key);
-  if (cached) {
-    return cached;
-  }
-  const path = new Path2DCtor(SUBCHART_BRUSH_HANDLE_PATH[axis][type]);
-  subchartBrushHandlePathCache.set(key, path);
-  return path;
 }
 function getCanvasOverColor($$, d) {
   const onover = $$.config.color_onover;
@@ -5833,8 +3463,14 @@ class CanvasRenderer {
    * @private
    */
   draw($$, shape, focusData) {
-    if ($$.state.hasTreemap) {
-      this.drawTreemaps($$);
+    var _a, _b, _c, _d, _e;
+    const exclusive = (_a = $$.getCanvasTypeParts) == null ? void 0 : _a.call($$).find((part) => part.exclusive);
+    if (exclusive) {
+      (_b = exclusive.draw) == null ? void 0 : _b.call($$, this, shape, focusData);
+      return;
+    }
+    if ($$.state.customType) {
+      (_e = (_d = (_c = $$.getCustomTypeParts()) == null ? void 0 : _c.canvas) == null ? void 0 : _d.draw) == null ? void 0 : _e.call($$, this);
       return;
     }
     const { margin, width, height } = $$.state;
@@ -5849,261 +3485,26 @@ class CanvasRenderer {
       this.drawCircles($$, shape, focusData);
     };
     const drawContent = () => {
+      var _a2, _b2, _c2;
       if (!$$.config.bar_front) {
         this.drawBars($$, shape, focusData);
       }
       this.drawCandlesticks($$, shape, focusData);
+      (_a2 = $$.getAxisTypeParts) == null ? void 0 : _a2.call($$).forEach((part) => {
+        var _a3, _b3;
+        return (_b3 = (_a3 = part.canvas) == null ? void 0 : _a3.draw) == null ? void 0 : _b3.call($$, this, shape);
+      });
       drawLineLayers();
       if ($$.config.bar_front) {
         this.drawBars($$, shape, focusData);
       }
-      this.drawSelections($$, shape);
+      (_c2 = (_b2 = $$.getCanvasFeature) == null ? void 0 : _b2.call($$, "selection")) == null ? void 0 : _c2.draw.call($$, this, shape);
       this.drawLabels($$, shape);
     };
     $$.config.clipPath === false ? drawContent() : this.painter.clipRect(
       { x: margin.left, y: margin.top, w: width, h: height },
       drawContent
     );
-  }
-  /**
-   * Draw the canvas subchart overview and brush selection.
-   * @param {object} $$ ChartInternal instance
-   * @param {object} _shape Cached main shape object
-   * @private
-   */
-  drawSubchart($$, _shape) {
-    const { config, state } = $$;
-    void _shape;
-    if (!config.subchart_show || !state.hasAxis || state.width2 <= 0 || state.height2 <= 0) {
-      return;
-    }
-    const { ctx, painter, theme: { style } } = this;
-    const { margin2, width2, height2 } = state;
-    const rect = { x: margin2.left, y: margin2.top, w: width2, h: height2 };
-    $$.withSubchartTypeContext(() => {
-      var _a;
-      const targets = $$.filterTargetsToShow().filter(isCanvasRenderableTarget.bind(null, $$));
-      const shape = $$.getDrawShape();
-      (_a = $$.updateSubchartYDomain) == null ? void 0 : _a.call($$, targets);
-      painter.withState(() => {
-        painter.clipRect(rect, () => {
-          painter.withTranslation(rect.x, rect.y, () => {
-            var _a2, _b, _c, _d, _e, _f;
-            const areaTargets = targets.filter(isCanvasAreaType.bind(null, $$));
-            const areaIndices = getCanvasShapeIndices(
-              $$,
-              shape,
-              TYPE.AREA,
-              isCanvasAreaType.bind(null, $$)
-            );
-            for (const target of areaTargets) {
-              if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) {
-                continue;
-              }
-              ctx.globalAlpha = style.shape.areaOpacity * getCanvasTargetFocusOpacity($$, target);
-              ctx.fillStyle = $$.color(target.id);
-              drawCanvasArea($$, target, areaIndices, painter, true);
-            }
-            ctx.globalAlpha = 1;
-            const barTargets = targets.filter(isCanvasBarType.bind(null, $$));
-            const barIndices = getCanvasShapeIndices(
-              $$,
-              shape,
-              TYPE.BAR,
-              isCanvasBarType.bind(null, $$)
-            );
-            const getBarPoints = (_a2 = $$.generateGetBarPoints) == null ? void 0 : _a2.call($$, barIndices, true);
-            if (getBarPoints) {
-              for (const target of barTargets) {
-                ctx.globalAlpha = style.shape.barOpacity * getCanvasTargetFocusOpacity($$, target);
-                ctx.fillStyle = $$.color(target.id);
-                target.values.forEach((d, i) => {
-                  var _a3;
-                  if (!hasCanvasDrawableValue($$, d)) {
-                    return;
-                  }
-                  const geometry = getCanvasBarGeometry($$, getBarPoints, d, i);
-                  const fill = ((_a3 = $$.getSubchartCandlestickBarColor) == null ? void 0 : _a3.call($$, d, true)) || ctx.fillStyle;
-                  geometry && painter.fillRect(geometry.rect, { fill });
-                });
-              }
-              ctx.globalAlpha = 1;
-            }
-            const candlestickTargets = targets.filter(
-              isCanvasCandlestickType.bind(null, $$)
-            );
-            const candlestickIndices = getCanvasShapeIndices(
-              $$,
-              shape,
-              TYPE.CANDLESTICK,
-              isCanvasCandlestickType.bind(null, $$)
-            );
-            const getCandlestickPoints = (_b = $$.generateGetCandlestickPoints) == null ? void 0 : _b.call(
-              $$,
-              candlestickIndices,
-              true
-            );
-            if (getCandlestickPoints) {
-              ctx.lineWidth = style.shape.candlestickLineWidth;
-              for (const target of candlestickTargets) {
-                const targetOpacity = getCanvasTargetFocusOpacity($$, target);
-                ctx.globalAlpha = targetOpacity;
-                target.values.forEach((d, i) => {
-                  var _a3;
-                  const value = (_a3 = $$.getCandlestickData) == null ? void 0 : _a3.call($$, d);
-                  const geometry = value && getCanvasCandlestickGeometry(
-                    $$,
-                    getCandlestickPoints,
-                    d,
-                    i
-                  );
-                  if (!geometry) {
-                    return;
-                  }
-                  const color = getCandlestickColor($$, { id: target.id }, value);
-                  ctx.strokeStyle = color;
-                  ctx.fillStyle = color;
-                  painter.strokePath(() => {
-                    painter.traceLine(
-                      geometry.wickStart[0],
-                      geometry.wickStart[1],
-                      geometry.wickEnd[0],
-                      geometry.wickEnd[1]
-                    );
-                  });
-                  painter.fillRect(geometry.body, { fill: ctx.fillStyle });
-                });
-              }
-            }
-            const lineTargets = targets.filter(isCanvasLineType.bind(null, $$));
-            const lineIndices = getCanvasShapeIndices(
-              $$,
-              shape,
-              TYPE.LINE,
-              isCanvasLineType.bind(null, $$)
-            );
-            ctx.globalAlpha = 1;
-            for (const target of lineTargets) {
-              if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) {
-                continue;
-              }
-              ctx.globalAlpha = getCanvasTargetFocusOpacity($$, target);
-              ctx.lineWidth = isCanvasTargetFocused($$, target) ? style.shape.lineFocusedWidth : style.shape.lineWidth;
-              ctx.strokeStyle = $$.color(target.id);
-              drawCanvasLine($$, target, lineIndices, painter, true);
-            }
-            ctx.globalAlpha = 1;
-            if (config.point_show && !((_c = $$.isPointFocusOnly) == null ? void 0 : _c.call($$))) {
-              const cy = (_d = $$.updateCircleY) == null ? void 0 : _d.call($$, true);
-              const cx = (_e = $$.subxx) == null ? void 0 : _e.bind($$);
-              if (cx && cy) {
-                for (const target of targets) {
-                  if (!isCanvasScatterType($$, target) && !isCanvasBubbleType($$, target)) {
-                    continue;
-                  }
-                  const color = $$.color(target.id);
-                  const pointFill = style.shape.pointFillColor || color;
-                  const pointStroke = style.shape.pointStrokeColor || color;
-                  const pointLineWidth = pointStroke ? (_f = style.shape.pointLineWidth) != null ? _f : 1 : 0;
-                  const pointStyle = pointStroke && pointLineWidth > 0 ? {
-                    fill: pointFill,
-                    stroke: pointStroke,
-                    lineWidth: pointLineWidth
-                  } : { fill: pointFill };
-                  ctx.globalAlpha = getPointOpacity($$, target) * getCanvasTargetFocusOpacity($$, target);
-                  target.values.forEach((d, i) => {
-                    if (!hasCanvasDrawableValue($$, d)) {
-                      return;
-                    }
-                    const x = config.axis_rotated ? cy(d, i) : cx(d);
-                    const y = config.axis_rotated ? cx(d) : cy(d, i);
-                    const r = Math.min(getTargetPointRadius($$, target, d), 3);
-                    if (isFiniteCanvasCoordinate(x, y)) {
-                      drawPointPattern(
-                        painter,
-                        "circle",
-                        x,
-                        y,
-                        r,
-                        pointStyle
-                      );
-                    }
-                  });
-                }
-                ctx.globalAlpha = 1;
-              }
-            }
-          });
-        });
-        this.drawSubchartBrush($$);
-      });
-    });
-  }
-  /**
-   * Draw current subchart brush selection.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawSubchartBrush($$) {
-    var _a, _b;
-    const { config, scale, state } = $$;
-    const domain = state.domain;
-    if (!config.subchart_show || config.subchart_brush_enabled === false || !(domain == null ? void 0 : domain.length) || !scale.subX) {
-      return;
-    }
-    const { margin2, width2, height2 } = state;
-    const p0 = scale.subX(domain[0]);
-    const p1 = scale.subX(domain[1]);
-    const axisLength = config.axis_rotated ? height2 : width2;
-    const extent = (_b = (_a = $$.axis) == null ? void 0 : _a.getExtent) == null ? void 0 : _b.call(_a);
-    const extentValues = Array.isArray(extent) && extent.length >= 2 && extent.every(Number.isFinite) ? extent.slice(0, 2) : [0, axisLength];
-    const extentStart = Math.max(0, Math.min(axisLength, Math.min(...extentValues)));
-    const extentEnd = Math.max(0, Math.min(axisLength, Math.max(...extentValues)));
-    const start = Math.max(extentStart, Math.min(extentEnd, Math.min(p0, p1)));
-    const end = Math.max(extentStart, Math.min(extentEnd, Math.max(p0, p1)));
-    const size = end - start;
-    if (size <= 0) {
-      return;
-    }
-    const rect = config.axis_rotated ? { x: margin2.left, y: margin2.top + start, w: width2, h: size } : { x: margin2.left + start, y: margin2.top, w: size, h: height2 };
-    this.painter.fillRect(rect, {
-      fill: this.theme.style.subchartBrush.fill,
-      alpha: this.theme.style.subchartBrush.opacity
-    });
-    if (config.subchart_showHandle) {
-      this.drawSubchartBrushHandle($$, start, "start");
-      this.drawSubchartBrushHandle($$, end, "end");
-    }
-  }
-  /**
-   * Draw a visible subchart brush resize handle.
-   * @param {object} $$ ChartInternal instance
-   * @param {number} coord Brush handle coordinate
-   * @param {string} type Brush handle side
-   * @private
-   */
-  drawSubchartBrushHandle($$, coord, type) {
-    const { config, state: { margin2, width2, height2 } } = $$;
-    const { ctx, painter, theme: { style } } = this;
-    const isRotated = config.axis_rotated;
-    const fill = style.subchartBrush.handleFill;
-    const stroke = style.subchartBrush.handleStroke;
-    const x = isRotated ? margin2.left + width2 / 2 : margin2.left + coord;
-    const y = isRotated ? margin2.top + coord : margin2.top + height2 / 2;
-    const path = getSubchartBrushHandlePath(isRotated ? "y" : "x", type);
-    if (!path) {
-      return;
-    }
-    painter.withState(() => {
-      ctx.translate(x, y);
-      ctx.fillStyle = fill;
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = style.subchartBrush.handleLineWidth;
-      ctx.globalAlpha = style.subchartBrush.handleOpacity;
-      ctx.fill(path);
-      ctx.globalAlpha = 1;
-      ctx.stroke(path);
-    });
   }
   /**
    * Draw bar shapes on canvas.
@@ -6261,9 +3662,29 @@ class CanvasRenderer {
    * @private
    */
   hasExpandedShapeFocus($$, selectedData) {
-    return !!(selectedData == null ? void 0 : selectedData.some(
-      (d) => d && (isCanvasBarType($$, d) || isCanvasCandlestickType($$, d))
-    ));
+    const isBar = isCanvasBarType.bind(null, $$);
+    let getPoints;
+    return !!(selectedData == null ? void 0 : selectedData.some((d) => {
+      if (!d) {
+        return false;
+      }
+      if (isCanvasCandlestickType($$, d)) {
+        return true;
+      }
+      if (!isBar(d)) {
+        return false;
+      }
+      getPoints = getPoints || $$.generateGetBarPoints(
+        getCanvasShapeIndices($$, $$.state.canvasShape || { indices: {} }, TYPE.BAR, isBar),
+        false
+      );
+      const points = getPoints == null ? void 0 : getPoints(d, d.index);
+      if (!points) {
+        return true;
+      }
+      const rect = getRenderRect($$, points, 0);
+      return ($$.config.axis_rotated ? rect.h : rect.w) >= 1;
+    }));
   }
   /**
    * Draw line strokes on canvas.
@@ -6481,91 +3902,6 @@ class CanvasRenderer {
     });
   }
   /**
-   * Draw selected canvas shapes.
-   * @param {object} $$ ChartInternal instance
-   * @param {object} shape Cached draw shape object
-   * @private
-   */
-  drawSelections($$, shape) {
-    var _a, _b;
-    const selectedData = (_a = $$.getCanvasSelectedData) == null ? void 0 : _a.call($$);
-    if (!$$.config.data_selection_enabled || !(selectedData == null ? void 0 : selectedData.length) || $$.state.hasTreemap) {
-      return;
-    }
-    const { ctx, painter, theme: { style } } = this;
-    const { margin } = $$.state;
-    const isBar = isCanvasBarType.bind(null, $$);
-    const isCandlestick = isCanvasCandlestickType.bind(null, $$);
-    const barPoints = selectedData.some(isBar) ? $$.generateGetBarPoints(
-      getCanvasShapeIndices($$, shape, TYPE.BAR, isBar),
-      false
-    ) : null;
-    const candlestickPoints = selectedData.some(isCandlestick) ? (_b = $$.generateGetCandlestickPoints) == null ? void 0 : _b.call(
-      $$,
-      getCanvasShapeIndices($$, shape, TYPE.CANDLESTICK, isCandlestick),
-      false
-    ) : null;
-    const getRadius = barPoints ? getBarRadiusResolver($$) : null;
-    const stackingRadiusSet = getRadius ? getStackingBarRadiusSet($$) : /* @__PURE__ */ new Set();
-    painter.withTranslation(margin.left, margin.top, () => {
-      selectedData.forEach((d) => {
-        var _a2, _b2, _c, _d, _e, _f, _g;
-        const color = $$.color(d.id);
-        if (isBar(d) && barPoints) {
-          const geometry = getCanvasBarGeometry($$, barPoints, d, d.index);
-          if (!geometry) {
-            return;
-          }
-          const { points, rect } = geometry;
-          const corners = getRadius ? getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet).corners : 0;
-          getRadius ? painter.fillRoundRect(rect, corners, { fill: "#fff", alpha: 0.3 }) : painter.fillRect(rect, { fill: "#fff", alpha: 0.3 });
-          getRadius ? painter.strokeRoundRect(rect, corners, { stroke: color, lineWidth: 2 }) : painter.strokeRect(rect, { stroke: color, lineWidth: 2 });
-        } else if (isCandlestick(d) && candlestickPoints) {
-          const value = (_a2 = $$.getCandlestickData) == null ? void 0 : _a2.call($$, d);
-          if (!value) {
-            return;
-          }
-          const geometry = getCanvasCandlestickGeometry(
-            $$,
-            candlestickPoints,
-            d,
-            d.index
-          );
-          if (!geometry) {
-            return;
-          }
-          const { body, wickStart, wickEnd } = geometry;
-          painter.strokePath(() => {
-            painter.traceLine(wickStart[0], wickStart[1], wickEnd[0], wickEnd[1]);
-          }, { stroke: color, lineWidth: 3 });
-          painter.fillRect(body, { fill: "#fff", alpha: 0.3 });
-          painter.strokeRect(body, { stroke: color, lineWidth: 2 });
-        } else if (isCanvasPointType($$, d)) {
-          const pointType = getPointType($$, { id: d.id });
-          const { x, y } = getRenderDataPoint($$, d);
-          const r = (_c = (_b2 = $$.pointR) == null ? void 0 : _b2.call($$, d)) != null ? _c : 2.5;
-          const selectR = (_e = (_d = $$.pointSelectR) == null ? void 0 : _d.call($$, d)) != null ? _e : r * 2;
-          if (!isFiniteCanvasCoordinate(x, y)) {
-            return;
-          }
-          drawPointPattern(painter, "circle", x, y, selectR, {
-            fill: style.selectedPoint.fill,
-            lineWidth: style.selectedPoint.lineWidth,
-            stroke: style.selectedPoint.stroke || color
-          });
-          if (!((_f = $$.isPointFocusOnly) == null ? void 0 : _f.call($$))) {
-            drawPointPattern(painter, pointType, x, y, r, {
-              fill: style.shape.pointFillColor || color,
-              stroke: style.shape.pointStrokeColor || color,
-              lineWidth: (_g = style.shape.pointLineWidth) != null ? _g : 1
-            });
-          }
-        }
-      });
-      ctx.globalAlpha = 1;
-    });
-  }
-  /**
    * Draw data labels on canvas.
    * @param {object} $$ ChartInternal instance
    * @param {object} shape Cached draw shape object
@@ -6708,140 +4044,14 @@ class CanvasRenderer {
     });
   }
   /**
-   * Draw data selection drag area.
-   * @param {object} $$ ChartInternal instance
-   * @param {object} rect Selection rectangle
-   * @private
-   */
-  drawSelectionDragArea($$, rect) {
-    const { margin, width, height } = $$.state;
-    const plot = {
-      x: margin.left,
-      y: margin.top,
-      w: width,
-      h: height
-    };
-    const x = Math.max(plot.x, rect.x);
-    const y = Math.max(plot.y, rect.y);
-    const right = Math.min(plot.x + plot.w, rect.x + rect.w);
-    const bottom = Math.min(plot.y + plot.h, rect.y + rect.h);
-    if (right <= x || bottom <= y) {
-      return;
-    }
-    this.painter.fillRect({
-      x,
-      y,
-      w: right - x,
-      h: bottom - y
-    }, {
-      fill: this.theme.style.zoomBrush.fill,
-      alpha: this.theme.style.zoomBrush.opacity
-    });
-  }
-  /**
-   * Draw treemap tiles and labels on canvas.
-   * @param {object} $$ ChartInternal instance
-   * @private
-   */
-  drawTreemaps($$) {
-    var _a;
-    const { ctx, painter, theme: { style } } = this;
-    const { config } = $$;
-    const root = (_a = $$.getTreemapRoot) == null ? void 0 : _a.call($$, $$.data.targets);
-    const nodes = (root == null ? void 0 : root.children) || [];
-    painter.withState(() => {
-      var _a2;
-      ctx.lineWidth = style.treemap.lineWidth;
-      ctx.strokeStyle = style.treemap.stroke;
-      for (const node of nodes) {
-        const { data } = node;
-        if (!isCanvasTreemapType($$, data)) {
-          continue;
-        }
-        const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
-        if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h) || w <= 0 || h <= 0) {
-          continue;
-        }
-        const rect = { x, y, w, h };
-        ctx.fillStyle = $$.color(data.name);
-        painter.fillRect(rect);
-        painter.strokeRect(rect);
-        if (!config.treemap_label_show || (data.ratio || 0) < (config.treemap_label_threshold || 0)) {
-          continue;
-        }
-        const label = getTreemapLabelText($$, data, w, h);
-        if (!label) {
-          continue;
-        }
-        const lines = label.split("\n");
-        const isCentered = !!config.data_labels.centered;
-        ctx.font = style.label.font;
-        const lineHeight = getFontSize(ctx.font);
-        const metrics = ctx.measureText((_a2 = lines[0]) != null ? _a2 : "");
-        const fontBoundingHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0) || (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
-        const textHeight = Math.max(lineHeight, fontBoundingHeight) + (lines.length - 1) * lineHeight;
-        const blockY = isCentered ? y + h / 2 : y + textHeight + 5;
-        let textX = isCentered ? x + w / 2 : x + 5;
-        let textY = blockY - (lines.length - 1) * lineHeight / (isCentered ? 2 : 1);
-        ctx.textAlign = isCentered ? "center" : "left";
-        ctx.textBaseline = isCentered ? "middle" : "alphabetic";
-        ({ x: textX, y: textY } = this.drawLabelImage($$, data, label, textX, textY));
-        ctx.fillStyle = getLabelColor($$, data, style.label.color);
-        drawLabelDecorations(
-          $$,
-          painter,
-          data,
-          label,
-          textX,
-          isCentered ? textY + (lines.length - 1) * lineHeight / 2 : blockY
-        );
-        lines.forEach((line, i) => {
-          painter.text(line, textX, textY + i * lineHeight, {
-            maxWidth: Math.max(0, w - 8)
-          });
-        });
-      }
-    });
-  }
-  /**
-   * Draw synchronized focus grid on the canvas subchart.
-   * @param {object} $$ ChartInternal instance
-   * @param {Array} selectedData Focused data rows
-   * @private
-   */
-  drawSubchartFocus($$, selectedData) {
-    const { config, scale, state } = $$;
-    const focus = selectedData == null ? void 0 : selectedData.find(
-      (d) => d && hasCanvasDrawableValue($$, d)
-    );
-    if (!focus || !config.subchart_show || config.subchart_grid_focus_continuous || config.subchart_brush_enabled !== false || config.grid_focus_show === false || config.subchart_grid_focus === false || !config.tooltip_show || config.axis_tooltip || !scale.subX || state.width2 <= 0 || state.height2 <= 0) {
-      return;
-    }
-    const { margin2, width2, height2 } = state;
-    const pos = scale.subX(focus.x);
-    if (!Number.isFinite(pos)) {
-      return;
-    }
-    const { painter, theme: { style } } = this;
-    const lineWidth = style.axis.lineWidth;
-    const x = painter.crisp(margin2.left + pos, lineWidth);
-    const y = painter.crisp(margin2.top + pos, lineWidth);
-    painter.strokePath(() => {
-      config.axis_rotated ? painter.traceLine(margin2.left, y, margin2.left + width2, y) : painter.traceLine(x, margin2.top, x, margin2.top + height2);
-    }, {
-      lineDash: style.focusGrid.dashArray,
-      lineWidth: style.focusGrid.lineWidth,
-      stroke: style.focusGrid.lineColor
-    });
-  }
-  /**
    * Draw focus grid and focused points on canvas.
    * @param {object} $$ ChartInternal instance
    * @param {Array} selectedData Focused data rows
    * @private
    */
   drawFocus($$, selectedData) {
-    if (!(selectedData == null ? void 0 : selectedData.length)) {
+    var _a, _b;
+    if (!(selectedData == null ? void 0 : selectedData.length) || $$.state.customType) {
       return;
     }
     const { painter } = this;
@@ -6850,7 +4060,7 @@ class CanvasRenderer {
     const focus = selectedData.find(
       (d) => d && hasCanvasDrawableValue($$, d)
     );
-    $$.config.subchart_grid_focus !== false && !isContinuousGridFocusEnabled($$) && this.drawSubchartFocus($$, selectedData);
+    $$.config.subchart_grid_focus !== false && !isContinuousGridFocusEnabled($$) && ((_b = (_a = $$.getCanvasFeature) == null ? void 0 : _a.call($$, "subchart")) == null ? void 0 : _b.drawFocus.call($$, this, selectedData));
     painter.withTranslation(margin.left, margin.top, () => {
       if ($$.config.tooltip_show && $$.config.grid_focus_show !== false && !$$.config.axis_tooltip && focus) {
         const { x, y } = getRenderDataPoint($$, focus);
@@ -6866,7 +4076,7 @@ class CanvasRenderer {
         const focusEndY = continuousFocus ? $$.state.margin2.top - margin.top + $$.state.height2 : $$.state.height;
         if (hasIndexCoordinate) {
           painter.strokePath(() => {
-            var _a, _b;
+            var _a2, _b2;
             if (isRotated) {
               painter.traceLine(
                 crispEdgeX(0),
@@ -6875,7 +4085,7 @@ class CanvasRenderer {
                 y
               );
               if (hasValueCoordinate && $$.config.grid_focus_y && !$$.config.tooltip_grouped) {
-                const isY2 = ((_a = $$.axis) == null ? void 0 : _a.getId(focus.id)) === "y2";
+                const isY2 = ((_a2 = $$.axis) == null ? void 0 : _a2.getId(focus.id)) === "y2";
                 painter.traceLine(
                   x,
                   isEdge && !isY2 ? y : crispEdgeY(0),
@@ -6891,7 +4101,7 @@ class CanvasRenderer {
                 crispEdgeY(focusEndY)
               );
               if (hasValueCoordinate && $$.config.grid_focus_y && !$$.config.tooltip_grouped) {
-                const isY2 = ((_b = $$.axis) == null ? void 0 : _b.getId(focus.id)) === "y2";
+                const isY2 = ((_b2 = $$.axis) == null ? void 0 : _b2.getId(focus.id)) === "y2";
                 painter.traceLine(
                   isEdge && isY2 ? x : crispEdgeX(0),
                   y,
@@ -6911,10 +4121,10 @@ class CanvasRenderer {
         selectedData.filter(
           (d) => d && hasCanvasDrawableValue($$, d) && isCanvasPointType($$, d) && isCanvasRenderableTarget($$, { id: d.id })
         ).forEach((d) => {
-          var _a, _b, _c, _d;
+          var _a2, _b2, _c, _d;
           const pointType = getPointType($$, { id: d.id });
           const { x, y } = getRenderDataPoint($$, d);
-          const baseR = (_b = (_a = $$.pointR) == null ? void 0 : _a.call($$, d)) != null ? _b : 2.5;
+          const baseR = (_b2 = (_a2 = $$.pointR) == null ? void 0 : _a2.call($$, d)) != null ? _b2 : 2.5;
           const r = (_d = (_c = $$.pointExpandedR) == null ? void 0 : _c.call($$, d)) != null ? _d : baseR * 1.75;
           const overColor = getCanvasOverColor($$, d);
           const color = overColor || $$.color(d.id);
@@ -6940,6 +4150,3018 @@ class CanvasRenderer {
       }
       this.drawFocusLabels($$, selectedData);
     });
+  }
+}
+
+;// ./src/canvas/boxplot.ts
+
+
+
+const boxplotTheme = {
+  section: "boxplot",
+  probe({ probeIn, toColor, toNumber }) {
+    const box = probeIn("bb-chart-boxplot", "path", "bb-boxplot-box", [
+      "stroke",
+      "stroke-width",
+      "fill-opacity"
+    ]);
+    const whisker = probeIn("bb-chart-boxplot", "path", "bb-boxplot-whisker", ["stroke-width"]);
+    const median = probeIn("bb-chart-boxplot", "path", "bb-boxplot-median", ["stroke-width"]);
+    const outlier = probeIn("bb-chart-boxplot", "path", "bb-boxplot-outlier", [
+      "stroke-width"
+    ]);
+    const mean = probeIn("bb-chart-boxplot", "path", "bb-boxplot-mean", ["fill"]);
+    const percentile = probeIn("bb-chart-boxplot", "path", "bb-boxplot-percentile", [
+      "stroke-width"
+    ]);
+    return {
+      stroke: toColor(box.stroke, "#000"),
+      boxLineWidth: toNumber(box["stroke-width"], 1),
+      boxOpacity: toNumber(box["fill-opacity"], 0.7),
+      whiskerLineWidth: toNumber(whisker["stroke-width"], 1),
+      medianLineWidth: toNumber(median["stroke-width"], 2),
+      outlierLineWidth: toNumber(outlier["stroke-width"], 1),
+      meanFill: toColor(mean.fill, "#fff"),
+      percentileLineWidth: toNumber(percentile["stroke-width"], 2)
+    };
+  },
+  selectors: {
+    ".bb-boxplot-box": (style, { readColorValue, readNumberValue }) => ({
+      stroke: readColorValue(style, "stroke"),
+      boxLineWidth: readNumberValue(style, "stroke-width"),
+      boxOpacity: readNumberValue(style, "fill-opacity")
+    }),
+    ".bb-boxplot-whisker": (style, { readNumberValue }) => ({
+      whiskerLineWidth: readNumberValue(style, "stroke-width")
+    }),
+    ".bb-boxplot-median": (style, { readNumberValue }) => ({
+      medianLineWidth: readNumberValue(style, "stroke-width")
+    }),
+    ".bb-boxplot-outlier": (style, { readNumberValue }) => ({
+      outlierLineWidth: readNumberValue(style, "stroke-width")
+    }),
+    ".bb-boxplot-mean": (style, { readColorValue }) => ({
+      meanFill: readColorValue(style, "fill")
+    }),
+    ".bb-boxplot-percentile": (style, { readNumberValue }) => ({
+      percentileLineWidth: readNumberValue(style, "stroke-width")
+    })
+  }
+};
+function getGeometry($$, getPoints, d, i) {
+  const points = getPoints(d, i);
+  if (!points) {
+    return null;
+  }
+  const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] = points;
+  const R = (x, y) => getRenderPoint($$, [x, y]);
+  const cap = (x1 - x0) * $$.config.boxplot_whisker_width / 2;
+  const tick = (x1 - x0) * $$.config.boxplot_percentile_width / 2;
+  const m = $$.config.boxplot_mean_r;
+  return {
+    box: getRenderRect($$, [[x0, q1], [x1, q3]]),
+    median: [R(x0, median), R(x1, median)],
+    whisker: [
+      [R(xc, upper), R(xc, q3)],
+      [R(xc, q1), R(xc, min)],
+      ...cap > 0 ? [
+        [R(xc - cap, upper), R(xc + cap, upper)],
+        [R(xc - cap, min), R(xc + cap, min)]
+      ] : []
+    ],
+    percentile: tick > 0 ? percentile.map((v) => [R(xc - tick, v), R(xc + tick, v)]) : [],
+    outliers: outliers.map((v) => R(xc, v)),
+    mean: mean.map((v) => [R(xc - m, v), R(xc, v - m), R(xc + m, v), R(xc, v + m)])
+  };
+}
+/* harmony default export */ var boxplot = ({
+  theme: boxplotTheme,
+  /**
+   * Draw the boxes on canvas.
+   * @param {CanvasRenderer} renderer Canvas renderer
+   * @param {object} shape Cached draw shape object
+   * @private
+   */
+  draw(renderer, shape) {
+    const $$ = this;
+    const { ctx, painter, theme: { style: { boxplot } } } = renderer;
+    const { margin } = $$.state;
+    const r = $$.config.boxplot_outlier_r;
+    const isBoxplot = $$.isBoxplotType.bind($$);
+    const getPoints = $$.generateGetBoxplotPoints(
+      getCanvasShapeIndices($$, shape, "boxplot", isBoxplot),
+      false
+    );
+    painter.withTranslation(margin.left, margin.top, () => {
+      $$.filterTargetsToShow().filter(isBoxplot).filter((target) => isCanvasRenderableTarget($$, target)).forEach((target) => {
+        const range = getCanvasTargetVisibleRange($$, target);
+        const alpha = getCanvasTargetFocusOpacity($$, target);
+        for (let i = range.start; i < range.end; i++) {
+          const d = target.values[i];
+          const geometry = getGeometry($$, getPoints, d, i);
+          if (!geometry) {
+            continue;
+          }
+          const stroke = boxplot.stroke;
+          ctx.strokeStyle = stroke;
+          ctx.globalAlpha = alpha;
+          boxplot.whiskerLineWidth > 0 && painter.strokePath(() => {
+            geometry.whisker.forEach(
+              ([a2, b2]) => painter.traceLine(a2[0], a2[1], b2[0], b2[1])
+            );
+          }, { lineWidth: boxplot.whiskerLineWidth, stroke, alpha });
+          painter.fillRect(geometry.box, {
+            fill: $$.color(d),
+            alpha: boxplot.boxOpacity * alpha
+          });
+          boxplot.boxLineWidth > 0 && painter.strokeRect(geometry.box, {
+            stroke,
+            lineWidth: boxplot.boxLineWidth,
+            alpha
+          });
+          const [a, b] = geometry.median;
+          painter.strokePath(() => painter.traceLine(a[0], a[1], b[0], b[1]), {
+            lineWidth: boxplot.medianLineWidth,
+            stroke,
+            alpha
+          });
+          geometry.percentile.length && boxplot.percentileLineWidth > 0 && painter.strokePath(() => {
+            geometry.percentile.forEach(
+              ([p, q]) => painter.traceLine(p[0], p[1], q[0], q[1])
+            );
+          }, { lineWidth: boxplot.percentileLineWidth, stroke, alpha });
+          geometry.outliers.length && painter.strokePath(() => {
+            geometry.outliers.forEach(([x, y]) => {
+              ctx.moveTo(x + r, y);
+              ctx.arc(x, y, r, 0, Math.PI * 2);
+            });
+          }, { lineWidth: boxplot.outlierLineWidth, stroke, alpha });
+          geometry.mean.forEach(([p0, p1, p2, p3]) => {
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            [p1, p2, p3].forEach((p) => ctx.lineTo(p[0], p[1]));
+            ctx.closePath();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = boxplot.meanFill;
+            ctx.fill();
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = boxplot.boxLineWidth;
+            ctx.stroke();
+          });
+        }
+        ctx.globalAlpha = 1;
+      });
+    });
+  },
+  /**
+   * Add the hit items of the boxes.
+   * @param {HitDetector} detector Hit detector
+   * @param {object} context Shape, targets, margin and the index registration of the detector
+   * @param {object} context.shape Shape helpers of the chart
+   * @param {Array} context.targets Data targets
+   * @param {object} context.margin Margin of the chart
+   * @param {function} context.addIndex Register the index of a hit item
+   * @private
+   */
+  hits(detector, { shape, targets, margin, addIndex }) {
+    const $$ = this;
+    const isBoxplot = $$.isBoxplotType.bind($$);
+    const getPoints = $$.generateGetBoxplotPoints(
+      getCanvasShapeIndices($$, shape, "boxplot", isBoxplot),
+      false
+    );
+    targets.filter(isBoxplot).forEach((target) => {
+      const range = getCanvasTargetVisibleRange($$, target);
+      for (let i = range.start; i < range.end; i++) {
+        const d = target.values[i];
+        const geometry = getGeometry($$, getPoints, d, i);
+        if (!geometry) {
+          continue;
+        }
+        const { x, y, w, h } = geometry.box;
+        detector.addBar({ x: margin.left + x, y: margin.top + y, w, h, data: d });
+        addIndex(margin.left + x + w / 2, margin.top + y + h / 2, d);
+      }
+    });
+  }
+});
+
+;// ./src/canvas/bullet.ts
+
+
+
+function drawAxis(painter, axis, style) {
+  const { scale, ticks, format, rotated, x, y } = axis;
+  const [start, end] = scale.range();
+  const tickSize = 6;
+  const textStyle = {
+    fill: style.axisColor,
+    font: style.axisFont,
+    textAlign: rotated ? "right" : "center",
+    textBaseline: rotated ? "middle" : "top"
+  };
+  painter.withTranslation(x, y, () => {
+    painter.strokePath(() => {
+      rotated ? painter.traceLine(0, start, 0, end) : painter.traceLine(start, 0, end, 0);
+      ticks.forEach((value) => {
+        const pos = scale(value);
+        rotated ? painter.traceLine(0, pos, -tickSize, pos) : painter.traceLine(pos, 0, pos, tickSize);
+      });
+    }, { stroke: style.axisColor, lineWidth: 1 });
+    ticks.forEach((value) => {
+      const pos = scale(value);
+      rotated ? painter.text(format(value), -(tickSize + 3), pos, textStyle) : painter.text(format(value), pos, tickSize + 3, textStyle);
+    });
+  });
+}
+const bulletTheme = {
+  section: "bullet",
+  probe({ probeIn, probeInNested, axisFont, toColor, toNumber }) {
+    const target = probeIn("bb-chart-bullets", "line", "bb-bullet-target", [
+      "stroke",
+      "stroke-width"
+    ]);
+    const title = probeIn("bb-chart-bullets", "text", "bb-bullet-title", ["fill", "font"]);
+    const range = probeIn("bb-chart-bullets", "rect", "bb-bullet-range", [
+      "--bb-bullet-range-min",
+      "--bb-bullet-range-max"
+    ]);
+    const axis = probeInNested("bb-chart-bullets", "bb-bullet-axis", "text", "", [
+      "fill",
+      "font"
+    ]);
+    return {
+      targetStroke: toColor(target.stroke, "#000"),
+      targetLineWidth: toNumber(target["stroke-width"], 2),
+      // lightness (%) of the first and the last default range band
+      rangeMin: toNumber(range["--bb-bullet-range-min"], 55),
+      rangeMax: toNumber(range["--bb-bullet-range-max"], 90),
+      axisFont: axis.font || axisFont,
+      axisColor: toColor(axis.fill, "#000"),
+      titleFont: title.font || axis.font || axisFont,
+      titleColor: toColor(title.fill, "#000")
+    };
+  },
+  selectors: {
+    ".bb-chart-bullets .bb-bullet-target": (style, { readColorValue, readNumberValue }) => ({
+      targetStroke: readColorValue(style, "stroke"),
+      targetLineWidth: readNumberValue(style, "stroke-width")
+    }),
+    ".bb-bullet-target": (style, { readColorValue, readNumberValue }) => ({
+      targetStroke: readColorValue(style, "stroke"),
+      targetLineWidth: readNumberValue(style, "stroke-width")
+    }),
+    ".bb-chart-bullets .bb-bullet-axis text": (style, { readColorValue, readFontValue }) => ({
+      axisColor: readColorValue(style, "fill"),
+      axisFont: readFontValue(style)
+    }),
+    ".bb-bullet-axis text": (style, { readColorValue, readFontValue }) => ({
+      axisColor: readColorValue(style, "fill"),
+      axisFont: readFontValue(style)
+    }),
+    ".bb-chart-bullets .bb-bullet-title": (style, { readColorValue, readFontValue }) => ({
+      titleColor: readColorValue(style, "fill"),
+      titleFont: readFontValue(style)
+    }),
+    ".bb-bullet-title": (style, { readColorValue, readFontValue }) => ({
+      titleColor: readColorValue(style, "fill"),
+      titleFont: readFontValue(style)
+    })
+  },
+  normalize(section, { toNumber }) {
+    section.targetLineWidth = toNumber(section.targetLineWidth, 2);
+  }
+};
+/* harmony default export */ var bullet = ({
+  theme: bulletTheme,
+  /**
+   * Draw bullet rows on canvas.
+   * Layout comes from the shared bullet row geometry, same as SVG rendering.
+   * @param {CanvasRenderer} renderer Canvas renderer
+   * @private
+   */
+  draw(renderer) {
+    const $$ = this;
+    const { ctx, painter, theme: { style } } = renderer;
+    const { bullet } = style;
+    const { config } = $$;
+    const layout = $$.getBulletLayout();
+    const lastValues = $$.hasDataLabel() && config.bullet_label_show ? new Map(
+      $$.data.targets.filter($$.isBulletType, $$).map((t) => [t.id, t.values[t.values.length - 1]])
+    ) : null;
+    const texts = { size: () => layout.rows.length };
+    for (const d of layout.rows) {
+      if (!$$.isTargetToShow(d.id)) {
+        continue;
+      }
+      const { area, offset, ranges, isDot, measure, color, targets, axis, label, title } = $$.getBulletRowGeometry(d, layout);
+      painter.withState(() => {
+        ctx.globalAlpha = getCanvasTargetFocusOpacity($$, d);
+        ctx.translate(area.left + offset.x, area.top + offset.y);
+        ranges.forEach(({ x, y, width, height, fill, t }) => {
+          painter.fillRect({ x, y, w: width, h: height }, {
+            fill: fill != null ? fill : `hsl(0, 0%, ${bullet.rangeMin + t * (bullet.rangeMax - bullet.rangeMin)}%)`
+          });
+        });
+        if (isDot) {
+          painter.fillPath(() => painter.traceCircle(measure.cx, measure.cy, measure.r), {
+            fill: color
+          });
+        } else {
+          painter.fillRect(
+            { x: measure.x, y: measure.y, w: measure.width, h: measure.height },
+            { fill: color }
+          );
+        }
+        targets.forEach((target) => {
+          painter.strokePath(
+            () => painter.traceLine(target.x1, target.y1, target.x2, target.y2),
+            { stroke: bullet.targetStroke, lineWidth: bullet.targetLineWidth }
+          );
+        });
+        axis && drawAxis(painter, axis, bullet);
+        title && painter.text(title.text, title.x, title.y, {
+          fill: bullet.titleColor,
+          font: bullet.titleFont,
+          textAlign: title.anchor === "end" ? "right" : "center",
+          textBaseline: title.anchor === "end" ? "middle" : "alphabetic"
+        });
+        const datum = lastValues == null ? void 0 : lastValues.get(d.id);
+        const text = datum && (isNumber(datum.value) || datum.value) ? getLabelText($$, datum) : null;
+        if (text) {
+          const centered = config.data_labels.centered;
+          const anchor = centered ? label.center : label;
+          const isRotated = config.bullet_rotated;
+          ctx.font = style.label.font;
+          ctx.textAlign = centered || isRotated ? "center" : "left";
+          ctx.textBaseline = centered || !isRotated ? "middle" : "alphabetic";
+          renderer.drawDataLabel(
+            $$,
+            datum,
+            text,
+            anchor.x + getLabelPosition($$, datum, "x", texts),
+            anchor.y + getLabelPosition($$, datum, "y", texts)
+          );
+        }
+      });
+    }
+  },
+  /**
+   * Add hit items of each visible bullet row: the measure and the target marker.
+   * Range bands are intentionally not hit targets, same as SVG.
+   * @param {HitDetector} detector Hit detector
+   * @private
+   */
+  hits(detector) {
+    const $$ = this;
+    const layout = $$.getBulletLayout();
+    const margin = 4;
+    layout.rows.forEach((d) => {
+      if (!$$.isTargetToShow(d.id)) {
+        return;
+      }
+      const { area, offset, isDot, measure, targets } = $$.getBulletRowGeometry(d, layout);
+      const left = area.left + offset.x;
+      const top = area.top + offset.y;
+      const rect = isDot ? {
+        x: measure.cx - measure.r,
+        y: measure.cy - measure.r,
+        w: measure.r * 2,
+        h: measure.r * 2
+      } : { x: measure.x, y: measure.y, w: measure.width, h: measure.height };
+      detector.addBar({ x: left + rect.x, y: top + rect.y, w: rect.w, h: rect.h, data: d });
+      targets.forEach((target) => {
+        detector.addBar({
+          x: left + Math.min(target.x1, target.x2) - margin,
+          y: top + Math.min(target.y1, target.y2) - margin,
+          w: Math.abs(target.x2 - target.x1) + margin * 2,
+          h: Math.abs(target.y2 - target.y1) + margin * 2,
+          data: d
+        });
+      });
+    });
+  }
+});
+
+;// ./src/canvas/flow.ts
+
+const CANVAS_FLOW_ANIMATION_MAX_VALUES = 1e5;
+function getCanvasAnimationTime() {
+  var _a, _b, _c;
+  return (_c = (_b = (_a = win.performance) == null ? void 0 : _a.now) == null ? void 0 : _b.call(_a)) != null ? _c : Date.now();
+}
+function isCanvasFlowDomain(domain, isLog = false) {
+  return Array.isArray(domain) && domain.length >= 2 && domain.every((v) => Number.isFinite(+v) && (!isLog || +v > 0));
+}
+function interpolateCanvasFlowDomain(start, end, ratio, isLog = false) {
+  return start.slice(0, 2).map((value, index) => {
+    const next = isLog ? Math.exp(Math.log(+value) + (Math.log(+end[index]) - Math.log(+value)) * ratio) : +value + (+end[index] - +value) * ratio;
+    return value instanceof Date || end[index] instanceof Date ? new Date(next) : next;
+  });
+}
+function getCanvasFlowValueCount($$) {
+  return $$.data.targets.reduce((sum, target) => sum + target.values.length, 0);
+}
+function syncCanvasFlowYDomains($$) {
+  const { scale } = $$;
+  const targetsToShow = $$.filterTargetsToShow($$.data.targets);
+  ["y", "y2"].forEach((key) => {
+    var _a;
+    (_a = scale[key]) == null ? void 0 : _a.domain($$.getYDomain(targetsToShow, key));
+  });
+  $$.withSubchartTypeContext(() => {
+    var _a, _b;
+    (_a = scale.subY) == null ? void 0 : _a.domain($$.getYDomain(targetsToShow, "y"));
+    (_b = scale.subY2) == null ? void 0 : _b.domain($$.getYDomain(targetsToShow, "y2"));
+  });
+}
+/* harmony default export */ var flow = ({
+  /**
+   * Show the focus and tooltip of the data the flow moved under the pointer.
+   * @private
+   */
+  updateCanvasFlowFocus() {
+    var _a;
+    const $$ = this;
+    const { state } = $$;
+    state.canvasFocusKey = null;
+    ((_a = $$.$el.tooltip) == null ? void 0 : _a.style("display")) === "block" && state.event && $$.onCanvasMouseMove(state.event);
+  },
+  /**
+   * Finish a pending canvas flow animation before accepting another flow mutation.
+   * @private
+   */
+  flushCanvasFlow() {
+    var _a, _b;
+    const { state } = this;
+    if (!state.canvasFlowFinish) {
+      return;
+    }
+    state.canvasFlowFrame !== null && ((_b = (_a = win).cancelAnimationFrame) == null ? void 0 : _b.call(_a, state.canvasFlowFrame));
+    state.canvasFlowFrame = null;
+    state.canvasFlowFinish();
+  },
+  /**
+   * Animate canvas flow by interpolating the x domain, then commit the final data window.
+   * @param {object} flow Flow metadata
+   * @returns {boolean} Whether animation was started
+   * @private
+   */
+  animateCanvasFlow(flow) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+    const $$ = this;
+    const { axis, data, org, scale, state } = $$;
+    const { done = () => {
+    }, duration, length, orgDataCount } = flow;
+    const requestFrame = (_a = win.requestAnimationFrame) == null ? void 0 : _a.bind(win);
+    const isLog = !!((_b = axis.isLog) == null ? void 0 : _b.call(axis, "x"));
+    if (!requestFrame || !duration || !length || !orgDataCount || getCanvasFlowValueCount($$) > CANVAS_FLOW_ANIMATION_MAX_VALUES) {
+      return false;
+    }
+    const startDomain = scale.x.domain().slice(0, 2);
+    const startOrgDomain = (_d = (_c = org.xDomain) == null ? void 0 : _c.slice) == null ? void 0 : _d.call(_c);
+    const startSubXDomain = (_h = (_f = (_e = scale.subX) == null ? void 0 : _e.domain) == null ? void 0 : (_g = _f.call(_e)).slice) == null ? void 0 : _h.call(_g);
+    const focusData = state.canvasFocusKey ? state.canvasFocusData : null;
+    if (!isCanvasFlowDomain(startDomain, isLog)) {
+      return false;
+    }
+    const removed = data.targets.map((target) => target.values.splice(0, length));
+    $$.updateXDomain($$.filterTargetsToShow(data.targets), true, true);
+    const endDomain = scale.x.domain().slice(0, 2);
+    const endOrgDomain = (_j = (_i = org.xDomain) == null ? void 0 : _i.slice) == null ? void 0 : _j.call(_i);
+    data.targets.forEach((target, index) => {
+      target.values.unshift(...removed[index]);
+    });
+    if (!isCanvasFlowDomain(endDomain, isLog)) {
+      startOrgDomain && (org.xDomain = startOrgDomain);
+      scale.x.domain(startDomain);
+      startSubXDomain && scale.subX.domain(startSubXDomain);
+      axis.x.scale(scale.x);
+      return false;
+    }
+    syncCanvasFlowYDomains($$);
+    let finished = false;
+    const started = getCanvasAnimationTime();
+    const finish = () => {
+      var _a2, _b2;
+      if (finished) {
+        return;
+      }
+      finished = true;
+      data.targets.forEach((target) => {
+        target.values.splice(0, length);
+      });
+      endOrgDomain && (org.xDomain = endOrgDomain);
+      scale.x.domain(endDomain);
+      (_b2 = (_a2 = scale.subX) == null ? void 0 : _a2.domain) == null ? void 0 : _b2.call(_a2, endOrgDomain != null ? endOrgDomain : endDomain);
+      axis.x.scale(scale.x);
+      state.dirty.data = true;
+      state._eventRectFingerprint = null;
+      state.canvasShape = null;
+      state._cachedDrawShape = null;
+      $$.redraw({
+        withLegend: true,
+        withTransition: false,
+        withTrimXDomain: false,
+        withUpdateOrgXDomain: true,
+        withUpdateXAxis: true,
+        withUpdateXDomain: true
+      });
+      $$.updateTypesElements();
+      state.canvasFlowFrame = null;
+      state.canvasFlowFinish = null;
+      state.flowing = false;
+      $$.updateCanvasFlowFocus();
+      done.call($$.api);
+    };
+    const render = (timestamp) => {
+      const ratio = Math.min(1, Math.max(0, (timestamp - started) / duration));
+      const domain = interpolateCanvasFlowDomain(startDomain, endDomain, ratio, isLog);
+      scale.x.domain(domain);
+      axis.x.scale(scale.x);
+      state.canvasShape = null;
+      state._cachedDrawShape = null;
+      state._canvasVisibleRangeCache = null;
+      state._canvasXTickValuesCache = null;
+      $$.renderCanvasFrame(void 0, focusData, false);
+      if (ratio < 1) {
+        state.canvasFlowFrame = requestFrame(render);
+      } else {
+        finish();
+      }
+    };
+    startOrgDomain && (org.xDomain = startOrgDomain);
+    scale.x.domain(startDomain);
+    startSubXDomain && scale.subX.domain(startSubXDomain);
+    axis.x.scale(scale.x);
+    state.flowing = true;
+    state.cancelClick = true;
+    state.canvasFlowFinish = finish;
+    state.canvasFlowFrame = requestFrame(render);
+    return true;
+  }
+});
+
+// EXTERNAL MODULE: external {"commonjs":"d3-scale","commonjs2":"d3-scale","amd":"d3-scale","root":"d3"}
+var external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_ = __webpack_require__(3);
+;// ./src/ChartInternal/internals/scale.ts
+
+
+function getScale(type = "linear", min, max) {
+  const scale = {
+    linear: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear,
+    log: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleSymlog,
+    _log: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLog,
+    time: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleTime,
+    utc: external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleUtc
+  }[type]();
+  scale.type = type;
+  /_?log/.test(type) && scale.clamp(true);
+  return scale.range([min != null ? min : 0, max != null ? max : 1]);
+}
+/* harmony default export */ var scale = ({
+  /**
+   * Get x Axis scale function
+   * @param {number} min Min range value
+   * @param {number} max Max range value
+   * @param {Array} domain Domain value
+   * @param {function} offset The offset getter to be sum
+   * @returns {function} scale
+   * @private
+   */
+  getXScale(min, max, domain, offset) {
+    const $$ = this;
+    const scale = $$.state.loading !== "append" && $$.scale.zoom || getScale($$.axis.getAxisType("x"), min, max);
+    return $$.getCustomizedXScale(
+      domain ? scale.domain(domain) : scale,
+      offset
+    );
+  },
+  /**
+   * Get y Axis scale function
+   * @param {string} id Axis id: 'y' or 'y2'
+   * @param {number} min Min value
+   * @param {number} max Max value
+   * @param {Array} domain Domain value
+   * @param {object} [existing] Existing scale function to be updated
+   * @returns {function} Scale function
+   * @private
+   */
+  getYScale(id, min, max, domain, existing) {
+    const $$ = this;
+    const type = $$.axis.getAxisType(id);
+    if (existing && existing.type === type) {
+      existing.range([min, max]);
+      domain && existing.domain(domain);
+      return existing;
+    }
+    const scale = getScale(type, min, max);
+    domain && scale.domain(domain);
+    return scale;
+  },
+  /**
+   * Get y Axis scale
+   * @param {string} id Axis id
+   * @param {boolean} isSub Weather is sub Axis
+   * @returns {function} Scale function
+   * @private
+   */
+  getYScaleById(id, isSub = false) {
+    var _a;
+    const isY2 = ((_a = this.axis) == null ? void 0 : _a.getId(id)) === "y2";
+    const key = isSub ? isY2 ? "subY2" : "subY" : isY2 ? "y2" : "y";
+    return this.scale[key];
+  },
+  /**
+   * Get customized x axis scale
+   * @param {d3.scaleLinear|d3.scaleTime} scaleValue Scale function
+   * @param {function} offsetValue Offset getter to be sum
+   * @returns {function} Scale function
+   * @private
+   */
+  getCustomizedXScale(scaleValue, offsetValue) {
+    const $$ = this;
+    const offset = () => {
+      const value = offsetValue ? offsetValue() : $$.axis.x.tickOffset();
+      return value || ($$.axis.isCategorized() ? (scaleValue(1) - scaleValue(0)) / 2 : 0);
+    };
+    const isInverted = $$.config.axis_x_inverted;
+    const scale = function(d) {
+      return scaleValue(d) + offset();
+    };
+    for (const key in scaleValue) {
+      scale[key] = scaleValue[key];
+    }
+    scale.orgDomain = () => scaleValue.domain();
+    scale.orgScale = () => scaleValue;
+    if ($$.axis.isCategorized()) {
+      scale.domain = function(domainValue) {
+        let domain = domainValue;
+        if (!arguments.length) {
+          domain = this.orgDomain();
+          return isInverted ? [domain[0] + 1, domain[1]] : [domain[0], domain[1] + 1];
+        }
+        scaleValue.domain(domain);
+        return scale;
+      };
+    }
+    return scale;
+  },
+  /**
+   * Update scale
+   * @param {boolean} isInit Param is given at the init rendering
+   * @param {boolean} updateXDomain If update x domain
+   * @private
+   */
+  updateScales(isInit, updateXDomain = true) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i;
+    const $$ = this;
+    const {
+      axis,
+      config,
+      format,
+      org,
+      scale,
+      state: { current, width, height, width2, height2, hasAxis, hasTreemap }
+    } = $$;
+    if (hasAxis) {
+      const isRotated = config.axis_rotated;
+      const resettedPadding = $$.getResettedPadding(1);
+      const min = {
+        x: isRotated ? resettedPadding : 0,
+        y: isRotated ? 0 : height,
+        subX: isRotated ? 1 : 0,
+        subY: isRotated ? 0 : height2
+      };
+      const max = {
+        x: isRotated ? height : width,
+        y: isRotated ? width : resettedPadding,
+        subX: isRotated ? height : width,
+        subY: isRotated ? width2 : 1
+      };
+      const xDomain = updateXDomain ? (_a = scale.x) == null ? void 0 : _a.orgDomain() : scale.zoom ? void 0 : (_c = (_b = scale.x) == null ? void 0 : _b.domain) == null ? void 0 : _c.call(_b);
+      const xSubDomain = updateXDomain ? org.xDomain : scale.zoom ? void 0 : (_e = (_d = scale.subX) == null ? void 0 : _d.domain) == null ? void 0 : _e.call(_d);
+      scale.x = $$.getXScale(min.x, max.x, xDomain, () => axis.x.tickOffset());
+      scale.subX = $$.getXScale(min.x, max.x, xSubDomain, (d) => {
+        var _a2;
+        return d % 1 ? 0 : ((_a2 = axis.subX) != null ? _a2 : axis.x).tickOffset();
+      });
+      format.xAxisTick = axis.getXAxisTickFormat();
+      format.subXAxisTick = axis.getXAxisTickFormat(true);
+      axis.setAxis("x", scale.x, config.axis_x_tick_outer, isInit);
+      if (config.subchart_show) {
+        axis.setAxis(
+          "subX",
+          scale.subX,
+          (_f = config.subchart_axis_x_tick_outer) != null ? _f : config.axis_x_tick_outer,
+          isInit
+        );
+      }
+      scale.y = $$.getYScale(
+        "y",
+        min.y,
+        max.y,
+        scale.y ? scale.y.domain() : config.axis_y_default,
+        scale.y
+      );
+      scale.subY = $$.getYScale(
+        "y",
+        min.subY,
+        max.subY,
+        scale.subY ? scale.subY.domain() : config.axis_y_default,
+        scale.subY
+      );
+      axis.setAxis("y", scale.y, config.axis_y_tick_outer, isInit);
+      config.subchart_show && config.subchart_axis_y_show && axis.setAxis(
+        "subY",
+        scale.subY,
+        (_g = config.subchart_axis_y_tick_outer) != null ? _g : config.axis_y_tick_outer,
+        isInit
+      );
+      if (config.axis_y2_show || config.subchart_axis_y2_show) {
+        scale.y2 = $$.getYScale(
+          "y2",
+          min.y,
+          max.y,
+          scale.y2 ? scale.y2.domain() : config.axis_y2_default,
+          scale.y2
+        );
+        scale.subY2 = $$.getYScale(
+          "y2",
+          min.subY,
+          max.subY,
+          scale.subY2 ? scale.subY2.domain() : config.axis_y2_default,
+          scale.subY2
+        );
+        axis.setAxis("y2", scale.y2, config.axis_y2_tick_outer, isInit);
+        config.subchart_show && config.subchart_axis_y2_show && axis.setAxis(
+          "subY2",
+          scale.subY2,
+          (_h = config.subchart_axis_y2_tick_outer) != null ? _h : config.axis_y2_tick_outer,
+          isInit
+        );
+      }
+    } else if (hasTreemap) {
+      const padding = $$.getCurrentPadding();
+      scale.x = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().rangeRound([padding.left, current.width - padding.right]);
+      scale.y = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().rangeRound([padding.top, current.height - padding.bottom]);
+    } else {
+      (_i = $$.updateArc) == null ? void 0 : _i.call($$);
+    }
+  },
+  /**
+   * Get the zoom or unzoomed scaled value
+   * @param {Date|number|object} d Data value
+   * @returns {number|null}
+   * @private
+   */
+  xx(d) {
+    const $$ = this;
+    const { config, scale: { x, zoom } } = $$;
+    const fn = config.zoom_enabled && zoom ? zoom : x;
+    return d ? fn(isValue(d.x) ? d.x : d) : null;
+  },
+  xv(d) {
+    const $$ = this;
+    const { axis, config, scale: { x, zoom } } = $$;
+    const fn = config.zoom_enabled && zoom ? zoom : x;
+    let value = $$.getBaseValue(d);
+    if (axis.isTimeSeries()) {
+      value = parseDate.call($$, value);
+    } else if (axis.isCategorized() && isString(value)) {
+      value = config.axis_x_categories.indexOf(value);
+    }
+    return fn(value);
+  },
+  yv(d) {
+    const $$ = this;
+    const { scale: { y, y2 } } = $$;
+    const yScale = d.axis && d.axis === "y2" ? y2 : y;
+    return yScale($$.getBaseValue(d));
+  },
+  subxx(d) {
+    return d ? this.scale.subX(d.x) : null;
+  }
+});
+
+;// ./src/canvas/axisTicks.ts
+
+
+
+
+function getAxisTickOption(config, id, key, prefix = `axis_${id}`) {
+  const value = config[`${prefix}_tick_${key}`];
+  return value !== void 0 ? value : config[`axis_${id}_tick_${key}`];
+}
+function getOptionTickValues(values, api) {
+  const resolved = typeof values === "function" ? values.call(api) : values;
+  return (resolved == null ? void 0 : resolved.length) ? resolved : void 0;
+}
+function normalizeAxisValue($$, value, id) {
+  var _a, _b, _c, _d, _e, _f;
+  if ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a, id)) {
+    return value instanceof Date ? value : parseDate.call($$, value);
+  }
+  if (id === "x" && ((_d = (_c = $$.axis) == null ? void 0 : _c.isCategorized) == null ? void 0 : _d.call(_c)) && typeof value === "string") {
+    const index = $$.config.axis_x_categories.indexOf(value);
+    return index >= 0 ? index : value;
+  }
+  if (((_f = (_e = $$.axis) == null ? void 0 : _e.isLog) == null ? void 0 : _f.call(_e, id)) && value !== null && value !== void 0) {
+    return +value;
+  }
+  return value;
+}
+function normalizeXValue($$, value) {
+  return normalizeAxisValue($$, value, "x");
+}
+function normalizeYValue($$, value, id = "y") {
+  return normalizeAxisValue($$, value, id);
+}
+function normalizeYTickValues($$, values, id = "y") {
+  return values.map((value) => normalizeYValue($$, value, id));
+}
+function normalizeXTickValues($$, values) {
+  return values.map((value) => normalizeXValue($$, value)).filter((value) => {
+    var _a, _b;
+    return !(typeof value === "string" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)));
+  });
+}
+function getScaleTicks(scale, count) {
+  const tickCount = typeof count === "function" ? count() : count;
+  return scale.ticks ? scale.ticks(tickCount) : scale.domain();
+}
+function getLogScaleTicks(scale, count) {
+  const [start, end] = scale.domain();
+  const numericStart = +start;
+  const numericEnd = +end;
+  if (count || !Number.isFinite(numericStart) || !Number.isFinite(numericEnd) || numericEnd <= 0) {
+    return getScaleTicks(scale, count);
+  }
+  const logScale = getScale("_log").domain([numericStart > 0 ? numericStart : 1, numericEnd]).range(scale.range());
+  let ticks = logScale.ticks();
+  for (let cnt = numericEnd.toFixed().length; ticks.length > 15; cnt--) {
+    ticks = logScale.ticks(cnt);
+  }
+  if (ticks.length) {
+    ticks.splice(0, 1, start);
+    ticks.splice(ticks.length - 1, 1, end);
+  }
+  return ticks;
+}
+function isSameTickValue(a, b) {
+  const av = +a;
+  const bv = +b;
+  return Number.isFinite(av) && Number.isFinite(bv) ? Math.abs(av - bv) < 1e-6 : a === b;
+}
+function includeDomainEndpoints(ticks, domain) {
+  const [start, end] = domain;
+  const values = ticks.slice();
+  if (start !== void 0 && !values.some((value) => isSameTickValue(value, start))) {
+    values.unshift(start);
+  }
+  if (end !== void 0 && !values.some((value) => isSameTickValue(value, end))) {
+    values.push(end);
+  }
+  return values;
+}
+function toComparableValue($$, value) {
+  const normalized = normalizeXValue($$, value);
+  return getCanvasComparableValue(normalized);
+}
+function hasActiveXZoom($$) {
+  var _a, _b, _c, _d, _e, _f, _g, _h;
+  const { scale } = $$;
+  const zoomDomain = (_b = (_a = scale.zoom) == null ? void 0 : _a.domain) == null ? void 0 : _b.call(_a);
+  const xDomain = ((_d = (_c = scale.subX) == null ? void 0 : _c.domain) == null ? void 0 : _d.call(_c)) || ((_f = (_e = scale.x) == null ? void 0 : _e.orgDomain) == null ? void 0 : _f.call(_e)) || ((_h = (_g = scale.x) == null ? void 0 : _g.domain) == null ? void 0 : _h.call(_g));
+  if (!(zoomDomain == null ? void 0 : zoomDomain.length) || !(xDomain == null ? void 0 : xDomain.length)) {
+    return false;
+  }
+  return !isSameTickValue(zoomDomain[0], xDomain[0]) || !isSameTickValue(zoomDomain[1], xDomain[1]);
+}
+function getXScale($$) {
+  return hasActiveXZoom($$) ? $$.scale.zoom : $$.scale.x;
+}
+function isInCurrentXDomain($$, value, tolerance = 0) {
+  var _a, _b;
+  const domain = (_b = (_a = getXScale($$)).domain) == null ? void 0 : _b.call(_a);
+  if (!(domain == null ? void 0 : domain.length)) {
+    return true;
+  }
+  const target = toComparableValue($$, value);
+  const min = +domain[0];
+  const max = +domain[1];
+  if (target === null || !Number.isFinite(min) || !Number.isFinite(max)) {
+    return true;
+  }
+  return target >= Math.min(min, max) - tolerance && target <= Math.max(min, max) + tolerance;
+}
+function getHalfNeighborDistance(comparableValues, index) {
+  const distances = [
+    index > 0 ? Math.abs(comparableValues[index] - comparableValues[index - 1]) : Infinity,
+    index < comparableValues.length - 1 ? Math.abs(comparableValues[index + 1] - comparableValues[index]) : Infinity
+  ].filter(Number.isFinite);
+  const distance = Math.min(...distances);
+  return Number.isFinite(distance) ? distance / 2 : 0;
+}
+function lowerBoundNumbers(values, target) {
+  let low = 0;
+  let high = values.length;
+  while (low < high) {
+    const mid = low + high >> 1;
+    if (values[mid] < target) {
+      low = mid + 1;
+    } else {
+      high = mid;
+    }
+  }
+  return low;
+}
+function upperBoundNumbers(values, target) {
+  let low = 0;
+  let high = values.length;
+  while (low < high) {
+    const mid = low + high >> 1;
+    if (values[mid] <= target) {
+      low = mid + 1;
+    } else {
+      high = mid;
+    }
+  }
+  return low;
+}
+function getCachedXDataTicks($$, targets) {
+  var _a;
+  const { axis, state } = $$;
+  const key = [
+    state.dataGeneration,
+    ((_a = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _a.call(axis)) ? 1 : 0,
+    targets.map((target) => `${target.id}:${target.values.length}`).join(",")
+  ].join("|");
+  const cached = state._canvasXDataTickCache;
+  if ((cached == null ? void 0 : cached.key) === key) {
+    return cached;
+  }
+  const values = $$.mapTargetsToUniqueXs(targets);
+  const entry = {
+    key,
+    values,
+    comparable: values.map((value) => {
+      var _a2;
+      return (_a2 = toComparableValue($$, value)) != null ? _a2 : NaN;
+    })
+  };
+  state._canvasXDataTickCache = entry;
+  return entry;
+}
+function filterXDataTicksForZoom($$, dataTicks) {
+  const { values: ticks, comparable } = dataTicks;
+  if (!hasActiveXZoom($$)) {
+    return ticks;
+  }
+  const domain = getCanvasComparableXDomain($$);
+  if (!domain || comparable.length !== ticks.length || !Number.isFinite(comparable[0])) {
+    return ticks.filter((value) => isInCurrentXDomain($$, value));
+  }
+  const [start, end] = domain;
+  let startIndex = lowerBoundNumbers(comparable, start);
+  let endIndex = upperBoundNumbers(comparable, end);
+  const includeNearest = (edge) => {
+    const index = lowerBoundNumbers(comparable, edge);
+    let nearestIndex = -1;
+    let nearestDistance = Infinity;
+    for (const candidate of [index - 1, index]) {
+      const value = comparable[candidate];
+      const distance = Math.abs(value - edge);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = candidate;
+      }
+    }
+    if (nearestIndex > -1 && nearestIndex < comparable.length && nearestDistance <= getHalfNeighborDistance(comparable, nearestIndex) + 1e-6) {
+      startIndex = Math.min(startIndex, nearestIndex);
+      endIndex = Math.max(endIndex, nearestIndex + 1);
+    }
+  };
+  includeNearest(start);
+  includeNearest(end);
+  return ticks.slice(
+    Math.max(0, startIndex),
+    Math.min(ticks.length, endIndex)
+  );
+}
+function getTickOptionCacheKey(values, generation) {
+  if (typeof values === "function") {
+    return `fn:${generation}`;
+  }
+  return Array.isArray(values) ? values.map((value) => value instanceof Date ? +value : String(value)).join(",") : "";
+}
+function getXTickCacheKey($$, cull) {
+  var _a, _b, _c;
+  const { config, state } = $$;
+  const domain = ((_b = (_a = getXScale($$)).domain) == null ? void 0 : _b.call(_a)) || [];
+  const domainKey = domain.map((value) => value instanceof Date ? +value : String(value)).join(",");
+  const size = config.axis_rotated ? state.height : state.width;
+  return [
+    cull ? 1 : 0,
+    state.dataGeneration,
+    domainKey,
+    size,
+    config.axis_x_tick_fit ? 1 : 0,
+    config.axis_x_tick_count || "",
+    config.axis_x_tick_culling,
+    config.axis_x_tick_culling_max || "",
+    config.axis_x_tick_culling_reverse ? 1 : 0,
+    ((_c = config.axis_x_categories) == null ? void 0 : _c.length) || 0,
+    getTickOptionCacheKey(config.axis_x_tick_values, state.redrawGeneration)
+  ].join("|");
+}
+function generateTickValues($$, values, count, forTimeSeries = false) {
+  var _a;
+  return ((_a = $$.axis) == null ? void 0 : _a.generateTickValues) ? $$.axis.generateTickValues(values, count, forTimeSeries) : values;
+}
+function getStepTicks(domain, stepSize) {
+  const [start, end] = domain;
+  const ticks = [];
+  if (!stepSize || !Number.isFinite(stepSize)) {
+    return ticks;
+  }
+  for (let value = Math.round(start); value <= end; value += stepSize) {
+    ticks.push(value);
+  }
+  return ticks;
+}
+function getXTickValues($$, cull = true) {
+  var _a, _b, _c, _d, _e, _f, _g;
+  const { axis, config } = $$;
+  const targetScale = getXScale($$);
+  const targetsToShow = ((_a = $$.getTargetsToShow) == null ? void 0 : _a.call($$)) || $$.filterTargetsToShow();
+  const cache = $$.state._canvasXTickValuesCache || ($$.state._canvasXTickValuesCache = /* @__PURE__ */ new Map());
+  const cacheKey = getXTickCacheKey($$, cull);
+  const cached = cache.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+  const setCache = (ticks) => {
+    cache.set(cacheKey, ticks);
+    return ticks;
+  };
+  if (!(targetsToShow == null ? void 0 : targetsToShow.length)) {
+    return setCache([]);
+  }
+  const explicit = getOptionTickValues(config.axis_x_tick_values, $$.api);
+  if (explicit) {
+    const values = normalizeXTickValues($$, explicit);
+    return setCache(cull ? cullDataTicks($$, values) : values);
+  }
+  if (config.axis_x_tick_fit && (targetsToShow == null ? void 0 : targetsToShow.length) && $$.mapTargetsToUniqueXs) {
+    const dataTicks = getCachedXDataTicks($$, targetsToShow);
+    const values = filterXDataTicksForZoom($$, dataTicks);
+    const generated2 = generateTickValues(
+      $$,
+      values,
+      config.axis_x_tick_count,
+      (_b = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _b.call(axis)
+    );
+    return setCache(cull ? cullDataTicks($$, generated2, true) : generated2);
+  }
+  if (hasActiveXZoom($$) && !((_c = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _c.call(axis))) {
+    const domain = ((_e = (_d = $$.zoom) == null ? void 0 : _d.getDomain) == null ? void 0 : _e.call(_d)) || targetScale.domain();
+    const generated2 = includeDomainEndpoints(
+      getScaleTicks(targetScale, config.axis_x_tick_count || AXIS_DEFAULT_TICK_COUNT),
+      domain
+    );
+    return setCache(cull ? cullTicks(generated2, getXTickCullMax($$)) : generated2);
+  }
+  if (((_f = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _f.call(axis)) && ((_g = config.axis_x_categories) == null ? void 0 : _g.length)) {
+    const generated2 = config.axis_x_categories.map((_, i) => i);
+    return setCache(cull ? cullTicks(generated2, getXTickCullMax($$)) : generated2);
+  }
+  const generated = getScaleTicks(
+    targetScale,
+    config.axis_x_tick_count || AXIS_DEFAULT_TICK_COUNT
+  );
+  return setCache(cull ? cullTicks(generated, getXTickCullMax($$)) : generated);
+}
+function getSubXTickCullMax($$) {
+  const { config, state: { height2, width2 } } = $$;
+  const size = config.axis_rotated ? height2 : width2;
+  const count = getAxisTickOption(config, "x", "count", "subchart_axis_x");
+  const culling = getAxisTickOption(config, "x", "culling", "subchart_axis_x");
+  const cullingMax = getAxisTickOption(config, "x", "culling_max", "subchart_axis_x");
+  if (count) {
+    return count;
+  }
+  if (culling !== false) {
+    return Math.min(
+      cullingMax || AXIS_DEFAULT_TICK_COUNT,
+      Math.max(2, Math.floor(size / 70))
+    );
+  }
+  return void 0;
+}
+function getSubXTickValues($$, culling = true) {
+  var _a, _b, _c, _d;
+  const { axis, config, scale } = $$;
+  const targetScale = scale.subX;
+  const targetsToShow = ((_a = $$.getTargetsToShow) == null ? void 0 : _a.call($$)) || $$.filterTargetsToShow();
+  const tickCount = getAxisTickOption(config, "x", "count", "subchart_axis_x");
+  const cullMax = getSubXTickCullMax($$);
+  const cullData = (ticks, sorted = false) => culling ? cullDataTicks($$, ticks, sorted, "subchart_axis_x", cullMax) : ticks;
+  if (!targetScale || !(targetsToShow == null ? void 0 : targetsToShow.length)) {
+    return [];
+  }
+  const explicit = getOptionTickValues(
+    getAxisTickOption(config, "x", "values", "subchart_axis_x"),
+    $$.api
+  );
+  if (explicit) {
+    return cullData(normalizeXTickValues($$, explicit));
+  }
+  if (config.axis_x_tick_fit && $$.mapTargetsToUniqueXs) {
+    const generated2 = generateTickValues(
+      $$,
+      $$.mapTargetsToUniqueXs(targetsToShow),
+      tickCount,
+      (_b = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _b.call(axis)
+    );
+    return cullData(generated2, true);
+  }
+  if (((_c = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _c.call(axis)) && ((_d = config.axis_x_categories) == null ? void 0 : _d.length)) {
+    return cullData(config.axis_x_categories.map((_, i) => i), true);
+  }
+  const generated = getScaleTicks(
+    targetScale,
+    tickCount || AXIS_DEFAULT_TICK_COUNT
+  );
+  return cullData(generated, true);
+}
+function getCategoryXTickLineValues($$, targetScale = getXScale($$), outerTick = $$.config.axis_x_tick_outer) {
+  var _a, _b;
+  const scale = targetScale;
+  const domain = ((_a = scale.orgDomain) == null ? void 0 : _a.call(scale)) || ((_b = scale.domain) == null ? void 0 : _b.call(scale));
+  if (!(domain == null ? void 0 : domain.length)) {
+    return [];
+  }
+  const start = +domain[0];
+  const end = +domain[domain.length - 1];
+  if (!Number.isFinite(start) || !Number.isFinite(end)) {
+    return [];
+  }
+  const min = Math.ceil(Math.min(start, end));
+  const max = Math.floor(Math.max(start, end));
+  const values = Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i);
+  return outerTick ? values.slice(1, -1) : values;
+}
+function getXTickLinePosition($$, value, targetScale = getXScale($$)) {
+  var _a, _b, _c, _d, _e;
+  const scale = targetScale;
+  const normalized = normalizeXValue($$, value);
+  if ((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) {
+    const rawScale = (_c = scale.orgScale) == null ? void 0 : _c.call(scale);
+    if (rawScale) {
+      return rawScale(normalized);
+    }
+    const offset = ((_e = (_d = $$.axis.x) == null ? void 0 : _d.tickOffset) == null ? void 0 : _e.call(_d)) || (scale(1) - scale(0)) / 2;
+    return scale(normalized) - offset;
+  }
+  return scale(normalized);
+}
+function hasOverlappedXTickLineIntervals($$, ticks, tickLineWidth, targetScale = getXScale($$)) {
+  if (ticks.length < 2) {
+    return false;
+  }
+  const halfWidth = Math.max(1, tickLineWidth) / 2;
+  const positions = ticks.map((tick) => getXTickLinePosition($$, tick, targetScale)).filter(Number.isFinite).sort((a, b) => a - b);
+  if (positions.length < 2) {
+    return false;
+  }
+  let previousEnd = positions[0] + halfWidth;
+  for (let i = 1; i < positions.length; i++) {
+    const start = positions[i] - halfWidth;
+    const end = positions[i] + halfWidth;
+    if (start <= previousEnd + AXIS_TICK_LINE_OVERLAP_PADDING) {
+      return true;
+    }
+    previousEnd = Math.max(previousEnd, end);
+  }
+  return false;
+}
+function dedupeXTickLineValues($$, ticks, targetScale = getXScale($$)) {
+  const seen = /* @__PURE__ */ new Set();
+  return ticks.filter((tick) => {
+    const pos = getXTickLinePosition($$, tick, targetScale);
+    const key = Math.round(pos);
+    if (!Number.isFinite(pos) || seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
+}
+function getXTickLineValues($$, textTicks, tickLineWidth = 1) {
+  var _a;
+  const { axis, config } = $$;
+  if ((_a = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _a.call(axis)) {
+    const categoryLineTicks = getCategoryXTickLineValues($$);
+    return dedupeXTickLineValues($$, categoryLineTicks);
+  }
+  if (config.axis_x_tick_culling === false || config.axis_x_tick_culling_lines === false) {
+    return textTicks;
+  }
+  const lineTicks = getXTickValues($$, false);
+  return hasOverlappedXTickLineIntervals($$, lineTicks, tickLineWidth) ? textTicks : dedupeXTickLineValues($$, lineTicks);
+}
+function getSubXTickLineValues($$, textTicks, tickLineWidth = 1) {
+  var _a;
+  const { axis, config, scale } = $$;
+  const targetScale = scale.subX;
+  const culling = getAxisTickOption(config, "x", "culling", "subchart_axis_x");
+  const cullingLines = getAxisTickOption(config, "x", "culling_lines", "subchart_axis_x");
+  const outerTick = getAxisTickOption(config, "x", "outer", "subchart_axis_x");
+  if (!targetScale) {
+    return [];
+  }
+  if ((_a = axis == null ? void 0 : axis.isCategorized) == null ? void 0 : _a.call(axis)) {
+    const categoryLineTicks = getCategoryXTickLineValues($$, targetScale, outerTick);
+    return dedupeXTickLineValues($$, categoryLineTicks, targetScale);
+  }
+  if (culling === false || cullingLines === false) {
+    return textTicks;
+  }
+  const lineTicks = getSubXTickValues($$, false);
+  return hasOverlappedXTickLineIntervals($$, lineTicks, tickLineWidth, targetScale) ? textTicks : dedupeXTickLineValues($$, lineTicks, targetScale);
+}
+function getYTickValues($$, id = "y", count, culling = true, targetScale = $$.scale[id], optionPrefix = `axis_${id}`) {
+  var _a, _b, _c;
+  const { axis, config } = $$;
+  const prefix = `axis_${id}`;
+  const explicit = getOptionTickValues(
+    getAxisTickOption(config, id, "values", optionPrefix),
+    $$.api
+  );
+  const maybeCull = (ticks) => culling ? cullAxisTicks($$, id, ticks, optionPrefix) : ticks;
+  if (explicit) {
+    return maybeCull(normalizeYTickValues($$, explicit, id));
+  }
+  const stepTicks = getStepTicks(targetScale.domain(), config[`${prefix}_tick_stepSize`]);
+  if (stepTicks.length) {
+    return maybeCull(stepTicks);
+  }
+  const tickCount = count != null ? count : getAxisTickOption(config, id, "count", optionPrefix);
+  if (((_a = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _a.call(axis, id)) && config[`${prefix}_tick_time_value`]) {
+    return maybeCull(getScaleTicks(targetScale, config[`${prefix}_tick_time_value`]));
+  }
+  if ((_b = axis == null ? void 0 : axis.isLog) == null ? void 0 : _b.call(axis, id)) {
+    return maybeCull(getLogScaleTicks(targetScale, tickCount));
+  }
+  if (tickCount) {
+    const domain = targetScale.domain();
+    return maybeCull(generateTickValues(
+      $$,
+      domain,
+      domain.every((v) => v === 0) ? 1 : tickCount,
+      (_c = axis == null ? void 0 : axis.isTimeSeries) == null ? void 0 : _c.call(axis, id)
+    ));
+  }
+  return maybeCull(getScaleTicks(targetScale, AXIS_DEFAULT_TICK_COUNT));
+}
+function getAdditionalAxisScale($$, id, axisConfig) {
+  const baseScale = id === "x" ? getXScale($$) : $$.scale[id];
+  const scale = (baseScale == null ? void 0 : baseScale.copy) ? baseScale.copy() : baseScale;
+  if (axisConfig.domain && (scale == null ? void 0 : scale.domain)) {
+    scale.domain(axisConfig.domain);
+  }
+  return scale;
+}
+function getAdditionalAxisTickValues($$, id, scale, axisConfig) {
+  var _a, _b, _c;
+  const tick = axisConfig.tick || {};
+  const explicit = getOptionTickValues(tick.values, $$.api);
+  if (explicit) {
+    return id === "x" ? normalizeXTickValues($$, explicit) : normalizeYTickValues($$, explicit, id);
+  }
+  if (id !== "x" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isLog) == null ? void 0 : _b.call(_a, id))) {
+    return getLogScaleTicks(scale, tick.count);
+  }
+  return getScaleTicks(scale, (_c = tick.count) != null ? _c : AXIS_DEFAULT_TICK_COUNT);
+}
+function getAdditionalAxisTickFormat($$, axisConfig) {
+  var _a;
+  const format = (_a = axisConfig.tick) == null ? void 0 : _a.format;
+  return typeof format === "function" ? format.bind($$.api) : ((value) => value);
+}
+function cullTicks(ticks, count) {
+  const len = ticks.length - 1;
+  if (count && len > count) {
+    const last = ticks.length - 1;
+    if (count <= 1) {
+      return [ticks[0]];
+    }
+    return Array.from({ length: count }, (_, i) => ticks[Math.round(i * last / (count - 1))]);
+  }
+  return ticks;
+}
+function cullAxisTicks($$, id, ticks, optionPrefix = `axis_${id}`) {
+  const { config } = $$;
+  const culling = getAxisTickOption(config, id, "culling", optionPrefix);
+  if (!culling) {
+    return ticks;
+  }
+  const cullingMax = getAxisTickOption(config, id, "culling_max", optionPrefix) || AXIS_DEFAULT_TICK_COUNT;
+  const reverse = getAxisTickOption(config, id, "culling_reverse", optionPrefix);
+  const sortedTicks = ticks.slice().sort((a, b) => {
+    const av = +a;
+    const bv = +b;
+    const order = Number.isFinite(av) && Number.isFinite(bv) ? av - bv : String(a).localeCompare(String(b));
+    return reverse ? -order : order;
+  });
+  const tickSize = sortedTicks.length;
+  let intervalForCulling = 0;
+  for (let i = 1; i < tickSize; i++) {
+    if (tickSize / i < cullingMax) {
+      intervalForCulling = i;
+      break;
+    }
+  }
+  if (!intervalForCulling) {
+    return ticks;
+  }
+  const visible = new Set(
+    sortedTicks.filter((_, i) => i % intervalForCulling === 0)
+  );
+  return ticks.filter((tick) => visible.has(tick));
+}
+function cullDataTicks($$, ticks, sorted = false, optionPrefix = "axis_x", max) {
+  const { config } = $$;
+  const culling = getAxisTickOption(config, "x", "culling", optionPrefix);
+  if (culling === false) {
+    return ticks;
+  }
+  const cullingMax = max || getAxisTickOption(config, "x", "culling_max", optionPrefix) || AXIS_DEFAULT_TICK_COUNT;
+  const reverse = getAxisTickOption(config, "x", "culling_reverse", optionPrefix);
+  const sortedTicks = sorted ? ticks : ticks.slice().sort((a, b) => {
+    const av = +a;
+    const bv = +b;
+    if (Number.isFinite(av) && Number.isFinite(bv)) {
+      return reverse ? bv - av : av - bv;
+    }
+    return reverse ? String(b).localeCompare(String(a)) : String(a).localeCompare(String(b));
+  });
+  const tickSize = sortedTicks.length;
+  let intervalForCulling = 0;
+  for (let i = 1; i < tickSize; i++) {
+    if (tickSize / i < cullingMax) {
+      intervalForCulling = i;
+      break;
+    }
+  }
+  if (!intervalForCulling) {
+    return ticks;
+  }
+  if (sorted) {
+    return ticks.filter(
+      (_, i) => reverse ? (tickSize - 1 - i) % intervalForCulling === 0 : i % intervalForCulling === 0
+    );
+  }
+  const visible = new Set(
+    sortedTicks.filter((_, i) => i % intervalForCulling === 0)
+  );
+  return ticks.filter((tick) => visible.has(tick));
+}
+function getXTickCullMax($$) {
+  const { config, state: { height, width } } = $$;
+  const size = config.axis_rotated ? height : width;
+  if (config.axis_x_tick_count) {
+    return config.axis_x_tick_count;
+  }
+  if (config.axis_x_tick_culling !== false) {
+    return Math.min(
+      config.axis_x_tick_culling_max || AXIS_DEFAULT_TICK_COUNT,
+      Math.max(2, Math.floor(size / 70))
+    );
+  }
+  return void 0;
+}
+function getYGridTickValues($$) {
+  var _a, _b;
+  const { axis, config } = $$;
+  const generated = (_b = (_a = axis == null ? void 0 : axis.y) == null ? void 0 : _a.getGeneratedTicks) == null ? void 0 : _b.call(_a, config.grid_y_ticks);
+  if (generated == null ? void 0 : generated.length) {
+    return generated;
+  }
+  return config.grid_y_ticks ? cullTicks(getYTickValues($$, "y", void 0, false), config.grid_y_ticks) : getYTickValues($$, "y", void 0, false);
+}
+
+;// ./src/canvas/CanvasAxisRenderer.ts
+var CanvasAxisRenderer_defProp = Object.defineProperty;
+var CanvasAxisRenderer_defNormalProp = (obj, key, value) => key in obj ? CanvasAxisRenderer_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var CanvasAxisRenderer_publicField = (obj, key, value) => CanvasAxisRenderer_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
+
+
+
+const X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING = 20;
+const X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING = 15;
+function getXTickTextDirection(isRotated) {
+  return isRotated ? -1 : 1;
+}
+function getYTickTextDirection(isRotated, isY2) {
+  return isRotated ? isY2 ? -1 : 1 : isY2 ? 1 : -1;
+}
+function getHorizontalXAxisClipRect(margin, width, height) {
+  return {
+    x: margin.left - X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING,
+    y: 0,
+    w: width + X_AXIS_TICK_TEXT_HORIZONTAL_CLIP_PADDING * 2,
+    h: height
+  };
+}
+function getRotatedXAxisClipRect(margin, width, height) {
+  return {
+    x: 0,
+    y: margin.top - X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING,
+    w: width,
+    h: height + X_AXIS_TICK_TEXT_VERTICAL_CLIP_PADDING * 2
+  };
+}
+function getAxisTooltipBackgroundColor($$, id) {
+  var _a, _b;
+  const bgColor = (_b = (_a = $$.config.axis_tooltip) == null ? void 0 : _a.backgroundColor) != null ? _b : "black";
+  return typeof bgColor === "string" ? bgColor : (bgColor == null ? void 0 : bgColor[id]) || null;
+}
+function formatAxisTooltipValue($$, id, value) {
+  var _a, _b;
+  const scale = $$.scale[id];
+  if (!(scale == null ? void 0 : scale.invert)) {
+    return null;
+  }
+  const scaleValue = scale.invert(value);
+  if (scaleValue === null || scaleValue === void 0) {
+    return null;
+  }
+  if (id === "x" && ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a))) {
+    return $$.format.xAxisTick(scaleValue);
+  }
+  const numeric = Number(scaleValue);
+  return Number.isFinite(numeric) ? numeric.toFixed(2) : `${scaleValue}`;
+}
+function getAxisLabelBasePosition($$, id) {
+  const { config, state: { height, margin, width } } = $$;
+  const isRotated = config.axis_rotated;
+  const base = {
+    x: margin.left,
+    y: margin.top
+  };
+  if (id === "x") {
+    !isRotated && (base.y += height);
+  } else if (id === "y") {
+    isRotated && (base.y += height);
+  } else if (isRotated) {
+    base.y -= 1;
+  } else {
+    base.x += width;
+  }
+  return base;
+}
+function getAxisLabelCanvasPosition(base, localX, localY, isRotated) {
+  return isRotated ? {
+    x: base.x + localY,
+    y: base.y - localX
+  } : {
+    x: base.x + localX,
+    y: base.y + localY
+  };
+}
+function formatTick(format, tick) {
+  const value = format ? format(tick) : tick;
+  return value == null ? "" : String(value);
+}
+function getAxisTickFont(axisStyle, id) {
+  return axisStyle[`${id}TickFont`] || axisStyle.labelFont;
+}
+function getXTickTextLineHeight(painter, fontSize) {
+  const metrics = painter.measureText("0");
+  const fontBoxHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0);
+  const actualBoxHeight = (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
+  const svgFallbackHeight = (fontSize || 10) * (11.5 / 10);
+  return Math.max(fontSize, fontBoxHeight, actualBoxHeight, svgFallbackHeight);
+}
+function getRotatedXTickTextY(rotate) {
+  const r2 = rotate / 15;
+  return 11.5 - 2.5 * r2 * (rotate > 0 ? 1 : -1);
+}
+function getRotatedXTickTextDx(rotate) {
+  return 8 * Math.sin(Math.PI * (rotate / 180));
+}
+function resolveTextOffset(value, fontSize) {
+  if (typeof value === "number") {
+    return value;
+  }
+  if (typeof value === "string") {
+    const parsed = parseFloat(value);
+    if (!Number.isFinite(parsed)) {
+      return 0;
+    }
+    return /em$/.test(value.trim()) ? parsed * fontSize : parsed;
+  }
+  return 0;
+}
+function splitTickTextByWidth(text, width, painter) {
+  if (!width) {
+    return [text];
+  }
+  const charWidth = painter.measureText("0").width || 5.5;
+  const lines = [];
+  let start = 0;
+  while (true) {
+    let spaceIndex;
+    let splitAt = -1;
+    for (let i = 1; start + i < text.length; i++) {
+      if (text.charAt(start + i) === " ") {
+        spaceIndex = i;
+      }
+      if (width < charWidth * (i + 1)) {
+        splitAt = i;
+        break;
+      }
+    }
+    if (splitAt === -1) {
+      lines.push(text.slice(start));
+      return lines;
+    }
+    lines.push(text.slice(start, start + (spaceIndex || splitAt)));
+    start += spaceIndex ? spaceIndex + 1 : splitAt;
+  }
+}
+function getXTickTextWidth($$, ticks, isRotated, targetScale) {
+  var _a, _b;
+  const configured = $$.config.axis_x_tick_width;
+  if (configured && configured > 0) {
+    return configured;
+  }
+  if (isRotated) {
+    return 95;
+  }
+  if (((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && ticks.length > 1) {
+    const start = targetScale(normalizeXValue($$, ticks[0]));
+    const end = targetScale(normalizeXValue($$, ticks[1]));
+    return Math.max(0, Math.abs(end - start) - 12);
+  }
+  return 110;
+}
+function getXTickTextLines($$, painter, format, tick, ticks = [], isRotated = false, targetScale = getXScale($$), maxWidth) {
+  const value = format ? format(tick) : tick;
+  if (value == null) {
+    return [""];
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => String(v));
+  }
+  const text = String(value);
+  if (text.indexOf("\n") > -1) {
+    return text.split("\n");
+  }
+  return $$.config.axis_x_tick_multiline ? splitTickTextByWidth(
+    text,
+    maxWidth != null ? maxWidth : getXTickTextWidth($$, ticks, isRotated, targetScale),
+    painter
+  ) : [text];
+}
+function getXTickTextAlign($$, options) {
+  const {
+    isRotated,
+    tickCount,
+    tickIndex,
+    tickRotate,
+    tickTextDirection
+  } = options;
+  const inner = $$.config.axis_x_tick_text_inner;
+  let align = isRotated ? tickTextDirection > 0 ? "left" : "right" : tickRotate ? tickRotate > 0 ? "left" : "right" : "center";
+  if (!isRotated && tickIndex === 0 && (inner === true || (inner == null ? void 0 : inner.first))) {
+    align = "left";
+  } else if (!isRotated && tickIndex === tickCount - 1 && (inner === true || (inner == null ? void 0 : inner.last))) {
+    align = "right";
+  }
+  return align;
+}
+function getTitleTextPosition(position, width) {
+  var _a, _b;
+  if (((_a = position == null ? void 0 : position.indexOf("center")) != null ? _a : -1) > -1) {
+    return { x: width / 2, align: "center" };
+  }
+  if (((_b = position == null ? void 0 : position.indexOf("right")) != null ? _b : -1) > -1) {
+    return { x: width, align: "right" };
+  }
+  return { x: 0, align: "left" };
+}
+function isDrawable(value) {
+  return Number.isFinite(value);
+}
+function isInAxisRange(value, start, end) {
+  return isDrawable(value) && value >= Math.min(start, end) && value <= Math.max(start, end);
+}
+function getXOuterTickDirection(isRotated) {
+  return isRotated ? -1 : 1;
+}
+function getYOuterTickDirection(config, isRotated, isY2) {
+  if (isRotated) {
+    return isY2 ? config.axis_y2_inner ? 1 : -1 : config.axis_y_inner ? -1 : 1;
+  }
+  return isY2 ? config.axis_y2_inner ? -1 : 1 : config.axis_y_inner ? 1 : -1;
+}
+function getXPosition($$, value, targetScale = getXScale($$)) {
+  return targetScale(normalizeXValue($$, value));
+}
+function normalizeXRegionBoundaryValue($$, value) {
+  var _a, _b;
+  if (((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && typeof value === "string" && Number.isNaN(Number(value))) {
+    return $$.config.axis_x_categories.indexOf(value);
+  }
+  return normalizeXValue($$, value);
+}
+function hasCategoryRegionBoundaryOffset($$, value) {
+  var _a, _b;
+  return Boolean(((_b = (_a = $$.axis) == null ? void 0 : _a.isCategorized) == null ? void 0 : _b.call(_a)) && Number.isNaN(Number(value)));
+}
+function getXBoundary($$, value, fallback, key) {
+  var _a, _b;
+  if (value === void 0) {
+    return fallback;
+  }
+  let pos = getXScale($$)(normalizeXRegionBoundaryValue($$, value));
+  if (hasCategoryRegionBoundaryOffset($$, value)) {
+    const xScale = getXScale($$);
+    const tickOffset = ((_b = (_a = $$.axis.x) == null ? void 0 : _a.tickOffset) == null ? void 0 : _b.call(_a)) || (xScale(1) - xScale(0)) / 2;
+    pos += tickOffset * (key === "start" ? -1 : 1);
+  }
+  return pos;
+}
+function getYPosition($$, value, axis = "y") {
+  return $$.scale[axis || "y"](normalizeYValue($$, value, axis));
+}
+function getRegionRect($$, region) {
+  const { config, scale, state: { width, height } } = $$;
+  const axis = region.axis || "x";
+  const isRotated = config.axis_rotated;
+  if (axis === "x") {
+    const start2 = getXBoundary($$, region.start, 0, "start");
+    const end2 = getXBoundary($$, region.end, isRotated ? height : width, "end");
+    const min2 = Math.min(start2, end2);
+    const size2 = Math.abs(end2 - start2);
+    return isRotated ? { x: 0, y: min2, w: width, h: size2 } : { x: min2, y: 0, w: size2, h: height };
+  }
+  if (!scale[axis]) {
+    return null;
+  }
+  const start = region.start === void 0 ? isRotated ? 0 : height : getYPosition($$, region.start, axis);
+  const end = region.end === void 0 ? isRotated ? width : 0 : getYPosition($$, region.end, axis);
+  const min = Math.min(start, end);
+  const size = Math.abs(end - start);
+  return isRotated ? { x: min, y: 0, w: size, h: height } : { x: 0, y: min, w: width, h: size };
+}
+class CanvasAxisRenderer {
+  /**
+   * Constructor.
+   * @param {CanvasEngine} engine Canvas drawing engine
+   * @param {CanvasTheme} theme Canvas theme resolver
+   * @private
+   */
+  constructor(engine, theme) {
+    CanvasAxisRenderer_publicField(this, "engine", engine);
+    CanvasAxisRenderer_publicField(this, "theme", theme);
+    CanvasAxisRenderer_publicField(this, "painter");
+    this.painter = new CanvasPainter(engine.ctx);
+  }
+  /**
+   * Get the drawing context for the main canvas.
+   * @returns {CanvasRenderingContext2D} Canvas drawing context
+   * @private
+   */
+  get ctx() {
+    return this.painter.context;
+  }
+  /**
+   * Run axis renderer draw calls on another canvas context.
+   * @param {CanvasRenderingContext2D} ctx Canvas drawing context
+   * @param {function} draw Draw callback
+   * @private
+   */
+  withContext(ctx, draw) {
+    this.painter.withContext(ctx, draw);
+  }
+  /**
+   * Draw grid and axis layers.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  draw($$) {
+    var _a, _b, _c;
+    this.drawRegions($$);
+    (_c = (_b = (_a = $$.getCanvasFeature) == null ? void 0 : _a.call($$, "grid")) == null ? void 0 : _b.draw) == null ? void 0 : _c.call($$, this);
+    this.drawAxis($$);
+  }
+  /**
+   * Draw visible axes.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  drawAxis($$) {
+    const { config } = $$;
+    config.axis_x_show && this.drawXAxis($$);
+    config.axis_y_show && this.drawYAxis($$);
+    config.axis_y2_show && $$.scale.y2 && this.drawYAxis($$, "y2");
+    this.drawAdditionalAxes($$);
+    this.drawAxisLabels($$);
+  }
+  /**
+   * Draw chart title.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  drawTitle($$) {
+    var _a, _b;
+    const { ctx, painter, theme: { style: { title } } } = this;
+    const { config, state: { current } } = $$;
+    if (!config.title_text) {
+      return;
+    }
+    const lines = String(config.title_text).split("\n");
+    const fontSize = getFontSize(title.font);
+    const lineHeight = fontSize * 1.5;
+    const { x, align } = getTitleTextPosition(config.title_position, current.width);
+    const titleHeight = (_b = (_a = $$.getCanvasTitleHeight) == null ? void 0 : _a.call($$)) != null ? _b : fontSize;
+    const y = (config.title_padding.top || 0) + titleHeight;
+    painter.withState(() => {
+      ctx.font = title.font;
+      ctx.fillStyle = title.color;
+      ctx.textAlign = align;
+      ctx.textBaseline = "alphabetic";
+      lines.forEach((line, i) => {
+        ctx.fillText(line, x, y + (i ? fontSize + (i - 1) * lineHeight : 0));
+      });
+    });
+  }
+  /**
+   * Draw axis labels.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  drawAxisLabels($$) {
+    const { ctx, painter, theme: { style: { axis: style } } } = this;
+    const { axis, config } = $$;
+    const fontSize = getFontSize(style.labelFont);
+    const ids = ["x", "y", "y2"];
+    const labelColorById = {
+      x: style.xLabelColor,
+      y: style.yLabelColor,
+      y2: style.y2LabelColor
+    };
+    const alignMap = {
+      start: "left",
+      middle: "center",
+      end: "right"
+    };
+    if (!axis) {
+      return;
+    }
+    painter.withState(() => {
+      ctx.font = style.labelFont;
+      ctx.textBaseline = "alphabetic";
+      ids.forEach((id) => {
+        const text = axis.getLabelText(id);
+        if (!text || !config[`axis_${id}_show`] || id === "y2" && !$$.scale.y2) {
+          return;
+        }
+        const isRotatedLabel = id === "x" && config.axis_rotated || id !== "x" && !config.axis_rotated;
+        const base = getAxisLabelBasePosition($$, id);
+        const localX = axis.xForAxisLabel(id) + resolveTextOffset(axis.dxForAxisLabel(id), fontSize);
+        const localY = resolveTextOffset(axis.dyForAxisLabel(id), fontSize);
+        const { x, y } = getAxisLabelCanvasPosition(
+          base,
+          localX,
+          localY,
+          isRotatedLabel
+        );
+        const anchor = axis.textAnchorForAxisLabel(id);
+        ctx.fillStyle = labelColorById[id] || style.labelColor;
+        ctx.textAlign = alignMap[anchor] || "center";
+        painter.text(String(text), x, y, {
+          angle: isRotatedLabel ? -90 : 0
+        });
+      });
+    });
+  }
+  /**
+   * Draw configured global regions.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  drawRegions($$) {
+    const { ctx, painter, theme: { style: { region: style } } } = this;
+    const { config, state: { height, margin, width } } = $$;
+    const regions = config.regions || [];
+    if (!regions.length) {
+      return;
+    }
+    painter.clipRect({ x: margin.left, y: margin.top, w: width, h: height }, () => {
+      var _a;
+      ctx.fillStyle = style.fill;
+      ctx.font = style.labelFont;
+      ctx.textBaseline = "top";
+      for (const region of regions) {
+        const rect = getRegionRect($$, region);
+        if (!rect || !isDrawable(rect.x) || !isDrawable(rect.y) || !rect.w || !rect.h) {
+          continue;
+        }
+        const x = margin.left + rect.x;
+        const y = margin.top + rect.y;
+        const w = rect.w;
+        const h = rect.h;
+        ctx.globalAlpha = Number.isFinite(region.opacity) ? region.opacity : style.opacity;
+        painter.fillRect({ x, y, w, h });
+        if ((_a = region.label) == null ? void 0 : _a.text) {
+          const label = region.label;
+          const center = label.center || "";
+          const text = String(label.text);
+          const textWidth = painter.measureText(text).width;
+          const lineHeight = parseFloat(ctx.font) || 12;
+          let tx = x + (label.x || 0);
+          let ty = y + (label.y || 0);
+          if (center.indexOf("x") > -1) {
+            tx += (w - textWidth) / 2;
+          }
+          if (center.indexOf("y") > -1) {
+            ty += (h - lineHeight) / 2;
+          }
+          painter.text(text, tx, ty, {
+            angle: label.rotated ? -90 : 0,
+            alpha: 1,
+            fill: label.color || style.labelColor
+          });
+        }
+      }
+    });
+  }
+  /**
+   * Draw axes configured with axis.x/y/y2.axes.
+   * @param {object} $$ ChartInternal instance
+   * @private
+   */
+  drawAdditionalAxes($$) {
+    ["x", "y", "y2"].forEach((id) => {
+      const axesConfig = $$.config[`axis_${id}_axes`] || [];
+      if (!axesConfig.length || !$$.scale[id] || !$$.config[`axis_${id}_show`]) {
+        return;
+      }
+      axesConfig.forEach((axisConfig, index) => {
+        var _a;
+        const scale = getAdditionalAxisScale($$, id, axisConfig);
+        if (!scale) {
+          return;
+        }
+        const options = {
+          scale,
+          ticks: getAdditionalAxisTickValues($$, id, scale, axisConfig),
+          format: getAdditionalAxisTickFormat($$, axisConfig),
+          index: index + 1,
+          outerTick: ((_a = axisConfig.tick) == null ? void 0 : _a.outer) !== false
+        };
+        id === "x" ? this.drawXAxis($$, options) : this.drawYAxis($$, id, options);
+      });
+    });
+  }
+  /**
+   * Draw the x axis.
+   * @param {object} $$ ChartInternal instance
+   * @param {object} axisOptions Additional axis options
+   * @private
+   */
+  drawXAxis($$, axisOptions) {
+    var _a;
+    const { ctx, painter, theme: { style: { axis } } } = this;
+    const { axis: axisInstance, config, state: { current, margin, width, height } } = $$;
+    const isRotated = config.axis_rotated;
+    const axisOffset = (axisOptions == null ? void 0 : axisOptions.index) ? $$.getAxisSize("x") * axisOptions.index : 0;
+    const targetScale = (axisOptions == null ? void 0 : axisOptions.scale) || getXScale($$);
+    const x = painter.crisp(margin.left - (isRotated ? axisOffset : 0), axis.lineWidth);
+    const y = painter.crisp(
+      margin.top + height + (isRotated ? 0 : axisOffset),
+      axis.lineWidth
+    );
+    const x1 = margin.left;
+    const x2 = margin.left + width;
+    const y1 = margin.top;
+    const y2 = margin.top + height;
+    const rangeStart = isRotated ? y1 : x1;
+    const rangeEnd = isRotated ? y2 : x2;
+    const ticks = (axisOptions == null ? void 0 : axisOptions.ticks) || getXTickValues($$);
+    const lineTicks = (axisOptions == null ? void 0 : axisOptions.ticks) || getXTickLineValues($$, ticks, axis.tickWidth);
+    const format = (axisOptions == null ? void 0 : axisOptions.format) || axisInstance.getXAxisTickFormat();
+    const outerTick = axisOptions ? axisOptions.outerTick : config.axis_x_tick_outer;
+    const tickDirection = isRotated ? config.axis_x_tick_inner ? 1 : -1 : config.axis_x_tick_inner ? -1 : 1;
+    const outerTickDirection = getXOuterTickDirection(isRotated);
+    const tickTextDirection = getXTickTextDirection(isRotated);
+    const tickTextPosition = config.axis_x_tick_text_position;
+    const tickRotate = !isRotated ? ((_a = $$.getAxisTickRotate) == null ? void 0 : _a.call($$, "x")) || 0 : 0;
+    painter.clipRect(
+      isRotated ? getRotatedXAxisClipRect(margin, current.width, height) : getHorizontalXAxisClipRect(margin, width, current.height),
+      () => {
+        ctx.strokeStyle = axis.lineColor;
+        ctx.lineWidth = axis.lineWidth;
+        painter.strokePath(() => {
+          if (isRotated) {
+            painter.traceLine(x, y1, x, y2);
+          } else {
+            painter.traceLine(x1, y, x2, y);
+          }
+          if (outerTick) {
+            if (isRotated) {
+              painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
+              painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
+            } else {
+              painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
+              painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
+            }
+          }
+        });
+        ctx.font = getAxisTickFont(axis, "x");
+        ctx.fillStyle = axis.labelColor;
+        ctx.textAlign = isRotated ? tickTextDirection > 0 ? "left" : "right" : "center";
+        ctx.textBaseline = isRotated ? "middle" : tickTextDirection > 0 ? "top" : "bottom";
+        ctx.strokeStyle = axis.tickColor;
+        ctx.lineWidth = axis.tickWidth;
+        if (config.axis_x_tick_show) {
+          painter.strokePath(() => {
+            for (const tick of lineTicks) {
+              const tickPos = getXTickLinePosition($$, tick, targetScale);
+              const tx = margin.left + tickPos;
+              const ty = margin.top + tickPos;
+              const pos = isRotated ? ty : tx;
+              if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
+                continue;
+              }
+              if (isRotated) {
+                painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
+              } else {
+                painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
+              }
+            }
+          });
+        }
+        if (!axisOptions && !config.axis_x_tick_text_show) {
+          return;
+        }
+        const tickFont = getAxisTickFont(axis, "x");
+        const tickLineHeight = getXTickTextLineHeight(painter, getFontSize(tickFont));
+        const tickTextWidth = getXTickTextWidth($$, ticks, isRotated, targetScale);
+        ticks.forEach((tick, tickIndex) => {
+          this.drawXAxisTickText($$, tick, format, axis.labelColor, {
+            isRotated,
+            rangeEnd,
+            rangeStart,
+            tickCount: ticks.length,
+            tickFont,
+            tickIndex,
+            tickLineHeight,
+            tickTextDirection,
+            tickTextWidth,
+            tickRotate,
+            tickTextPosition,
+            targetScale,
+            ticks,
+            x,
+            y
+          });
+        });
+      }
+    );
+  }
+  /**
+   * Draw the focused x-axis tick text with the SVG active tick color.
+   * @param {object} $$ ChartInternal instance
+   * @param {Array} focusData Focused data rows
+   * @private
+   */
+  drawFocusedXAxisTick($$, focusData) {
+    var _a;
+    const { painter, theme: { style: { axis } } } = this;
+    const { axis: axisInstance, config, state: { current, margin, width, height } } = $$;
+    const focusX = (_a = focusData == null ? void 0 : focusData[0]) == null ? void 0 : _a.x;
+    if (focusX === void 0 || !axisInstance || !config.axis_x_show || !config.axis_x_tick_text_show || !axis.activeLabelColor || axis.activeLabelColor === axis.labelColor) {
+      return;
+    }
+    const ticks = getXTickValues($$);
+    const tickIndex = ticks.findIndex((value) => isSameTickValue(value, focusX));
+    const tick = ticks[tickIndex];
+    if (tick === void 0) {
+      return;
+    }
+    const isRotated = config.axis_rotated;
+    const x = painter.crisp(margin.left, axis.lineWidth);
+    const y = painter.crisp(margin.top + height, axis.lineWidth);
+    const rangeStart = isRotated ? margin.top : margin.left;
+    const rangeEnd = isRotated ? margin.top + height : margin.left + width;
+    const format = axisInstance.getXAxisTickFormat();
+    const tickTextDirection = getXTickTextDirection(isRotated);
+    painter.clipRect(
+      isRotated ? getRotatedXAxisClipRect(margin, current.width, height) : getHorizontalXAxisClipRect(margin, width, current.height),
+      () => {
+        var _a2;
+        this.drawXAxisTickText($$, tick, format, axis.activeLabelColor, {
+          isRotated,
+          rangeEnd,
+          rangeStart,
+          targetScale: getXScale($$),
+          tickCount: ticks.length,
+          tickIndex,
+          tickTextDirection,
+          tickRotate: !isRotated ? ((_a2 = $$.getAxisTickRotate) == null ? void 0 : _a2.call($$, "x")) || 0 : 0,
+          tickTextPosition: config.axis_x_tick_text_position,
+          ticks,
+          x,
+          y
+        });
+      }
+    );
+  }
+  /**
+   * Draw axis tooltip guide lines and scale labels on canvas overlay.
+   * @param {object} $$ ChartInternal instance
+   * @param {Array} point Canvas-local pointer coordinate
+   * @private
+   */
+  drawAxisTooltip($$, point) {
+    const { ctx, painter, theme: { style: { axis, grid } } } = this;
+    const { config, state: { margin, width, height } } = $$;
+    if (!config.axis_tooltip || !point) {
+      return;
+    }
+    const isRotated = config.axis_rotated;
+    const localX = point[0] - margin.left;
+    const localY = point[1] - margin.top;
+    const isInXRange = localX >= 0 && localX <= width;
+    const isInYRange = localY >= 0 && localY <= height;
+    if (!isInXRange && !isInYRange) {
+      return;
+    }
+    const absX = margin.left + localX;
+    const absY = margin.top + localY;
+    const fontSize = getFontSize(axis.labelFont);
+    const lineHeight = fontSize || 10;
+    const drawLabel = (id, scaleValue, x, y, textAlign) => {
+      const bg = getAxisTooltipBackgroundColor($$, id);
+      const text = bg && formatAxisTooltipValue($$, id, scaleValue);
+      if (!text) {
+        return;
+      }
+      ctx.font = axis.labelFont;
+      ctx.textAlign = textAlign;
+      ctx.textBaseline = "alphabetic";
+      const metrics = ctx.measureText(text);
+      const textWidth = metrics.width;
+      const ascent = metrics.actualBoundingBoxAscent || lineHeight * 0.8;
+      const descent = metrics.actualBoundingBoxDescent || lineHeight * 0.2;
+      const paddingX = Math.max(2, textWidth * 0.15);
+      const paddingY = Math.max(3, lineHeight * 0.25);
+      const textLeft = textAlign === "right" ? x - textWidth : textAlign === "center" ? x - textWidth / 2 : x;
+      const textTop = y - ascent;
+      ctx.fillStyle = bg;
+      ctx.fillRect(
+        textLeft - paddingX,
+        textTop - paddingY,
+        textWidth + paddingX * 2,
+        ascent + descent + paddingY * 2
+      );
+      ctx.fillStyle = "#fff";
+      ctx.fillText(text, x, y);
+    };
+    painter.withState(() => {
+      ctx.strokeStyle = grid.lineColor;
+      ctx.lineWidth = grid.lineWidth;
+      ctx.setLineDash([]);
+      painter.strokePath(() => {
+        if (isInXRange) {
+          painter.traceLine(absX, margin.top, absX, margin.top + height);
+        }
+        if (isInYRange) {
+          painter.traceLine(margin.left, absY, margin.left + width, absY);
+        }
+      });
+      ctx.setLineDash([]);
+      if (isRotated) {
+        isInYRange && config.axis_x_show && drawLabel(
+          "x",
+          localY,
+          margin.left - fontSize * 0.3,
+          absY + fontSize * 0.4,
+          "right"
+        );
+        isInXRange && config.axis_y_show && drawLabel(
+          "y",
+          localX,
+          absX - fontSize * 1.3,
+          margin.top + height + fontSize * 1.15,
+          "left"
+        );
+        isInXRange && config.axis_y2_show && $$.scale.y2 && drawLabel(
+          "y2",
+          localX,
+          absX - fontSize * 1.3,
+          margin.top - fontSize * 0.4,
+          "left"
+        );
+      } else {
+        isInXRange && config.axis_x_show && drawLabel(
+          "x",
+          localX,
+          absX - fontSize,
+          margin.top + height + fontSize * 1.15,
+          "left"
+        );
+        isInYRange && config.axis_y_show && drawLabel(
+          "y",
+          localY,
+          margin.left - fontSize * 0.4,
+          absY + fontSize * 0.3,
+          "right"
+        );
+        isInYRange && config.axis_y2_show && $$.scale.y2 && drawLabel(
+          "y2",
+          localY,
+          margin.left + width + fontSize * 0.4,
+          absY + fontSize * 0.3,
+          "left"
+        );
+      }
+    });
+  }
+  /**
+   * Draw one x-axis tick text using the same layout as SVG axis ticks.
+   * @param {object} $$ ChartInternal instance
+   * @param {number|string|Date} tick Tick value
+   * @param {function} format Tick formatter
+   * @param {string} fill Text fill color
+   * @param {object} options X-axis drawing options
+   * @private
+   */
+  drawXAxisTickText($$, tick, format, fill, options) {
+    var _a, _b;
+    const { ctx, painter, theme: { style: { axis } } } = this;
+    const { state: { margin } } = $$;
+    const {
+      isRotated,
+      rangeEnd,
+      rangeStart,
+      tickTextDirection,
+      tickRotate,
+      tickTextPosition,
+      targetScale,
+      ticks,
+      x,
+      y
+    } = options;
+    const tickPos = getXPosition($$, tick, targetScale);
+    const tx = margin.left + tickPos;
+    const ty = margin.top + tickPos;
+    const pos = isRotated ? ty : tx;
+    if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
+      return;
+    }
+    const tickFont = (_a = options.tickFont) != null ? _a : getAxisTickFont(axis, "x");
+    ctx.font = tickFont;
+    ctx.fillStyle = fill;
+    const lines = getXTickTextLines(
+      $$,
+      painter,
+      format,
+      tick,
+      ticks,
+      isRotated,
+      targetScale,
+      options.tickTextWidth
+    );
+    const lineHeight = (_b = options.tickLineHeight) != null ? _b : getXTickTextLineHeight(painter, getFontSize(tickFont));
+    let textX;
+    let textY;
+    if (isRotated) {
+      textX = x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0);
+      textY = ty + (tickTextPosition.y || 0) + 3 - (lines.length - 1) * lineHeight / 2;
+      ctx.textAlign = getXTickTextAlign($$, options);
+      ctx.textBaseline = "alphabetic";
+    } else if (tickRotate) {
+      const fontSize = getFontSize(tickFont);
+      const firstDy = tickTextPosition.y ? resolveTextOffset(tickTextPosition.y, fontSize) : 0.71 * fontSize;
+      const textDx = getRotatedXTickTextDx(tickRotate) + (tickTextPosition.x || 0);
+      const textY2 = getRotatedXTickTextY(tickRotate) + firstDy;
+      ctx.textAlign = getXTickTextAlign($$, options);
+      ctx.textBaseline = "alphabetic";
+      painter.withState((textCtx) => {
+        textCtx.translate(tx, y);
+        textCtx.rotate(tickRotate * Math.PI / 180);
+        lines.forEach((line, i) => {
+          textCtx.fillText(line, textDx, textY2 + i * lineHeight);
+        });
+      });
+      return;
+    } else {
+      textX = tx + (tickTextPosition.x || 0);
+      textY = y + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.y || 0);
+      ctx.textAlign = getXTickTextAlign($$, options);
+      ctx.textBaseline = tickTextDirection > 0 ? "top" : "bottom";
+    }
+    painter.withState((textCtx) => {
+      textCtx.translate(textX, textY);
+      tickRotate && textCtx.rotate(tickRotate * Math.PI / 180);
+      lines.forEach((line, i) => {
+        textCtx.fillText(line, 0, i * lineHeight);
+      });
+    });
+  }
+  /**
+   * Draw the y axis.
+   * @param {object} $$ ChartInternal instance
+   * @param {string} id Axis id
+   * @param {object} axisOptions Additional axis options
+   * @private
+   */
+  drawYAxis($$, id = "y", axisOptions) {
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    const { ctx, painter, theme: { style: { axis } } } = this;
+    const { config, scale, state } = $$;
+    const { margin, width, height } = state;
+    const plotMargin = (axisOptions == null ? void 0 : axisOptions.margin) || margin;
+    const plotWidth = (_a = axisOptions == null ? void 0 : axisOptions.width) != null ? _a : width;
+    const plotHeight = (_b = axisOptions == null ? void 0 : axisOptions.height) != null ? _b : height;
+    const prefix = (axisOptions == null ? void 0 : axisOptions.prefix) || `axis_${id}`;
+    const targetScale = (axisOptions == null ? void 0 : axisOptions.scale) || scale[id];
+    const isY2 = id === "y2";
+    const isRotated = config.axis_rotated;
+    const axisOffset = (axisOptions == null ? void 0 : axisOptions.index) ? $$.getAxisSize(id) * axisOptions.index : 0;
+    const x = painter.crisp(
+      plotMargin.left + (isY2 ? plotWidth + (isRotated ? 0 : axisOffset) : -axisOffset),
+      axis.lineWidth
+    );
+    const y = painter.crisp(plotMargin.top + (isRotated ? isY2 ? -axisOffset - 1 : plotHeight + axisOffset : 0), axis.lineWidth);
+    const x1 = plotMargin.left;
+    const x2 = plotMargin.left + plotWidth;
+    const y1 = plotMargin.top;
+    const y2 = plotMargin.top + plotHeight;
+    const ticks = (axisOptions == null ? void 0 : axisOptions.ticks) || getYTickValues($$, id);
+    const lineTicks = (axisOptions == null ? void 0 : axisOptions.ticks) || (config[`${prefix}_tick_culling`] && config[`${prefix}_tick_culling_lines`] !== false ? getYTickValues($$, id, void 0, false) : ticks);
+    const format = (axisOptions == null ? void 0 : axisOptions.format) || ((_e = (_d = (_c = $$.axis) == null ? void 0 : _c[id]) == null ? void 0 : _d.tickFormat) == null ? void 0 : _e.call(_d)) || ((_f = config[`${prefix}_tick_format`]) == null ? void 0 : _f.bind($$.api)) || ((v) => v);
+    const outerTick = axisOptions ? axisOptions.outerTick : config[`${prefix}_tick_outer`];
+    const tickDirection = isRotated ? isY2 ? config.axis_y2_tick_inner ? 1 : -1 : config.axis_y_tick_inner ? -1 : 1 : isY2 ? config.axis_y2_tick_inner ? -1 : 1 : config.axis_y_tick_inner ? 1 : -1;
+    const outerTickDirection = getYOuterTickDirection(config, isRotated, isY2);
+    const tickTextDirection = getYTickTextDirection(isRotated, isY2);
+    const tickTextPosition = (axisOptions == null ? void 0 : axisOptions.tickTextPosition) || config[`${prefix}_tick_text_position`] || config[`axis_${id}_tick_text_position`];
+    const tickShow = (_g = axisOptions == null ? void 0 : axisOptions.tickShow) != null ? _g : axisOptions ? true : config[`${prefix}_tick_show`];
+    const tickTextShow = (_h = axisOptions == null ? void 0 : axisOptions.tickTextShow) != null ? _h : axisOptions ? true : config[`${prefix}_tick_text_show`];
+    painter.withState(() => {
+      ctx.strokeStyle = axis.lineColor;
+      ctx.lineWidth = axis.lineWidth;
+      painter.strokePath(() => {
+        if (isRotated) {
+          painter.traceLine(x1, y, x2, y);
+        } else {
+          painter.traceLine(x, y1, x, y2);
+        }
+        if (outerTick) {
+          if (isRotated) {
+            painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
+            painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
+          } else {
+            painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
+            painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
+          }
+        }
+      });
+      const tickFont = getAxisTickFont(axis, id);
+      ctx.font = tickFont;
+      ctx.fillStyle = axis.labelColor;
+      ctx.textAlign = isRotated ? "center" : tickTextDirection > 0 ? "left" : "right";
+      ctx.textBaseline = isRotated ? tickTextDirection > 0 ? "top" : "bottom" : "middle";
+      ctx.strokeStyle = axis.tickColor;
+      ctx.lineWidth = axis.tickWidth;
+      const drawableTicks = [];
+      const drawableLineTicks = [];
+      const addDrawableTick = (tick, target) => {
+        const value = normalizeYValue($$, tick, id);
+        const tx = plotMargin.left + targetScale(value);
+        const ty = plotMargin.top + targetScale(value);
+        const pos = isRotated ? tx : ty;
+        if (!isDrawable(pos)) {
+          return;
+        }
+        target.push({ tick, tx, ty });
+      };
+      for (const tick of ticks) {
+        addDrawableTick(tick, drawableTicks);
+      }
+      for (const tick of lineTicks) {
+        addDrawableTick(tick, drawableLineTicks);
+      }
+      if (tickShow) {
+        painter.strokePath(() => {
+          for (const { tx, ty } of drawableLineTicks) {
+            if (isRotated) {
+              painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
+            } else {
+              painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
+            }
+          }
+        });
+      }
+      if (tickTextShow) {
+        for (const { tick, tx, ty } of drawableTicks) {
+          if (isRotated && tickTextDirection > 0) {
+            ctx.textBaseline = "alphabetic";
+            painter.text(
+              formatTick(format, tick),
+              tx + (tickTextPosition.x || 0),
+              y + AXIS_TICK_LENGTH * tickTextDirection + (tickTextPosition.y ? resolveTextOffset(tickTextPosition.y, getFontSize(tickFont)) : 0.71 * getFontSize(tickFont))
+            );
+          } else if (isRotated) {
+            painter.text(
+              formatTick(format, tick),
+              tx + (tickTextPosition.x || 0),
+              y + AXIS_TICK_SIZE * tickTextDirection + (tickTextPosition.y || 0)
+            );
+          } else {
+            painter.text(
+              formatTick(format, tick),
+              x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0),
+              ty + (tickTextPosition.y || 0)
+            );
+          }
+        }
+      }
+    });
+  }
+}
+
+;// ./src/canvas/grid.ts
+var grid_defProp = Object.defineProperty;
+var grid_defProps = Object.defineProperties;
+var grid_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var grid_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var grid_hasOwnProp = Object.prototype.hasOwnProperty;
+var grid_propIsEnum = Object.prototype.propertyIsEnumerable;
+var grid_defNormalProp = (obj, key, value) => key in obj ? grid_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var grid_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (grid_hasOwnProp.call(b, prop))
+      grid_defNormalProp(a, prop, b[prop]);
+  if (grid_getOwnPropSymbols)
+    for (var prop of grid_getOwnPropSymbols(b)) {
+      if (grid_propIsEnum.call(b, prop))
+        grid_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var grid_spreadProps = (a, b) => grid_defProps(a, grid_getOwnPropDescs(b));
+
+
+function getGridLineCanvasStyle(style) {
+  return style ? {
+    stroke: style.lineColor,
+    lineWidth: style.lineWidth,
+    lineDash: style.dashArray
+  } : void 0;
+}
+function getGridTextCanvasStyle(style) {
+  return style ? {
+    fill: style.labelColor,
+    font: style.labelFont
+  } : void 0;
+}
+function getLineTextPosition(position, start, end) {
+  if (position === "start") {
+    return start + 4;
+  }
+  if (position === "middle") {
+    return (start + end) / 2;
+  }
+  return end - 4;
+}
+function getRotatedLineTextPosition(position, start, end) {
+  if (position === "start") {
+    return end - 4;
+  }
+  if (position === "middle") {
+    return (start + end) / 2;
+  }
+  return start + 4;
+}
+function drawGridLines(renderer, $$) {
+  const { ctx, painter, theme: { style: { axis, grid } } } = renderer;
+  const { config, scale, state: { height, margin, width } } = $$;
+  const isRotated = config.axis_rotated;
+  const x1 = margin.left;
+  const x2 = margin.left + width;
+  const y1 = margin.top;
+  const y2 = margin.top + height;
+  if (!grid.lineColor) {
+    return;
+  }
+  painter.withState(() => {
+    ctx.strokeStyle = grid.lineColor;
+    ctx.lineWidth = grid.lineWidth;
+    ctx.font = grid.labelFont || axis.labelFont;
+    ctx.fillStyle = grid.labelColor;
+    ctx.textBaseline = "middle";
+    ctx.setLineDash([]);
+    const drawLabel = (text, x, y, rotated = false, style) => {
+      if (!text) {
+        return;
+      }
+      painter.text(text, x, y, grid_spreadProps(grid_spreadValues({}, style), {
+        angle: rotated ? -90 : 0
+      }));
+    };
+    const drawLine = (line, axisId, draw) => {
+      const style = getGridLineCanvasStyle(
+        renderer.theme.getGridLineStyle(axisId, line, "line")
+      );
+      painter.strokePath(draw, style);
+    };
+    const getTextStyle = (axisId, line) => getGridTextCanvasStyle(renderer.theme.getGridLineStyle(axisId, line, "text"));
+    const drawXLine = (line) => {
+      if (line.value === void 0 || !scale.x) {
+        return;
+      }
+      const pos = getXPosition($$, line.value);
+      if (!isDrawable(pos)) {
+        return;
+      }
+      if (isRotated) {
+        const y = margin.top + pos;
+        drawLine(line, "x", () => {
+          painter.traceLine(x1, y, x2, y);
+        });
+        ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
+        drawLabel(
+          line.text,
+          getLineTextPosition(line.position, x1, x2),
+          y - 5,
+          false,
+          getTextStyle("x", line)
+        );
+      } else {
+        const x = margin.left + pos;
+        drawLine(line, "x", () => {
+          painter.traceLine(x, y1, x, y2);
+        });
+        ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
+        drawLabel(
+          line.text,
+          x - 5,
+          getRotatedLineTextPosition(line.position, y1, y2),
+          true,
+          getTextStyle("x", line)
+        );
+      }
+    };
+    const drawYLine = (line) => {
+      const targetScale = line.axis === "y2" ? scale.y2 : scale.y;
+      const axisId = line.axis === "y2" ? "y2" : "y";
+      if (line.value === void 0 || !targetScale) {
+        return;
+      }
+      const value = normalizeYValue($$, line.value, axisId);
+      const pos = targetScale(value);
+      if (!isDrawable(pos)) {
+        return;
+      }
+      if (isRotated) {
+        const x = margin.left + pos;
+        drawLine(line, "y", () => {
+          painter.traceLine(x, y1, x, y2);
+        });
+        ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
+        drawLabel(
+          line.text,
+          x - 5,
+          getRotatedLineTextPosition(line.position, y1, y2),
+          true,
+          getTextStyle("y", line)
+        );
+      } else {
+        const y = margin.top + pos;
+        drawLine(line, "y", () => {
+          painter.traceLine(x1, y, x2, y);
+        });
+        ctx.textAlign = line.position === "start" ? "left" : line.position === "middle" ? "center" : "right";
+        drawLabel(
+          line.text,
+          getLineTextPosition(line.position, x1, x2),
+          y - 5,
+          false,
+          getTextStyle("y", line)
+        );
+      }
+    };
+    (config.grid_x_lines || []).forEach(drawXLine);
+    (config.grid_y_lines || []).forEach(drawYLine);
+  });
+}
+function drawGrid(renderer, $$) {
+  const { ctx, painter, theme: { style: { grid } } } = renderer;
+  const { config, scale, state: { height, margin, width } } = $$;
+  if (!grid.lineColor) {
+    return;
+  }
+  const isRotated = config.axis_rotated;
+  const x1 = margin.left;
+  const x2 = margin.left + width;
+  const y1 = margin.top;
+  const y2 = margin.top + height;
+  painter.withState(() => {
+    ctx.strokeStyle = grid.lineColor;
+    ctx.lineWidth = grid.lineWidth;
+    grid.dashArray.length && ctx.setLineDash(grid.dashArray);
+    if (config.grid_x_show && scale.x) {
+      painter.strokePath(() => {
+        for (const tick of getXTickValues($$)) {
+          const pos = getXPosition($$, tick);
+          if (!isDrawable(pos)) {
+            continue;
+          }
+          if (isRotated) {
+            painter.traceCrispLine(
+              x1,
+              margin.top + pos,
+              x2,
+              margin.top + pos,
+              grid.lineWidth
+            );
+          } else {
+            painter.traceCrispLine(
+              margin.left + pos,
+              y1,
+              margin.left + pos,
+              y2,
+              grid.lineWidth
+            );
+          }
+        }
+      });
+    }
+    if (config.grid_y_show && scale.y) {
+      painter.strokePath(() => {
+        for (const tick of getYGridTickValues($$)) {
+          const value = normalizeYValue($$, tick);
+          const pos = scale.y(value);
+          if (!isDrawable(pos)) {
+            continue;
+          }
+          if (isRotated) {
+            painter.traceCrispLine(
+              margin.left + pos,
+              y1,
+              margin.left + pos,
+              y2,
+              grid.lineWidth
+            );
+          } else {
+            painter.traceCrispLine(
+              x1,
+              margin.top + pos,
+              x2,
+              margin.top + pos,
+              grid.lineWidth
+            );
+          }
+        }
+      });
+    }
+    !config.grid_lines_front && drawGridLines(renderer, $$);
+  });
+}
+/* harmony default export */ var grid = ({
+  /**
+   * Draw visible grid lines.
+   * @param {CanvasAxisRenderer} renderer Canvas axis renderer
+   * @private
+   */
+  draw(renderer) {
+    drawGrid(renderer, this);
+  },
+  /**
+   * Draw configured x/y grid lines and labels.
+   * @param {CanvasAxisRenderer} renderer Canvas axis renderer
+   * @private
+   */
+  drawLines(renderer) {
+    drawGridLines(renderer, this);
+  }
+});
+
+;// ./src/canvas/heatmap.ts
+var heatmap_defProp = Object.defineProperty;
+var heatmap_defProps = Object.defineProperties;
+var heatmap_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var heatmap_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var heatmap_hasOwnProp = Object.prototype.hasOwnProperty;
+var heatmap_propIsEnum = Object.prototype.propertyIsEnumerable;
+var heatmap_defNormalProp = (obj, key, value) => key in obj ? heatmap_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var heatmap_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (heatmap_hasOwnProp.call(b, prop))
+      heatmap_defNormalProp(a, prop, b[prop]);
+  if (heatmap_getOwnPropSymbols)
+    for (var prop of heatmap_getOwnPropSymbols(b)) {
+      if (heatmap_propIsEnum.call(b, prop))
+        heatmap_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var heatmap_spreadProps = (a, b) => heatmap_defProps(a, heatmap_getOwnPropDescs(b));
+const heatmapTheme = {
+  section: "heatmap",
+  probe({ probeIn, axisFont, toColor }) {
+    const axis = probeIn("bb-chart-heatmap", "text", "bb-heatmap-axis", ["fill", "font"]);
+    const label = probeIn("bb-chart-heatmap", "text", "bb-heatmap-label", ["font"]);
+    return {
+      axisFont: axis.font || axisFont,
+      axisColor: toColor(axis.fill, "#000"),
+      labelFont: label.font || axisFont
+    };
+  },
+  selectors: {
+    ".bb-heatmap-axis": (style, { readColorValue, readFontValue }) => ({
+      axisColor: readColorValue(style, "fill"),
+      axisFont: readFontValue(style)
+    }),
+    ".bb-heatmap-label": (style, { readFontValue }) => ({
+      labelFont: readFontValue(style)
+    })
+  }
+};
+const BASELINE_DY = { middle: 0.35, top: 0.71, bottom: 0 };
+function drawText(renderer, d, style) {
+  var _a, _b;
+  const size = parseFloat((_b = (_a = /(\d+(?:\.\d+)?)px/.exec(style.font)) == null ? void 0 : _a[1]) != null ? _b : "10");
+  renderer.painter.text(d.text, d.x, d.y + BASELINE_DY[d.baseline] * size, heatmap_spreadProps(heatmap_spreadValues({}, style), {
+    textAlign: d.align,
+    textBaseline: "alphabetic"
+  }));
+}
+/* harmony default export */ var heatmap = ({
+  theme: heatmapTheme,
+  /**
+   * Draw the cells, the names and the color bar on canvas.
+   * Layout comes from the shared heatmap layout, same as SVG rendering.
+   * @param {CanvasRenderer} renderer Canvas renderer
+   * @private
+   */
+  draw(renderer) {
+    const $$ = this;
+    const { painter, theme: { style: { heatmap, shape } } } = renderer;
+    const { config } = $$;
+    const { cells, axisX, axisY, colorbar } = $$.getHeatmapLayout();
+    const radius = config.heatmap_cell_radius;
+    const borderWidth = config.heatmap_cell_border_width;
+    cells.forEach((d) => {
+      const rect = {
+        x: d.x0,
+        y: d.y0,
+        w: Math.max(0, d.x1 - d.x0),
+        h: Math.max(0, d.y1 - d.y0)
+      };
+      const alpha = $$.isHeatmapDefocused(d.id) ? shape.targetDefocusedOpacity : 1;
+      painter.fillRoundRect(rect, radius, { fill: d.color, alpha });
+      borderWidth && painter.strokeRoundRect(rect, radius, {
+        stroke: config.heatmap_cell_border_color,
+        lineWidth: borderWidth,
+        alpha
+      });
+      const text = $$.getHeatmapLabel(d);
+      text && drawText(renderer, {
+        text,
+        x: (d.x0 + d.x1) / 2,
+        y: (d.y0 + d.y1) / 2,
+        align: "center",
+        baseline: "middle"
+      }, { fill: $$.getHeatmapLabelColor(d), alpha, font: heatmap.labelFont });
+    });
+    const drawName = (d) => drawText(renderer, d, { fill: heatmap.axisColor, font: heatmap.axisFont });
+    axisX.forEach(drawName);
+    axisY.forEach(drawName);
+    if (colorbar) {
+      const { x, y, width, height, stops, horizontal } = colorbar;
+      const gradient = horizontal ? painter.context.createLinearGradient(x, 0, x + width, 0) : painter.context.createLinearGradient(0, y, 0, y + height);
+      stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
+      painter.fillRect({ x, y, w: width, h: height }, { fill: gradient });
+      colorbar.labels.forEach(drawName);
+    }
+    $$.fitHeatmapHeight();
+  },
+  /**
+   * Add the hit items of the cells that have a value.
+   * @param {HitDetector} detector Hit detector
+   * @private
+   */
+  hits(detector) {
+    const $$ = this;
+    $$.getHeatmapLayout().cells.forEach((d) => {
+      d.value !== null && detector.addBar({
+        x: d.x0,
+        y: d.y0,
+        w: Math.max(1, d.x1 - d.x0),
+        h: Math.max(1, d.y1 - d.y0),
+        data: $$.getHeatmapCellData(d)
+      });
+    });
+  }
+});
+
+;// ./src/canvas/sankey.ts
+const sankeyTheme = {
+  section: "sankey",
+  probe({ probeIn, axisFont, toColor, toNumber }) {
+    const link = probeIn("bb-chart-sankey", "path", "bb-sankey-link", ["stroke-opacity"]);
+    const label = probeIn("bb-chart-sankey", "text", "bb-sankey-label", ["fill", "font"]);
+    return {
+      linkOpacity: toNumber(link["stroke-opacity"], 0.4),
+      labelFont: label.font || axisFont,
+      labelColor: toColor(label.fill, "#000")
+    };
+  },
+  selectors: {
+    ".bb-sankey-link": (style, { readNumberValue }) => ({
+      linkOpacity: readNumberValue(style, "stroke-opacity")
+    }),
+    ".bb-sankey-label": (style, { readColorValue, readFontValue }) => ({
+      labelColor: readColorValue(style, "fill"),
+      labelFont: readFontValue(style)
+    })
+  },
+  normalize(section, { toNumber }) {
+    section.linkOpacity = toNumber(section.linkOpacity, 0.4);
+  }
+};
+/* harmony default export */ var sankey = ({
+  theme: sankeyTheme,
+  /**
+   * Draw the links, the nodes and their names on canvas.
+   * Layout comes from the shared sankey layout, same as SVG rendering.
+   * @param {CanvasRenderer} renderer Canvas renderer
+   * @private
+   */
+  draw(renderer) {
+    var _a;
+    const $$ = this;
+    const { painter, theme: { style: { sankey, shape } } } = renderer;
+    const { config } = $$;
+    const { nodes, links } = $$.getSankeyLayout();
+    const rotated = config.sankey_rotated;
+    const linkOpacity = (_a = config.sankey_link_opacity) != null ? _a : sankey.linkOpacity;
+    const borderWidth = config.sankey_node_border_width;
+    const getAlpha = (d) => $$.isSankeyDefocused(d) ? shape.targetDefocusedOpacity : 1;
+    links.forEach((link) => {
+      const [p0, p1, p2, p3] = $$.getSankeyLinkPoints(link);
+      const [start, end] = $$.getSankeyLinkColors(link);
+      let stroke = start;
+      if (start !== end) {
+        stroke = rotated ? painter.context.createLinearGradient(0, p0[1], 0, p3[1]) : painter.context.createLinearGradient(p0[0], 0, p3[0], 0);
+        stroke.addColorStop(0, start);
+        stroke.addColorStop(1, end);
+      }
+      painter.strokePath((ctx) => {
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+      }, { stroke, lineWidth: Math.max(1, link.width), alpha: linkOpacity * getAlpha(link) });
+    });
+    nodes.forEach((node) => {
+      const alpha = getAlpha(node);
+      const rect = {
+        x: node.x0,
+        y: node.y0,
+        w: Math.max(1, node.x1 - node.x0),
+        h: Math.max(1, node.y1 - node.y0)
+      };
+      painter.fillRect(rect, { fill: node.color, alpha });
+      borderWidth && painter.strokeRect(rect, {
+        stroke: config.sankey_node_border_color,
+        lineWidth: borderWidth,
+        alpha
+      });
+      const label = $$.getSankeyLabel(node);
+      (label == null ? void 0 : label.text) && painter.text(label.text, label.x, label.y, {
+        fill: sankey.labelColor,
+        alpha,
+        font: sankey.labelFont,
+        textAlign: label.align,
+        textBaseline: label.baseline
+      });
+    });
+  },
+  /**
+   * Add the hit items of the nodes, then of the links: a node wins over the links under it,
+   * and a link over the links painted before it.
+   * @param {HitDetector} detector Hit detector
+   * @private
+   */
+  hits(detector) {
+    const $$ = this;
+    const { nodes, links } = $$.getSankeyLayout();
+    nodes.forEach((node) => {
+      detector.addBar({
+        x: node.x0,
+        y: node.y0,
+        w: Math.max(1, node.x1 - node.x0),
+        h: Math.max(1, node.y1 - node.y0),
+        data: $$.getSankeyNodeData(node)
+      });
+    });
+    const rotated = $$.config.sankey_rotated;
+    links.slice().reverse().forEach((link) => {
+      const [[fs, c0], , , [ft, c1]] = $$.getSankeyLinkPoints(link, true);
+      const half = Math.max(1, link.width) / 2;
+      const c = Math.min(c0, c1) - half;
+      const box = { f: fs, c, df: ft - fs, dc: Math.max(c0, c1) + half - c };
+      detector.addBar({
+        x: rotated ? box.c : box.f,
+        y: rotated ? box.f : box.c,
+        w: rotated ? box.dc : box.df,
+        h: rotated ? box.df : box.dc,
+        data: $$.getSankeyLinkData(link),
+        hit: (x, y) => $$.isSankeyLinkHit(link, x, y)
+      });
+    });
+  }
+});
+
+// EXTERNAL MODULE: external {"commonjs":"d3-selection","commonjs2":"d3-selection","amd":"d3-selection","root":"d3"}
+var external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_ = __webpack_require__(4);
+;// ./src/canvas/classes.ts
+const $CANVAS = {
+  canvas: "bb-canvas",
+  overlay: "bb-canvas-overlay",
+  legend: "bb-canvas-legend",
+  legendBottom: "bb-canvas-legend-bottom",
+  legendInset: "bb-canvas-legend-inset",
+  legendItemInteractive: "bb-legend-item-interactive",
+  legendItemTileCircle: "bb-legend-item-tile-circle",
+  legendItemTitle: "bb-legend-item-title",
+  legendRight: "bb-canvas-legend-right"
+};
+/* harmony default export */ var classes = ($CANVAS);
+
+;// ./src/canvas/CanvasEngine.ts
+var CanvasEngine_defProp = Object.defineProperty;
+var CanvasEngine_defNormalProp = (obj, key, value) => key in obj ? CanvasEngine_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var CanvasEngine_publicField = (obj, key, value) => CanvasEngine_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
+
+class CanvasEngine {
+  constructor() {
+    CanvasEngine_publicField(this, "canvas");
+    CanvasEngine_publicField(this, "ctx");
+    CanvasEngine_publicField(this, "dpr", 1);
+    CanvasEngine_publicField(this, "frame", null);
+    CanvasEngine_publicField(this, "frameCtx", null);
+    CanvasEngine_publicField(this, "frameValid", false);
+  }
+  /**
+   * Create and attach the canvas element.
+   * @param {HTMLElement} container Chart container
+   * @param {number} w Canvas width
+   * @param {number} h Canvas height
+   * @private
+   */
+  init(container, w, h) {
+    this.canvas = browser_doc.createElement("canvas");
+    this.canvas.className = $CANVAS.canvas;
+    this.canvas.style.display = "block";
+    container.appendChild(this.canvas);
+    this.dpr = win.devicePixelRatio || 1;
+    this.ctx = this.canvas.getContext("2d");
+    this.resize(w, h);
+  }
+  /**
+   * Resize the canvas backing store and CSS box.
+   * @param {number} w Canvas width
+   * @param {number} h Canvas height
+   * @private
+   */
+  resize(w, h) {
+    const width = Math.max(0, w);
+    const height = Math.max(0, h);
+    this.dpr = win.devicePixelRatio || 1;
+    this.canvas.width = width * this.dpr;
+    this.canvas.height = height * this.dpr;
+    this.canvas.style.width = `${width}px`;
+    this.canvas.style.height = `${height}px`;
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.frame = null;
+    this.frameCtx = null;
+    this.frameValid = false;
+  }
+  /**
+   * Clear transient overlay drawings by restoring the captured frame.
+   * @private
+   */
+  clearOverlay() {
+    this.frameValid && this.restoreFrame();
+  }
+  /**
+   * Draw transient overlay content on the single visible canvas.
+   * @param {function} draw Draw callback
+   * @private
+   */
+  withOverlay(draw) {
+    const { ctx } = this;
+    const hasFrame = this.frameValid;
+    if (hasFrame) {
+      this.clearOverlay();
+    } else {
+      this.captureFrame();
+    }
+    ctx.save();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try {
+      draw(ctx);
+    } finally {
+      ctx.restore();
+    }
+  }
+  /**
+   * Prepare the context for a new frame.
+   * @param {number} w Canvas width
+   * @param {number} h Canvas height
+   * @private
+   */
+  beginFrame(w, h) {
+    const { ctx } = this;
+    this.frameValid = false;
+    ctx.save();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+  }
+  /**
+   * Restore context state after drawing a frame.
+   * @private
+   */
+  endFrame() {
+    this.ctx.restore();
+  }
+  /**
+   * Capture the rendered frame for focus overlay restoration.
+   * @private
+   */
+  captureFrame() {
+    const { canvas } = this;
+    this.frameValid = false;
+    if (canvas.width && canvas.height) {
+      let { frame, frameCtx } = this;
+      if (!frame) {
+        const newFrame = browser_doc.createElement("canvas");
+        frame = newFrame;
+        frameCtx = newFrame.getContext("2d");
+        this.frame = frame;
+        this.frameCtx = frameCtx;
+      }
+      if (!frame || !frameCtx) {
+        return;
+      }
+      frameCtx.setTransform(1, 0, 0, 1, 0, 0);
+      if (frame.width !== canvas.width || frame.height !== canvas.height) {
+        frame.width = canvas.width;
+        frame.height = canvas.height;
+      } else {
+        frameCtx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frameCtx.drawImage(canvas, 0, 0);
+      this.frameValid = true;
+    }
+  }
+  /**
+   * Restore the latest captured frame.
+   * @private
+   */
+  restoreFrame() {
+    if (!this.frameValid || !this.frame || !this.frameCtx) {
+      return;
+    }
+    const { canvas, ctx } = this;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(this.frame, 0, 0);
+    ctx.restore();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+  }
+  /**
+   * Remove canvas resources.
+   * @private
+   */
+  destroy() {
+    var _a;
+    (_a = this.canvas) == null ? void 0 : _a.remove();
+    this.frame = null;
+    this.frameCtx = null;
+    this.frameValid = false;
   }
 }
 
@@ -7081,6 +7303,11 @@ function mergeThemeSection(target, section, values) {
     target[section] = mergeObj((_a = target[section]) != null ? _a : {}, override);
   }
 }
+const themeSelectorReader = {
+  readColorValue,
+  readNumberValue,
+  readFontValue
+};
 function normalizeThemeSelectors(selector) {
   return selector.split(",").map(
     (value) => value.trim().replace(/\s*>\s*/g, " ").replace(/\s+/g, " ").replace(/^(?:svg)?\.bb\s+/, "").replace(/(^|\s)(?:g|path|rect|line|text|circle)\./g, "$1.")
@@ -7401,21 +7628,28 @@ function applySelectorStyle(target, selector, style) {
       break;
   }
 }
-function getSelectorThemeOverride(selectors) {
+function getSelectorThemeOverride(selectors, extension) {
   const override = {};
   Object.keys(selectors != null ? selectors : {}).forEach((selector) => {
     normalizeThemeSelectors(selector).forEach((normalizedSelector) => {
+      var _a;
       applySelectorStyle(override, normalizedSelector, selectors[selector]);
+      const handler = (_a = extension == null ? void 0 : extension.selectors) == null ? void 0 : _a[normalizedSelector];
+      handler && mergeThemeSection(
+        override,
+        extension.section,
+        handler(selectors[selector], themeSelectorReader)
+      );
     });
   });
   return override;
 }
-function getThemeOverride(userOverride) {
+function getThemeOverride(userOverride, extension) {
   if (!userOverride) {
     return {};
   }
   const _a = userOverride, { selectors } = _a, styleOverride = __objRest(_a, ["selectors"]);
-  return mergeObj({}, getSelectorThemeOverride(selectors), styleOverride);
+  return mergeObj({}, getSelectorThemeOverride(selectors, extension), styleOverride);
 }
 function getThemeCacheKey(container, userOverride) {
   try {
@@ -7435,16 +7669,19 @@ class CanvasTheme {
     CanvasTheme_publicField(this, "cacheKey", null);
     CanvasTheme_publicField(this, "gridLineSelectorOverrides", []);
     CanvasTheme_publicField(this, "directGridOverrideKeys", /* @__PURE__ */ new Set());
+    CanvasTheme_publicField(this, "extension");
   }
   /**
    * Read theme values from temporary SVG probes.
    * @param {HTMLElement} container Chart container
    * @param {object} userOverride Canvas theme override
+   * @param {object} extension Theme section of a type added by a module
    * @private
    */
-  load(container, userOverride) {
-    var _a, _b, _c, _d, _e;
+  load(container, userOverride, extension) {
+    var _a, _b, _c, _d, _e, _f;
     const svg = browser_doc.createElementNS(SVG_NS, "svg");
+    extension && (this.extension = extension);
     this.gridLineSelectorOverrides = getGridLineSelectorOverrides(userOverride == null ? void 0 : userOverride.selectors);
     this.directGridOverrideKeys = new Set(
       Object.keys((_a = userOverride == null ? void 0 : userOverride.grid) != null ? _a : {})
@@ -7726,7 +7963,15 @@ class CanvasTheme {
         color: toColor(title.fill, "#000")
       }
     };
-    const themeOverride = getThemeOverride(userOverride);
+    const ext = this.extension;
+    ext && (defaultStyle[ext.section] = ext.probe({
+      probeIn,
+      probeInNested,
+      axisFont: axisText.font || "10px sans-serif",
+      toColor,
+      toNumber
+    }));
+    const themeOverride = getThemeOverride(userOverride, ext);
     const style = mergeObj(defaultStyle, themeOverride);
     const userAxisOverride = userOverride == null ? void 0 : userOverride.axis;
     const hasUserAxisLabelColor = !!userAxisOverride && Object.prototype.hasOwnProperty.call(userAxisOverride, "labelColor");
@@ -7821,6 +8066,7 @@ class CanvasTheme {
       defaultStyle.subchartBrush.handleLineWidth
     );
     style.treemap.lineWidth = toNumber(style.treemap.lineWidth, defaultStyle.treemap.lineWidth);
+    (_f = ext == null ? void 0 : ext.normalize) == null ? void 0 : _f.call(ext, style[ext.section], { toNumber });
     this.style = style;
     this.cacheContainer = container;
     this.cacheKey = getThemeCacheKey(container, userOverride);
@@ -7864,7 +8110,6 @@ class CanvasTheme {
 var HitDetector_defProp = Object.defineProperty;
 var HitDetector_defNormalProp = (obj, key, value) => key in obj ? HitDetector_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var HitDetector_publicField = (obj, key, value) => HitDetector_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-
 
 
 
@@ -7942,7 +8187,7 @@ class HitDetector {
    * @private
    */
   rebuild($$, shape) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e, _f, _g, _h;
     const { current, margin, width, height } = $$.state;
     const targets = $$.filterTargetsToShow();
     this.bars = [];
@@ -7952,8 +8197,8 @@ class HitDetector {
     this.pointGrid = /* @__PURE__ */ new Map();
     this.maxPointSensitivity = HIT_DISTANCE;
     this.indexAxis = $$.config.axis_rotated ? "y" : "x";
-    this.plot = $$.state.hasTreemap ? { x: 0, y: 0, w: current.width, h: current.height } : { x: margin.left, y: margin.top, w: width, h: height };
-    this.grouped = !!$$.config.tooltip_grouped && !$$.state.hasTreemap;
+    this.plot = $$.state.customType || $$.state.hasTreemap ? { x: 0, y: 0, w: current.width, h: current.height } : { x: margin.left, y: margin.top, w: width, h: height };
+    this.grouped = !!$$.config.tooltip_grouped && !$$.state.customType && !$$.state.hasTreemap;
     this.pointBased = !($$.config.axis_x_forceAsSingle && this.grouped) && (!!((_a = $$.isMultipleX) == null ? void 0 : _a.call($$)) || targets.some(
       (target) => isCanvasScatterType($$, target) || isCanvasBubbleType($$, target)
     ));
@@ -7969,20 +8214,14 @@ class HitDetector {
         indexMap.set(key, { x, y, data });
       }
     };
-    if ($$.state.hasTreemap) {
-      const root = (_b = $$.getTreemapRoot) == null ? void 0 : _b.call($$, $$.data.targets);
-      const nodes = (root == null ? void 0 : root.children) || [];
-      for (const node of nodes) {
-        const { data } = node;
-        if (!isCanvasTreemapType($$, data)) {
-          continue;
-        }
-        const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
-        if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h)) {
-          continue;
-        }
-        this.addBar({ x, y, w, h, data });
-      }
+    if ($$.state.customType) {
+      (_d = (_c = (_b = $$.getCustomTypeParts()) == null ? void 0 : _b.canvas) == null ? void 0 : _c.hits) == null ? void 0 : _d.call($$, this);
+      this.indices = [];
+      return;
+    }
+    const exclusive = (_e = $$.getCanvasTypeParts) == null ? void 0 : _e.call($$).find((part) => part.exclusive);
+    if (exclusive) {
+      (_f = exclusive.hits) == null ? void 0 : _f.call($$, this);
       this.indices = [];
       return;
     }
@@ -8013,7 +8252,7 @@ class HitDetector {
     if (shape.indices[TYPE.CANDLESTICK] || targets.some(isCanvasCandlestickType.bind(null, $$))) {
       const isCandlestick = isCanvasCandlestickType.bind(null, $$);
       const indices = getCanvasShapeIndices($$, shape, TYPE.CANDLESTICK, isCandlestick);
-      const getPoints = (_c = $$.generateGetCandlestickPoints) == null ? void 0 : _c.call($$, indices, false);
+      const getPoints = (_g = $$.generateGetCandlestickPoints) == null ? void 0 : _g.call($$, indices, false);
       if (getPoints) {
         targets.filter(isCandlestick).filter((target) => isCanvasTargetSupported($$, target, HIT_GROUPED_TYPE_FILTERS)).forEach((target) => {
           var _a2;
@@ -8044,6 +8283,12 @@ class HitDetector {
         });
       }
     }
+    (_h = $$.getAxisTypeParts) == null ? void 0 : _h.call($$).forEach(
+      (part) => {
+        var _a2, _b2;
+        return (_b2 = (_a2 = part.canvas) == null ? void 0 : _a2.hits) == null ? void 0 : _b2.call($$, this, { shape, targets, margin, addIndex });
+      }
+    );
     const { cx, cy } = shape.pos;
     if (cx && cy) {
       targets.filter(isCanvasPointType.bind(null, $$)).filter((target) => isCanvasTargetSupported($$, target, HIT_GROUPED_TYPE_FILTERS)).forEach((target) => {
@@ -8090,7 +8335,7 @@ class HitDetector {
   hitBar(mx, my) {
     for (const item of getGridItems(this.barGrid, mx, my, BAR_CELL_SIZE)) {
       const { w = 0, h = 0 } = item;
-      if (mx >= item.x && mx <= item.x + w && my >= item.y && my <= item.y + h) {
+      if (mx >= item.x && mx <= item.x + w && my >= item.y && my <= item.y + h && (!item.hit || item.hit(mx, my))) {
         return item.data;
       }
     }
@@ -8459,7 +8704,7 @@ const $ZOOM = {
   buttonZoomReset: "bb-zoom-reset",
   zoomBrush: "bb-zoom-brush"
 };
-/* harmony default export */ var config_classes = (classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues({}, $COMMON), $ARC), $AREA), $AXIS), $BAR), $CANDLESTICK), $CIRCLE), $COLOR), $DRAG), $GAUGE), $LEGEND), $LINE), $EVENT), $FOCUS), $FUNNEL), $GRID), $LEVEL), $RADAR), $REGION), $SELECT), $SHAPE), $SUBCHART), $TEXT), $TOOLTIP), $TREEMAP), $ZOOM));
+/* harmony default export */ var config_classes = (classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues(classes_spreadValues({}, $COMMON), $ARC), $AREA), $AXIS), $BAR), $CANDLESTICK), $CIRCLE), $COLOR), $DRAG), $GAUGE), $LEGEND), $LINE), $EVENT), $FOCUS), $GRID), $LEVEL), $RADAR), $REGION), $SELECT), $SHAPE), $SUBCHART), $TEXT), $TOOLTIP), $TREEMAP), $ZOOM));
 
 ;// ./src/config/Options/common/boost.ts
 /* harmony default export */ var boost = ({
@@ -9688,15 +9933,19 @@ const $ZOOM = {
    * - area-step
    * - area-step-range
    * - bar
+   * - boxplot
    * - bubble
+   * - bullet
    * - candlestick
    * - donut
    * - funnel
    * - gauge
+   * - heatmap
    * - line
    * - pie
    * - polar
    * - radar
+   * - sankey
    * - scatter
    * - spline
    * - step
@@ -9720,15 +9969,19 @@ const $ZOOM = {
    *   areaStep,
    *   areaStepRange,
    *   bar,
+   *   boxplot,
    *   bubble,
+   *   bullet,
    *   candlestick,
    *   donut,
    *   funnel,
    *   gauge,
+   *   heatmap,
    *   line,
    *   pie,
    *   polar,
    *   radar,
+   *   sankey,
    *   scatter,
    *   spline,
    *   step,
@@ -9746,7 +9999,7 @@ const $ZOOM = {
   /**
    * Set chart type for each data.<br>
    * This setting overwrites data.type setting.
-   * - **NOTE:** `radar` and `treemap` type can't be combined with other types.
+   * - **NOTE:** `heatmap`, `radar`, `sankey` and `treemap` type can't be combined with other types.
    * @name data․types
    * @memberof Options
    * @type {object}
@@ -9769,15 +10022,19 @@ const $ZOOM = {
    *   areaStep,
    *   areaStepRange,
    *   bar,
+   *   boxplot,
    *   bubble,
+   *   bullet,
    *   candlestick,
    *   donut,
    *   funnel,
    *   gauge,
+   *   heatmap,
    *   line,
    *   pie,
    *   polar,
    *   radar,
+   *   sankey,
    *   scatter,
    *   spline,
    *   step,
@@ -10169,6 +10426,7 @@ const $ZOOM = {
    * - `d` is the data clicked and element is the element clicked.
    * - `element` is the current interacting svg element.
    * - In this callback, `this` will be the Chart object.
+   * - For radar type, clicking an axis text calls it once for each data at the axis, with the axis text as the element.
    * @name data․onclick
    * @memberof Options
    * @type {function}
@@ -10435,6 +10693,18 @@ const $ZOOM = {
    *   ],
    *   type: "candlestick"
    * }
+   *
+   * // for 'boxplot' type, data should contain:
+   * // - an array of [min, q1, median, q3, max, [outliers](optional), mean(optional)] data following the order
+   * // - or the list of the samples, when the 'boxplot.samples' option is set
+   * data: {
+   *   rows: [
+   *      ["data1", "data2"],
+   *      [[1, 3, 5, 7, 9], [2, 4, 6, 8, 10]],
+   *      [[2, 4, 6, 8, 12, [15]], [1, 3, 4, 6, 9, [], 4.5]]
+   *   ],
+   *   type: "boxplot"
+   * }
    */
   data_rows: void 0,
   /**
@@ -10503,6 +10773,39 @@ const $ZOOM = {
    *      ]
    *   ],
    *   type: "candlestick"
+   * }
+   *
+   * // for 'boxplot' type, data should contain:
+   * // - an array of [min, q1, median, q3, max, [outliers](optional), mean(optional)] data following the order
+   * // - or the list of the samples, when the 'boxplot.samples' option is set
+   * data: {
+   *   columns: [
+   *      ["data1",
+   *          [1, 3, 5, 7, 9],
+   *          [2, 4, 6, 8, 12, [15], 5.5]  // with the outliers and the mean
+   *      ]
+   *   ],
+   *   type: "boxplot"
+   * }
+   *
+   * // for 'boxplot' type with the 'boxplot.samples' option
+   * data: {
+   *   columns: [
+   *      ["data1", [3, 5, 6, 7, 7, 8, 9, 12, 30], [2, 4, 4, 5, 6, 8, 20]]
+   *   ],
+   *   type: "boxplot"
+   * }
+   *
+   * // for 'boxplot' type, the pre-computed values as an object: {min, p25, median, p75, p95, max, mean, outliers}
+   * // ('q1' and 'q3' are the aliases of 'p25' and 'p75', 'p95', 'mean' and 'outliers' are optional)
+   * data: {
+   *   columns: [
+   *      ["data1",
+   *          {min: 12, p25: 20, median: 25, p75: 31, p95: 40, max: 44},
+   *          {min: 8, p25: 14, median: 19, p75: 26, p95: 33, max: 35, mean: 20, outliers: [61]}
+   *      ]
+   *   ],
+   *   type: "boxplot"
    * }
    */
   data_columns: void 0,
@@ -10760,7 +11063,7 @@ class State {
       arcHeight: 0,
       xAxisHeight: 0,
       hasAxis: false,
-      hasFunnel: false,
+      customType: null,
       hasRadar: false,
       hasTreemap: false,
       isCanvasMode: false,
@@ -11101,23 +11404,23 @@ const MODULE_IMPORT_DOC = "https://github.com/naver/billboard.js/blob/master/MOD
 function checkModuleImport(ctx) {
   const $$ = ctx;
   const { config } = $$;
-  let type = "";
-  if (isEmpty(config.data_type || config.data_types) && !$$[TYPE_METHOD_NEEDED.LINE]) {
-    type = "line";
-  } else {
-    for (const x in TYPE_METHOD_NEEDED) {
-      const t = TYPE[x];
-      if ($$.hasType(t) && !$$[TYPE_METHOD_NEEDED[x]]) {
-        type = t;
-        break;
-      }
-    }
-  }
+  const given = (isEmpty(config.data_types) ? [config.data_type] : Object.values(config.data_types)).filter((type2) => !isEmpty(type2));
+  const type = (given.length ? given : ["line"]).find((name) => TYPE_METHOD_NEEDED[name] && !$$[TYPE_METHOD_NEEDED[name]]);
   type && logError(
     `Please, make sure if %c${camelize(type)}`,
     "module has been imported and specified correctly.",
     MODULE_IMPORT_DOC
   );
+}
+function getTypeMethod(ctx, name) {
+  if (!ctx[name]) {
+    logError(
+      `Please, make sure if the module of %c${name}`,
+      `is imported for render.mode='${ctx.config.render_mode}'. The modules of "billboard.js/canvas" draw only with render.mode='canvas'.`,
+      MODULE_IMPORT_DOC
+    );
+  }
+  return ctx[name];
 }
 function checkApiModuleImport(apiName) {
   const moduleName = API_MODULE_NEEDED[apiName];
@@ -11140,7 +11443,7 @@ function logError(head, tail, info) {
     );
     info && console.info("%c\u2139\uFE0F", "font-size:15px", info);
   }
-  throw Error(`${prefix} ${head.replace(/\%c([a-z-]+)/i, "'$1' ")} ${tail != null ? tail : ""}`);
+  throw Error(`${prefix} ${head.replace(/\%c([a-z-]+)/i, "'$1'")}${tail ? ` ${tail}` : ""}`);
 }
 
 ;// ./src/module/util/dom.ts
@@ -12574,7 +12877,7 @@ function normalizeTargetIds(targetIds) {
   },
   mapToTargetIds(ids) {
     const $$ = this;
-    return ids ? isArray(ids) ? ids.concat() : [ids] : $$.mapToIds($$.data.targets);
+    return ids || ids === "" ? normalizeTargetIds(ids).slice() : $$.mapToIds($$.data.targets);
   },
   hasTarget(targets, id) {
     const ids = this.mapToIds(targets);
@@ -12677,9 +12980,14 @@ function normalizeTargetIds(targetIds) {
       }
     }
     targets.forEach((t) => {
+      var _a, _b;
       const data = [];
+      const axisDomain = (_b = (_a = $$.getAxisTypeHooks) == null ? void 0 : _a.call($$, t)) == null ? void 0 : _b.domainValues;
       t.values.filter(({ value }) => isValue(value) || value === null).forEach((v) => {
         let { value } = v;
+        if (axisDomain) {
+          value = axisDomain($$, v);
+        }
         if (value !== null && $$.isCandlestickType(v)) {
           value = isArray(value) ? value.slice(0, 4) : [value.open, value.high, value.low, value.close];
         }
@@ -12737,7 +13045,16 @@ function normalizeTargetIds(targetIds) {
     let fn;
     if (orderAsc || orderDesc) {
       const reducer = (p, c) => p + Math.abs(c.value);
-      const sum = (v) => isNumber(v) ? v : "values" in v ? v.values.reduce(reducer, 0) : v.value;
+      const sums = /* @__PURE__ */ new WeakMap();
+      const sum = (v) => {
+        if (isNumber(v)) {
+          return v;
+        }
+        if (!sums.has(v)) {
+          sums.set(v, "values" in v ? v.values.reduce(reducer, 0) : v.value);
+        }
+        return sums.get(v);
+      };
       fn = (t1, t2) => {
         const t1Sum = sum(t1);
         const t2Sum = sum(t2);
@@ -13007,6 +13324,7 @@ function normalizeTargetIds(targetIds) {
     return $$.findClosest(candidates, pos, false);
   },
   findClosest(values, pos, useSortedIndex = true) {
+    var _a;
     const $$ = this;
     const { $el: { main } } = $$;
     const data = $$.getClosestCandidates(values, pos, useSortedIndex);
@@ -13019,8 +13337,9 @@ function normalizeTargetIds(targetIds) {
       }
       const isBar = $$.isBarType(v.id);
       const isCandle = $$.isCandlestickType(v.id);
-      if (isBar || isCandle) {
-        const selector = isBar ? `.${$BAR.chartBar}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$BAR.bar}-${v.index}` : `.${$CANDLESTICK.chartCandlestick}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$CANDLESTICK.candlestick}-${v.index} path`;
+      const axisHit = (_a = $$.getAxisTypeHooks(v.id)) == null ? void 0 : _a.hit;
+      if (isBar || isCandle || axisHit) {
+        const selector = axisHit ? axisHit($$, v) : isBar ? `.${$BAR.chartBar}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$BAR.bar}-${v.index}` : `.${$CANDLESTICK.chartCandlestick}.${$COMMON.target}${$$.getTargetSelectorSuffix(v.id)} .${$CANDLESTICK.candlestick}-${v.index} path`;
         if (!closest && $$.isWithinBar(main.select(selector).node())) {
           closest = v;
         }
@@ -13347,7 +13666,7 @@ function callDone(fn, resizeAfter = false) {
     });
   },
   unload(rawTargetIds, customDoneCb) {
-    var _a;
+    var _a, _b, _c;
     const $$ = this;
     const { state, $el, $T } = $$;
     const hasLegendDefsPoint = !!((_a = $$.hasLegendDefsPoint) == null ? void 0 : _a.call($$));
@@ -13390,7 +13709,7 @@ function callDone(fn, resizeAfter = false) {
       hasLegendDefsPoint && ((_a2 = $el.defs) == null ? void 0 : _a2.select(`#${$$.getDefsPointId(suffixId)}`).remove());
     });
     $$.data.targets = $$.data.targets.filter((t) => !unloadIds.has(t.id));
-    state.hasFunnel && $$.updateFunnel($$.data.targets);
+    (_c = (_b = $$.customTypeHooks) == null ? void 0 : _b.afterUnload) == null ? void 0 : _c.call(_b, $$);
     state.hasTreemap && $$.updateTargetsForTreemap($$.data.targets);
     $$.updateTypesElements();
     const targets = $el.svg.selectAll(targetIds.map((id) => $$.selectorTarget(id)));
@@ -13439,19 +13758,20 @@ var external_commonjs_d3_drag_commonjs2_d3_drag_amd_d3_drag_root_d3_ = __webpack
    * Handle data.onover/out callback options
    * @param {boolean} isOver Over or not
    * @param {number|object} d data object
+   * @param {Element} [element] The element hovered, when it isn't the first shape of the data
    * @private
    */
-  setOverOut(isOver, d) {
+  setOverOut(isOver, d, element) {
     const $$ = this;
-    const { config, state: { hasFunnel, hasRadar, hasTreemap }, $el: { main } } = $$;
+    const { config, state: { customType, hasRadar, hasTreemap }, $el: { main } } = $$;
     const isArcishData = isObject(d);
     if (isArcishData || d !== -1) {
       const callback = config[isOver ? "data_onover" : "data_onout"].bind($$.api);
       config.color_onover && $$.setOverColor(isOver, d, isArcishData);
       if (isArcishData) {
         const suffix = $$.getTargetSelectorSuffix(d.id);
-        const selector = hasFunnel || hasTreemap ? `${$COMMON.target + suffix} .${$SHAPE.shape}` : $ARC.arc + suffix;
-        callback(d, main.select(`.${selector}`).node());
+        const selector = customType || hasTreemap ? `${$COMMON.target + suffix} .${$SHAPE.shape}` : $ARC.arc + suffix;
+        callback(d, element != null ? element : main.select(`.${selector}`).node());
       } else if (!config.tooltip_grouped) {
         const last = $$.cache.get(KEY.setOverOut) || [];
         const shapesAtIndex = main.selectAll(`.${$SHAPE.shape}-${d}`).filter(function(d2) {
@@ -13525,20 +13845,20 @@ var external_commonjs_d3_drag_commonjs2_d3_drag_amd_d3_drag_root_d3_ = __webpack
    * @param {Array} mouse x and y coordinate value
    */
   dispatchEvent(type, index, mouse) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d;
     const $$ = this;
     const {
       config,
       state: {
         eventReceiver,
         hasAxis,
-        hasFunnel,
+        customType,
         hasRadar,
         hasTreemap
       },
-      $el: { eventRect, funnel, radar, svg, treemap }
+      $el: { eventRect, radar, svg, treemap }
     } = $$;
-    let element = (_c = (_b = (hasFunnel || hasTreemap) && eventReceiver.rect || hasRadar && radar.axes.select(`.${$AXIS.axis}-${index} text`) || (eventRect || ((_a = $$.getArcElementByIdOrIndex) == null ? void 0 : _a.call($$, index)))) == null ? void 0 : _b.node) == null ? void 0 : _c.call(_b);
+    let element = (_c = (_b = (customType || hasTreemap) && eventReceiver.rect || hasRadar && radar.axes.select(`.${$AXIS.axis}-${index} text`) || (eventRect || ((_a = $$.getArcElementByIdOrIndex) == null ? void 0 : _a.call($$, index)))) == null ? void 0 : _b.node) == null ? void 0 : _c.call(_b);
     if (element) {
       const isMultipleX = $$.isMultipleX();
       const isRotated = config.axis_rotated;
@@ -13570,8 +13890,8 @@ var external_commonjs_d3_drag_commonjs2_d3_drag_amd_d3_drag_root_d3_ = __webpack
         bubbles: hasRadar
         // radar type needs to bubble up event
       };
-      if (hasFunnel || hasTreemap) {
-        element = (funnel != null ? funnel : treemap).node();
+      if (customType || hasTreemap) {
+        element = ((_d = $$.$el[customType]) != null ? _d : treemap).node();
       }
       emulateEvent[/^(mouse|click)/.test(type) ? "mouse" : "touch"](
         element,
@@ -13602,7 +13922,7 @@ var external_commonjs_d3_drag_commonjs2_d3_drag_amd_d3_drag_root_d3_ = __webpack
   unbindAllEvents() {
     var _a;
     const $$ = this;
-    const { $el: { arcs, eventRect, legend, region, svg, treemap }, brush } = $$;
+    const { $el: { arcs, eventRect, legend, region, svg, treemap }, brush, state: { customType } } = $$;
     const list = [
       "wheel",
       "click",
@@ -13628,6 +13948,7 @@ var external_commonjs_d3_drag_commonjs2_d3_drag_amd_d3_drag_root_d3_ = __webpack
       brush == null ? void 0 : brush.getSelection(),
       arcs == null ? void 0 : arcs.selectAll("path"),
       legend == null ? void 0 : legend.selectAll("g"),
+      $$.$el[customType],
       treemap
     ].forEach((v) => v == null ? void 0 : v.on(list, null));
     (_a = $$.unbindZoomEvent) == null ? void 0 : _a.call($$);
@@ -13667,12 +13988,13 @@ const RE_SELECTOR_SUFFIX = /[\x00-\x20\x7F-\xA0\s?!@#$%^&*()_=+,.<>'":;\[\]\/|~`
    * Get class string
    * @param {string} type Shape type
    * @param {boolean} withShape Get with shape prefix
+   * @param {boolean} useId Use the id of the data as the key of the class, as the types of the group
    * @returns {string} Class string
    * @private
    */
-  getClass(type, withShape) {
+  getClass(type, withShape, useId) {
     const isPlural = /s$/.test(type);
-    const useIdKey = /^(area|arc|line|funnel|treemap)s?$/.test(type);
+    const useIdKey = useId != null ? useId : /^(area|arc|line|treemap)s?$/.test(type);
     const key = isPlural ? "id" : "index";
     return (d) => {
       const data = d.data || d;
@@ -13994,7 +14316,7 @@ function brushEmpty(ctx) {
   }
   return true;
 }
-
+;
 
 ;// ./src/ChartInternal/internals/domain.ts
 
@@ -14045,21 +14367,22 @@ function updateMinMaxFromValues(minMax, values) {
   }
 }
 function getTargetValueMinMax($$, targets) {
-  var _a, _b, _c, _d;
+  var _a, _b, _c, _d, _e, _f;
   const minMax = { min: void 0, max: void 0 };
   const hasAxis = $$.state.hasAxis;
   for (let i = 0; i < targets.length; i++) {
     const target = targets[i];
     const isCandlestick = (_a = $$.isCandlestickType) == null ? void 0 : _a.call($$, target);
     const isSubchartCandlestick = !isCandlestick && !!((_b = $$.isSubchartSourceTypeOf) == null ? void 0 : _b.call($$, target, TYPE.CANDLESTICK));
+    const axisDomain = (_d = (_c = $$.getAxisTypeHooks) == null ? void 0 : _c.call($$, target)) == null ? void 0 : _d.domainValues;
     const { values } = target;
     for (let j = 0; j < values.length; j++) {
       const row = values[j];
-      let value = row.value;
+      let value = axisDomain ? axisDomain($$, row) : row.value;
       if (!(isValue(value) || value === null)) {
         continue;
       }
-      const subchartCandlestickValue = isSubchartCandlestick ? (_c = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _c.call($$, row, true) : void 0;
+      const subchartCandlestickValue = isSubchartCandlestick ? (_e = $$.getSubchartCandlestickShapeValue) == null ? void 0 : _e.call($$, row, true) : void 0;
       if (isNumber(subchartCandlestickValue)) {
         value = subchartCandlestickValue;
       } else if (value !== null && (isCandlestick || isSubchartCandlestick)) {
@@ -14069,7 +14392,7 @@ function getTargetValueMinMax($$, targets) {
         updateMinMaxFromValues(minMax, value);
       } else if (isObject(value) && "high" in value) {
         updateMinMaxFromValues(minMax, Object.values(value));
-      } else if ((_d = $$.isBubbleZType) == null ? void 0 : _d.call($$, row)) {
+      } else if ((_f = $$.isBubbleZType) == null ? void 0 : _f.call($$, row)) {
         updateMinMax(minMax, hasAxis && $$.getBubbleZData(value, "y"));
       } else {
         updateMinMax(minMax, value);
@@ -14315,6 +14638,7 @@ function getTargetXMinMax(targets, type) {
    * @private
    */
   getXDomainPadding(domain, tickCount) {
+    var _a;
     const $$ = this;
     const { axis, config } = $$;
     const padding = config.axis_x_padding;
@@ -14323,7 +14647,7 @@ function getTargetXMinMax(targets, type) {
     let defaultValue;
     if (axis.isCategorized() || isTimeSeriesTickCount) {
       defaultValue = 0;
-    } else if ($$.hasType("bar")) {
+    } else if ($$.hasType("bar") || ((_a = $$.hasAxisTypePadding) == null ? void 0 : _a.call($$))) {
       const maxDataCount = $$.getMaxDataCount();
       defaultValue = maxDataCount > 1 ? diff / (maxDataCount - 1) / 2 : 0.5;
     } else {
@@ -14548,6 +14872,7 @@ function _getFormat($$, typeValue, v) {
     return `${v}`;
   },
   dataLabelFormat(targetId) {
+    var _a, _b;
     const $$ = this;
     const dataLabels = $$.config.data_labels;
     const defaultFormat = (v) => {
@@ -14570,7 +14895,7 @@ function _getFormat($$, typeValue, v) {
         format = () => "";
       }
     }
-    return format.bind($$.api);
+    return $$.state.customType && ((_b = (_a = $$.customTypeHooks) == null ? void 0 : _a.labelFormat) == null ? void 0 : _b.call(_a, $$, targetId)) || format.bind($$.api);
   }
 });
 
@@ -14583,10 +14908,11 @@ function _getFormat($$, typeValue, v) {
 const LEGEND_TOUCH_TAP_THRESHOLD = 10;
 const LEGEND_TOUCH_CLICK_TIMEOUT = 750;
 function _getLegendColor(id) {
+  var _a, _b, _c;
   const $$ = this;
   const data = $$.getDataById(id);
   const color = $$.levelColor ? $$.levelColor(data.values[0].value) : $$.color(data);
-  return color;
+  return (_c = (_b = (_a = $$.customTypeHooks) == null ? void 0 : _a.legendColor) == null ? void 0 : _b.call(_a, $$, data)) != null ? _c : color;
 }
 function _getFormattedText(id, formatted = true) {
   var _a;
@@ -14917,7 +15243,7 @@ function _getLegendTouchOption($$) {
     const { cache, state } = $$;
     let data;
     const cacheKey = KEY.legendItemTextBox;
-    if (id) {
+    if (isDefined(id)) {
       data = !state.redrawing && cache.get(cacheKey) || {};
       if (!data[id]) {
         data[id] = $$.getTextRect(textElement, $LEGEND.legendItem);
@@ -15076,6 +15402,7 @@ function _getLegendTouchOption($$) {
       posMin: 10,
       step: 0,
       tileWidth: itemTileSize.width + 5,
+      tileHeight: itemTileSize.height,
       totalLength: 0
     };
     const sizes = {
@@ -15167,7 +15494,7 @@ function _getLegendTouchOption($$) {
       const isLast = index === targetIdz.length - 1;
       const box = $$.getLegendItemTextBox(id, textElement);
       const itemWidth = box.width + dimension.tileWidth + (isLast && !isLegendRightOrInset ? 0 : dimension.padding.right) + config.legend_padding;
-      const itemHeight = box.height + dimension.padding.top;
+      const itemHeight = Math.max(box.height, dimension.tileHeight) + dimension.padding.top;
       const itemLength = isLegendRightOrInset ? itemHeight : itemWidth;
       const areaLength = isLegendRightOrInset ? $$.getLegendHeight() : $$.getLegendWidth();
       let margin;
@@ -15431,7 +15758,7 @@ var external_commonjs_d3_transition_commonjs2_d3_transition_amd_d3_transition_ro
       $$.axis.redrawAxis(targetsToShow, wth, transitions, flow, initializing);
       ((_k = $$.hasGrid) == null ? void 0 : _k.call($$)) && $$.updateGrid();
       config.regions.length && ((_l = $$.updateRegion) == null ? void 0 : _l.call($$));
-      ["bar", "candlestick", "line", "area"].forEach((v) => {
+      ["bar", "candlestick", "line", "area", ...$$.getAxisTypes()].forEach((v) => {
         const name = capitalize(v);
         if (/^(line|area)$/.test(v) && $$.hasTypeOf(name) || $$.hasType(v)) {
           if (needShapeUpdate) {
@@ -15448,7 +15775,7 @@ var external_commonjs_d3_transition_commonjs2_d3_transition_amd_d3_transition_ro
       $el.arcs && $$.redrawArc(duration, durationForExit, wth.Transform);
       $el.radar && $$.redrawRadar();
       $el.polar && $$.redrawPolar();
-      $el.funnel && $$.redrawFunnel();
+      state.customType && $$[`redraw${capitalize(state.customType)}`](wth.Transition);
       treemap && $$.updateTreemap(durationForExit);
     }
     if (!state.resizing && !treemap && ($$.hasPointType() || state.hasRadar)) {
@@ -15597,17 +15924,17 @@ var external_commonjs_d3_transition_commonjs2_d3_transition_amd_d3_transition_ro
     return $$.config.size_width || $$.getParentRectValue("width");
   },
   getCurrentHeight() {
-    var _a, _b;
+    var _a, _b, _c, _d;
     const $$ = this;
     const { config, state, $el } = $$;
-    let h = config.size_height;
+    let h = config.size_height || ((_b = (_a = $$.customTypeHooks) == null ? void 0 : _a.currentHeight) == null ? void 0 : _b.call(_a, $$));
     if (!h) {
-      const chartNode = state.isCanvasMode ? (_a = $el.chart) == null ? void 0 : _a.node() : null;
+      const chartNode = state.isCanvasMode ? (_c = $el.chart) == null ? void 0 : _c.node() : null;
       const minHeight = chartNode == null ? void 0 : chartNode.style.minHeight;
       minHeight && (chartNode.style.minHeight = "");
       h = $$.getParentHeight();
       minHeight && (chartNode.style.minHeight = minHeight);
-      const surface = chartNode ? parseFloat((_b = $$.canvasEngine) == null ? void 0 : _b.canvas.style.height) || 0 : 0;
+      const surface = chartNode ? parseFloat((_d = $$.canvasEngine) == null ? void 0 : _d.canvas.style.height) || 0 : 0;
       const reserve = state.current.height - surface;
       if (reserve > 0 && Math.round(h) === Math.round(surface)) {
         h += reserve;
@@ -15854,11 +16181,11 @@ var external_commonjs_d3_transition_commonjs2_d3_transition_amd_d3_transition_ro
    * @private
    */
   updateSizes(isInit) {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f;
     const $$ = this;
     const { config, state, $el: { legend } } = $$;
     const isRotated = config.axis_rotated;
-    const isNonAxis = $$.hasArcType() || state.hasFunnel || state.hasTreemap;
+    const isNonAxis = $$.hasArcType() || state.customType || state.hasTreemap;
     const isFitPadding = ((_a = config.padding) == null ? void 0 : _a.mode) === "fit";
     !isInit && $$.setContainerSize();
     const legendWidth = legend ? $$.getLegendWidth() : 0;
@@ -15947,7 +16274,7 @@ var external_commonjs_d3_transition_commonjs2_d3_transition_amd_d3_transition_ro
       }
       (_e = $$.updateRadius) == null ? void 0 : _e.call($$);
     }
-    if (state.isLegendRight && isNonAxis) {
+    if (state.isLegendRight && isNonAxis && !((_f = $$.customTypeHooks) == null ? void 0 : _f.ownLegendLayout)) {
       state.margin3.left = state.arcWidth / 2 + state.radiusExpanded * 1.1;
     }
   }
@@ -16182,7 +16509,7 @@ function batchGetBBox(elements) {
     (element) => getBBox(element, true)
   );
 }
-
+;
 
 ;// ./src/ChartInternal/internals/text.ts
 
@@ -16200,8 +16527,8 @@ function batchGetBBox(elements) {
    * @private
    */
   initText() {
-    const { $el } = this;
-    $el.main.select(`.${$COMMON.chart}`).append("g").attr("class", $TEXT.chartTexts).style("pointer-events", $el.funnel || $el.treemap ? "none" : null);
+    const { $el, state } = this;
+    $el.main.select(`.${$COMMON.chart}`).append("g").attr("class", $TEXT.chartTexts).style("pointer-events", state.customType || $el.treemap ? "none" : null);
   },
   /**
    * Update chartText
@@ -16236,6 +16563,7 @@ function batchGetBBox(elements) {
     const text = $el.main.selectAll(`.${$TEXT.texts}`).selectAll(`.${$TEXT.text}`).data($$.labelishData.bind($$));
     $T(text.exit()).style("fill-opacity", "0").remove();
     $el.text = text.enter().append("text").merge(text).attr("class", classText).attr("text-anchor", (d) => {
+      var _a, _b;
       const isInverted = config[`axis_${axis == null ? void 0 : axis.getId(d.id)}_inverted`];
       let isEndAnchor = isInverted ? d.value > 0 : d.value < 0;
       if ($$.isCandlestickType(d)) {
@@ -16243,6 +16571,11 @@ function batchGetBBox(elements) {
         isEndAnchor = !(data == null ? void 0 : data._isUp);
       } else if ($$.isTreemapType(d)) {
         return labelsCentered ? "middle" : "start";
+      } else if ($$.state.customType) {
+        const anchor = (_b = (_a = $$.getCustomTypeHooks(d)) == null ? void 0 : _a.textAnchor) == null ? void 0 : _b.call(_a, $$, d);
+        if (anchor) {
+          return anchor;
+        }
       }
       return config.axis_rotated ? isEndAnchor ? "end" : "start" : "middle";
     }).style("fill", $$.getStylePropValue($$.updateTextColor)).style("fill-opacity", "0").each(function(d, i, texts) {
@@ -16266,10 +16599,11 @@ function batchGetBBox(elements) {
     updateTextImage.call($$);
   },
   updateTextColor(d) {
+    var _a;
     const $$ = this;
     const { config } = $$;
     const labelColors = config.data_labels_colors;
-    const defaultColor = $$.isArcType(d) && !$$.isRadarType(d) || $$.isFunnelType(d) || $$.isTreemapType(d) ? null : $$.color(d);
+    const defaultColor = $$.isArcType(d) && !$$.isRadarType(d) || ((_a = $$.getCustomTypeHooks(d)) == null ? void 0 : _a.themeTextColor) || $$.isTreemapType(d) ? null : $$.color(d);
     let color;
     if (isString(labelColors)) {
       color = labelColors;
@@ -16407,7 +16741,7 @@ function batchGetBBox(elements) {
     }
     const rect = $$.cache.get(cacheKey) || [];
     if (rect.length === 0) {
-      ($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(text ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
+      ($$.$el.svg || $$.$el.chart.select("svg")).selectAll(`.${$COMMON.dummy}`).data(base ? [text] : source).enter().append("text").style("visibility", "hidden").style("font", base ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(base).style("font") : null).classed(className || $COMMON.dummy, true).text((d) => d).each(function(v, i) {
         rect[i] = getBoundingRect(this);
       }).remove();
       $$.cache.add(cacheKey, rect);
@@ -16423,18 +16757,18 @@ function batchGetBBox(elements) {
    */
   generateXYForText(indices, forX) {
     const $$ = this;
-    const { state: { hasRadar, hasFunnel, hasTreemap } } = $$;
+    const { state: { customType, hasRadar, hasTreemap } } = $$;
     const types = Object.keys(indices);
     const points = {};
     const getter = forX ? $$.getXForText : $$.getYForText;
-    hasFunnel && types.push("funnel");
+    customType && types.push(customType);
     hasRadar && types.push("radar");
     hasTreemap && types.push("treemap");
     types.forEach((v) => {
       points[v] = $$[`generateGet${capitalize(v)}Points`](indices[v], false);
     });
     return function(d, i, labelDimension) {
-      const type = $$.isAreaType(d) && "area" || $$.isBarType(d) && "bar" || $$.isCandlestickType(d) && "candlestick" || $$.isFunnelType(d) && "funnel" || $$.isRadarType(d) && "radar" || $$.isTreemapType(d) && "treemap" || "line";
+      const type = $$.isAreaType(d) && "area" || $$.isBarType(d) && "bar" || customType && $$.isTypeOf(d, customType) && customType || $$.isCandlestickType(d) && "candlestick" || $$.isRadarType(d) && "radar" || $$.isTreemapType(d) && "treemap" || "line";
       return getter.call($$, points[type](d, i), d, this, labelDimension);
     };
   },
@@ -16485,24 +16819,20 @@ function batchGetBBox(elements) {
    * @private
    */
   getXForText(points, d, textElement, labelDimension) {
-    var _a, _b, _c;
+    var _a;
     const $$ = this;
     const { config } = $$;
     const isRotated = config.axis_rotated;
-    const isFunnelType = $$.isFunnelType(d);
     const isTreemapType = $$.isTreemapType(d);
     let xPos = points ? points[0][0] : 0;
-    if ($$.isCandlestickType(d)) {
+    const custom = $$.getCustomTypeHooks(d);
+    if (custom) {
+      return custom.textX($$, points, d, textElement, labelDimension);
+    } else if ($$.isCandlestickType(d)) {
       if (isRotated) {
         xPos = ((_a = $$.getCandlestickData(d)) == null ? void 0 : _a._isUp) ? points[2][2] + 4 : points[2][1] - 4;
       } else {
         xPos += (points[1][0] - xPos) / 2;
-      }
-    } else if (isFunnelType) {
-      if (points) {
-        xPos = (_c = (_b = points[2]) == null ? void 0 : _b[0]) != null ? _c : xPos;
-      } else {
-        return getElementPos(textElement, "x");
       }
     } else if (isTreemapType) {
       xPos += config.data_labels.centered ? 0 : 5;
@@ -16517,7 +16847,7 @@ function batchGetBBox(elements) {
         xPos = $$.hasType("bar") ? (points[2][0] + points[0][0]) / 2 : xPos;
       }
     }
-    if (isRotated || isTreemapType || isFunnelType) {
+    if (isRotated || isTreemapType) {
       xPos += $$.getCenteredTextPos(d, points, textElement, "x", labelDimension);
     }
     return xPos + getTextPos.call(this, d, "x");
@@ -16532,20 +16862,21 @@ function batchGetBBox(elements) {
    * @private
    */
   getYForText(points, d, textElement, labelDimension) {
-    var _a, _b;
     const $$ = this;
     const { axis, config, state } = $$;
     const isRotated = config.axis_rotated;
     const isInverted = config[`axis_${axis == null ? void 0 : axis.getId(d.id)}_inverted`];
     const isBarType = $$.isBarType(d);
-    const isFunnelType = $$.isFunnelType(d);
     const isTreemapType = $$.isTreemapType(d);
     const r = config.point_r;
     const rect = (labelDimension == null ? void 0 : labelDimension.rect) || getBoundingRect(textElement);
     let { value } = d;
     let baseY = 3;
     let yPos;
-    if ($$.isCandlestickType(d)) {
+    const custom = $$.getCustomTypeHooks(d);
+    if (custom) {
+      return custom.textY($$, points, d, textElement, rect, labelDimension);
+    } else if ($$.isCandlestickType(d)) {
       value = $$.getCandlestickData(d);
       if (isRotated) {
         yPos = points[0][0];
@@ -16555,12 +16886,6 @@ function batchGetBBox(elements) {
         if (isInverted) {
           yPos += 15 * (value._isUp ? 1 : -1);
         }
-      }
-    } else if (isFunnelType) {
-      if (points) {
-        yPos = ((_b = (_a = points[2]) == null ? void 0 : _a[1]) != null ? _b : points[0][1]) + rect.height / 2 - 3;
-      } else {
-        return getElementPos(textElement, "y");
       }
     } else if (isTreemapType) {
       yPos = points[0][1] + (config.data_labels.centered ? 0 : rect.height + 5);
@@ -16742,6 +17067,7 @@ function _getCanvasTitleHeight($$) {
 
 
 
+const TOOLTIP_GAP = 15;
 const RE_WHITESPACE = /(\r?\n|\t)/g;
 const RE_TOOLTIP_TPL = /{{(.*)}}/;
 function getRangeValueHtml(values) {
@@ -16812,7 +17138,7 @@ function getRangeValueHtml(values) {
    * @private
    */
   getTooltipContent(d, defaultTitleFormat, defaultValueFormat, color) {
-    var _a;
+    var _a, _b;
     const $$ = this;
     const { api, config, state, $el } = $$;
     const titleFn = config.tooltip_format_title;
@@ -16834,7 +17160,11 @@ function getRangeValueHtml(values) {
     };
     const order = config.tooltip_order;
     const getRowValue = (row2) => $$.axis && $$.isBubbleZType(row2) ? $$.getBubbleZData(row2.value, "z") : $$.getBaseValue(row2);
-    const getBgColor = $$.levelColor ? (row2) => $$.levelColor(row2.value) : (row2) => color(row2);
+    const getBaseColor = $$.levelColor ? (row2) => $$.levelColor(row2.value) : (row2) => color(row2);
+    const getBgColor = (row2) => {
+      var _a2, _b2, _c;
+      return (_c = (_b2 = (_a2 = $$.customTypeHooks) == null ? void 0 : _a2.tooltipColor) == null ? void 0 : _b2.call(_a2, $$, row2)) != null ? _c : getBaseColor(row2);
+    };
     const contents = config.tooltip_contents;
     const tplStr = contents.template;
     const targetIds = $$.mapToTargetIds();
@@ -16905,6 +17235,10 @@ function getRangeValueHtml(values) {
           ["Close", close],
           ...volume ? [["Volume", volume]] : []
         ]);
+      } else if ((_a = $$.getAxisTypeHooks(row)) == null ? void 0 : _a.tooltipRows) {
+        value = getRangeValueHtml(
+          $$.getAxisTypeHooks(row).tooltipRows($$, row, valueFormat, param)
+        );
       } else if ($$.isBarRangeType(row)) {
         const { value: rangeValue, id, index } = row;
         value = `${valueFormat(rangeValue, void 0, id, index)}`;
@@ -16915,7 +17249,7 @@ function getRangeValueHtml(values) {
         if (row.name === null) {
           continue;
         }
-        const name = nameFormat((_a = row.name) != null ? _a : row.id, ...param);
+        const name = nameFormat((_b = row.name) != null ? _b : row.id, ...param);
         const color2 = getBgColor(row);
         const contentValue = {
           CLASS_TOOLTIP_NAME: $TOOLTIP.tooltipName + $$.getTargetSelectorSuffix(row.id),
@@ -17009,7 +17343,7 @@ function getRangeValueHtml(values) {
     const $$ = this;
     const { $el: { eventRect, svg }, config, state } = $$;
     const isRotated = config.axis_rotated;
-    const hasArcType = $$.hasArcType() || state.hasFunnel || state.hasTreemap;
+    const hasArcType = $$.hasArcType() || state.customType || state.hasTreemap;
     const target = (_b = (_a = hasArcType ? svg : eventRect) == null ? void 0 : _a.node()) != null ? _b : state.event.target;
     let { x, y } = currPos;
     if (state.hasAxis) {
@@ -17019,12 +17353,13 @@ function getRangeValueHtml(values) {
     const ctm = getTransformCTM(target, x, y, false);
     const rect = getBoundingRect(target);
     const size = getTransformCTM(target, 20, 0, false).x;
+    const gap = getTransformCTM(target, TOOLTIP_GAP, 0, false).x;
     let top = ctm.y;
     let left = ctm.x + tWidth / 2 + size;
     if (hasArcType) {
-      if (state.hasFunnel || state.hasTreemap || state.hasRadar) {
+      if (state.customType || state.hasTreemap || state.hasRadar) {
         left -= tWidth / 2 + size;
-        top += tHeight;
+        top += gap;
       } else {
         top += rect.height / 2;
         left += rect.width / 2 - (tWidth - size);
@@ -17034,7 +17369,7 @@ function getRangeValueHtml(values) {
       left = rect.width - tWidth - size;
     }
     if (top + tHeight > rect.height) {
-      top -= tHeight * 2;
+      top -= hasArcType && (state.customType || state.hasTreemap || state.hasRadar) ? tHeight + gap * 2 : tHeight * 2;
     }
     return {
       top,
@@ -17053,7 +17388,16 @@ function getRangeValueHtml(values) {
     var _a, _b, _c;
     const $$ = this;
     const { config, scale, state } = $$;
-    const { width, height, current, hasFunnel, hasRadar, hasTreemap, isLegendRight, inputType } = state;
+    const {
+      width,
+      height,
+      current,
+      customType,
+      hasRadar,
+      hasTreemap,
+      isLegendRight,
+      inputType
+    } = state;
     const hasGauge = $$.hasType("gauge") && !config.gauge_fullCircle;
     const isRotated = config.axis_rotated;
     const hasArcType = $$.hasArcType();
@@ -17072,10 +17416,10 @@ function getRangeValueHtml(values) {
           titlePadding += 10;
         }
         x += (width - (isLegendRight ? $$.getLegendWidth() : 0)) / 2;
-        y += (hasGauge ? height : height / 2 + tHeight) + titlePadding;
+        y += (hasGauge ? height : height / 2) + titlePadding + TOOLTIP_GAP;
       }
-    } else if (hasFunnel || hasTreemap) {
-      y += tHeight;
+    } else if (customType || hasTreemap) {
+      y += TOOLTIP_GAP;
     } else {
       const padding = {
         top: $$.getCurrentPaddingByDirection("top", true),
@@ -17091,11 +17435,10 @@ function getRangeValueHtml(values) {
       }
     }
     if (x + tWidth + 15 > chartRight) {
-      x -= tWidth + (hasFunnel || hasTreemap || hasArcType ? 0 : isRotated ? size * 2 : 38);
+      x -= tWidth + (customType || hasTreemap || hasArcType ? 0 : isRotated ? size * 2 : 38);
     }
     if (y + tHeight > current.height) {
-      const gap = hasTreemap ? tHeight + 10 : 30;
-      y -= hasGauge ? tHeight * 1.5 : tHeight + gap;
+      y -= hasGauge ? tHeight * 1.5 + TOOLTIP_GAP : tHeight + TOOLTIP_GAP * 2;
     }
     const pos = { top: y, left: x };
     if (pos.top < 0) pos.top = 0;
@@ -17354,11 +17697,11 @@ function getRangeValueHtml(values) {
   },
   transformAll(withTransition, transitions) {
     const $$ = this;
-    const { config, state: { hasAxis, hasFunnel, hasTreemap, isCanvasMode }, $el } = $$;
+    const { config, state: { customType, hasAxis, hasTreemap, isCanvasMode }, $el } = $$;
     if (isCanvasMode) {
       return;
     }
-    !hasFunnel && !hasTreemap && $$.transformMain(withTransition, transitions);
+    !customType && !hasTreemap && $$.transformMain(withTransition, transitions);
     hasAxis && config.subchart_show && $$.transformContext(withTransition, transitions);
     $el.legend && $$.transformLegend(withTransition);
   }
@@ -17392,7 +17735,50 @@ const INTERPOLATION_TYPES = /* @__PURE__ */ new Set([
    * @private
    */
   isValidChartType(type) {
-    return !!(type && Object.values(TYPE).indexOf(type) > -1);
+    var _a;
+    return !!(type && (Object.values(TYPE).indexOf(type) > -1 || type === this.state.customType || ((_a = this.axisTypes) == null ? void 0 : _a[type])));
+  },
+  /**
+   * Get the names of the chart types of their own modules that are drawn on the axes
+   * @returns {Array} Type names
+   * @private
+   */
+  getAxisTypes() {
+    return Object.keys(this.axisTypes || {});
+  },
+  /**
+   * Get what the modules of the axis types registered
+   * @returns {Array} Parts of the types
+   * @private
+   */
+  getAxisTypeParts() {
+    return Object.values(this.axisTypes || {});
+  },
+  /**
+   * Check if the chart has a type of its own module that is drawn like a bar: it has the room of
+   * the half of a shape at each end of the x axis, as the bar does
+   * @returns {boolean}
+   * @private
+   */
+  hasAxisTypePadding() {
+    const types = this.axisTypes;
+    return !!types && Object.keys(types).some((name) => types[name].padded && this.hasType(name));
+  },
+  /**
+   * Get what the module of an axis type registered, when the data belongs to that type
+   * @param {object|string} d Data object or id
+   * @returns {object|undefined} Hooks of the type
+   * @private
+   */
+  getAxisTypeHooks(d) {
+    const types = this.axisTypes;
+    if (types) {
+      for (const name in types) {
+        if (this.isTypeOf(d, name)) {
+          return types[name];
+        }
+      }
+    }
   },
   /**
    * Get the chart type to use for the subchart target.
@@ -17501,9 +17887,10 @@ const INTERPOLATION_TYPES = /* @__PURE__ */ new Set([
    */
   updateTypesElements() {
     const $$ = this;
-    const { state: { current } } = $$;
-    Object.keys(TYPE).forEach((v) => {
-      const t = TYPE[v];
+    const { state: { current, customType } } = $$;
+    const types = Object.values(TYPE);
+    customType && types.push(customType);
+    types.forEach((t) => {
       const has = $$.hasType(t, null, true);
       const idx = current.types.indexOf(t);
       if (idx === -1 && has) {
@@ -17605,6 +17992,38 @@ const INTERPOLATION_TYPES = /* @__PURE__ */ new Set([
   isBubbleType(d) {
     return this.isTypeOf(d, "bubble");
   },
+  /**
+   * Get the name of the chart type of its own module that the chart has.
+   * The modules register their types by name (registerCustomType()): a bundle can have more than
+   * one of them, and a chart has one at most.
+   * @returns {string|null} Type name
+   * @private
+   */
+  getCustomType() {
+    const types = this.customTypes;
+    return types && Object.keys(types).find((name) => this.hasType(name)) || null;
+  },
+  /**
+   * Get what the module of the custom type of the chart has registered: hooks and canvas parts.
+   * @returns {object|undefined} Parts of the type
+   * @private
+   */
+  getCustomTypeParts() {
+    var _a;
+    const { customType } = this.state;
+    return customType ? (_a = this.customTypes) == null ? void 0 : _a[customType] : void 0;
+  },
+  /**
+   * Get the hooks of the module of a custom type, when the data belongs to that type.
+   * @param {object} d Data object
+   * @returns {object|null} Hooks
+   * @private
+   */
+  getCustomTypeHooks(d) {
+    var _a, _b;
+    const { customType } = this.state;
+    return customType && this.isTypeOf(d, customType) ? (_b = (_a = this.getCustomTypeParts()) == null ? void 0 : _a.hooks) != null ? _b : null : null;
+  },
   isCandlestickType(d) {
     return this.isTypeOf(d, "candlestick");
   },
@@ -17616,9 +18035,6 @@ const INTERPOLATION_TYPES = /* @__PURE__ */ new Set([
   },
   isPieType(d) {
     return this.isTypeOf(d, "pie");
-  },
-  isFunnelType(d) {
-    return this.isTypeOf(d, "funnel");
   },
   isGaugeType(d) {
     return this.isTypeOf(d, "gauge");
@@ -17655,7 +18071,12 @@ const INTERPOLATION_TYPES = /* @__PURE__ */ new Set([
    * @private
    */
   labelishData(d) {
-    return this.isBarType(d) || this.isLineType(d) || this.isScatterType(d) || this.isBubbleType(d) || this.isCandlestickType(d) || this.isFunnelType(d) || this.isRadarType(d) || this.isTreemapType(d) ? d.values.filter((v) => isNumber(v.value) || Boolean(v.value)) : [];
+    var _a, _b;
+    const custom = this.getCustomTypeHooks(d);
+    if (custom) {
+      return (_b = (_a = custom.labelData) == null ? void 0 : _a.call(custom, this, d)) != null ? _b : [];
+    }
+    return this.isBarType(d) || this.isLineType(d) || this.isScatterType(d) || this.isBubbleType(d) || this.isCandlestickType(d) || this.isRadarType(d) || this.isTreemapType(d) ? d.values.filter((v) => isNumber(v.value) || Boolean(v.value)) : [];
   },
   barLineBubbleData(d) {
     return this.isBarType(d) || this.isLineType(d) || this.isBubbleType(d) ? d.values : [];
@@ -17798,7 +18219,7 @@ function updateTargetsForShape(targets, config) {
     const isRotated = $$.config.axis_rotated;
     const { hasRadar, hasTreemap } = $$.state;
     const shape = { type: {}, indices: {}, pos: {} };
-    !hasTreemap && ["bar", "candlestick", "line", "area"].forEach((v) => {
+    !hasTreemap && ["bar", "candlestick", "line", "area", ...$$.getAxisTypes()].forEach((v) => {
       const name = capitalize(v);
       if ($$.hasType(v) || $$.hasTypeOf(name) || v === "line" && ($$.hasType("bubble") || $$.hasType("scatter"))) {
         const indices = $$.getShapeIndices($$[`is${name}Type`]);
@@ -18552,13 +18973,20 @@ function getTime() {
   return (_c = (_b = (_a = win.performance) == null ? void 0 : _a.now) == null ? void 0 : _b.call(_a)) != null ? _c : Date.now();
 }
 function getUnsupportedCanvasRenderType($$) {
+  var _a, _b, _c, _d;
   if ($$.hasArcType()) {
     return "arc charts";
   }
-  if ($$.hasType("funnel")) {
-    return "funnel chart";
+  if ($$.state.customType) {
+    const unsupported = (_a = $$.customTypeHooks) == null ? void 0 : _a.canvasUnsupported;
+    if (unsupported) {
+      return unsupported;
+    }
+    if (!((_b = $$.getCustomTypeParts()) == null ? void 0 : _b.canvas)) {
+      return `${$$.state.customType} chart without its canvas module`;
+    }
   }
-  return null;
+  return (_d = (_c = $$.getUnsupportedCanvasPart) == null ? void 0 : _c.call($$)) != null ? _d : null;
 }
 function fallbackUnsupportedCanvasRenderMode($$) {
   var _a, _b;
@@ -18668,17 +19096,26 @@ class ChartInternal {
     $$.callPluginHook("$afterInit");
     callFn($$.config.onafterinit, $$.api);
   }
+  /**
+   * The hooks of the module of the custom type of the chart (see registerCustomType()).
+   * @private
+   */
+  get customTypeHooks() {
+    var _a;
+    const $$ = this;
+    return $$.state && ((_a = $$.getCustomTypeParts()) == null ? void 0 : _a.hooks);
+  }
   init() {
     const $$ = this;
     const { config, state, $el } = $$;
     const { boost_useCssRule, bindto } = config;
+    state.customType = $$.getCustomType();
     checkModuleImport($$);
     fallbackUnsupportedCanvasRenderMode($$);
     const hasArcType = $$.hasArcType();
     state.hasRadar = !state.hasAxis && $$.hasType("radar");
-    state.hasFunnel = !state.hasAxis && $$.hasType("funnel");
     state.hasTreemap = !state.hasAxis && $$.hasType("treemap");
-    state.hasAxis = !hasArcType && !state.hasFunnel && !state.hasTreemap;
+    state.hasAxis = !hasArcType && !state.customType && !state.hasTreemap;
     state.datetimeId = `bb-${+/* @__PURE__ */ new Date() * getRandom()}`;
     if (boost_useCssRule) {
       const styleEl = browser_doc.createElement("style");
@@ -18751,7 +19188,7 @@ class ChartInternal {
       config.subchart_show = false;
     }
     if (config.render_mode !== "canvas" && ($$.hasPointType() || ((_b = $$.hasLegendDefsPoint) == null ? void 0 : _b.call($$)))) {
-      $$.point = $$.generatePoint();
+      $$.point = getTypeMethod($$, "generatePoint").call($$);
     }
     if (state.hasAxis) {
       $$.initClip();
@@ -18782,7 +19219,7 @@ class ChartInternal {
     var _a, _b, _c, _d, _e, _f;
     const $$ = this;
     const { config, scale: scale2, state, $el, org } = $$;
-    const { hasAxis, hasFunnel, hasTreemap } = state;
+    const { customType, hasAxis, hasTreemap } = state;
     const hasInteraction = config.interaction_enabled;
     const hasPolar = $$.hasType("polar");
     const labelsBGColor = config.data_labels_backgroundColors;
@@ -18882,7 +19319,7 @@ class ChartInternal {
     }
     $$.updateSvgSize();
     $$.bindResize();
-    const main = $el.svg.append("g").classed($COMMON.main, true).attr("transform", hasFunnel || hasTreemap ? null : $$.getTranslate("main"));
+    const main = $el.svg.append("g").classed($COMMON.main, true).attr("transform", customType || hasTreemap ? null : $$.getTranslate("main"));
     $el.main = main;
     config.subchart_show && $$.initSubchart();
     config.tooltip_show && $$.initTooltip();
@@ -18932,7 +19369,7 @@ class ChartInternal {
     const { hasAxis, hasRadar, hasTreemap } = $$.state;
     const types = [];
     if (hasAxis) {
-      const shapes = ["bar", "bubble", "candlestick", "line"];
+      const shapes = ["bar", "bubble", "candlestick", "line", ...$$.getAxisTypes()];
       if ($$.config.bar_front) {
         shapes.push(shapes.shift());
       }
@@ -18944,8 +19381,8 @@ class ChartInternal {
       }
     } else if (hasTreemap) {
       types.push("Treemap");
-    } else if ($$.hasType("funnel")) {
-      types.push("Funnel");
+    } else if ($$.state.customType) {
+      types.push(capitalize($$.state.customType));
     } else {
       const hasPolar = $$.hasType("polar");
       const hasGauge = $$.hasType("gauge");
@@ -18961,7 +19398,7 @@ class ChartInternal {
       }
     }
     for (const type of types) {
-      $$[`init${type}`]();
+      getTypeMethod($$, `init${type}`).call($$);
     }
     if (notEmpty($$.config.data_labels) && !$$.hasArcType(null, ["radar"])) {
       $$.initText();
@@ -19040,13 +19477,14 @@ class ChartInternal {
   updateTargets(targets) {
     var _a, _b;
     const $$ = this;
-    const { hasAxis, hasFunnel, hasRadar, hasTreemap } = $$.state;
-    const helper = (type) => $$[`updateTargetsFor${type}`](
+    const { customType, hasAxis, hasRadar, hasTreemap } = $$.state;
+    const helper = (type) => getTypeMethod($$, `updateTargetsFor${type}`).call(
+      $$,
       targets.filter($$[`is${type}Type`].bind($$))
     );
     $$.updateTargetsForText(targets);
     if (hasAxis) {
-      const shapes = ["bar", "candlestick", "line"];
+      const shapes = ["bar", "candlestick", "line", ...$$.getAxisTypes()];
       for (const shape2 of shapes) {
         const name = capitalize(shape2);
         if (shape2 === "line" && $$.hasTypeOf(name) || $$.hasType(shape2)) {
@@ -19062,8 +19500,8 @@ class ChartInternal {
         type = "Polar";
       }
       helper(type);
-    } else if (hasFunnel) {
-      helper("Funnel");
+    } else if (customType) {
+      helper(capitalize(customType));
     } else if (hasTreemap) {
       helper("Treemap");
     }
@@ -19234,18 +19672,8 @@ extend(ChartInternal.prototype, [
 
 
 
-
-const CANVAS_SELECTABLE_TYPE_FILTERS = [
-  isCanvasPointType,
-  isCanvasBarType,
-  isCanvasCandlestickType,
-  isCanvasTreemapType
-];
 const CANVAS_LEGEND_TOUCH_TAP_THRESHOLD = 10;
 const CANVAS_LEGEND_TOUCH_CLICK_TIMEOUT = 750;
-const CANVAS_SUBCHART_HANDLE_SIZE = 6;
-const CANVAS_SUBCHART_CLICK_TOLERANCE = 2;
-const CANVAS_FLOW_ANIMATION_MAX_VALUES = 1e5;
 const CANVAS_HTML_ATTR_ESCAPE = {
   "&": "&amp;",
   "<": "&lt;",
@@ -19253,7 +19681,6 @@ const CANVAS_HTML_ATTR_ESCAPE = {
   '"': "&quot;",
   "'": "&#39;"
 };
-const canvasSelectionDragRows = /* @__PURE__ */ new WeakMap();
 function warn(message) {
   var _a, _b;
   (_b = (_a = win.console) == null ? void 0 : _a.warn) == null ? void 0 : _b.call(_a, `[billboard.js] ${message}`);
@@ -19451,8 +19878,9 @@ function measureSvgLegendText($$, text) {
   svg.appendChild(group);
   chart.appendChild(svg);
   const rect = getBoundingRect(textElement);
+  const ascent = svg.getBoundingClientRect().top - rect.top;
   svg.remove();
-  return rect;
+  return { width: rect.width, height: rect.height, ascent };
 }
 function isSupportedCanvasXType(type) {
   return /^(indexed|category|log|timeseries)$/.test(type);
@@ -19481,7 +19909,7 @@ function isCanvasXIndexHoverArea($$, point) {
   const top = margin.top;
   const bottom = margin.top + height;
   const axisBand = config.axis_x_show ? Math.max(xAxisHeight || 0, 24) : 0;
-  if (((_a = $$.isMultipleX) == null ? void 0 : _a.call($$)) || state.hasTreemap) {
+  if (((_a = $$.isMultipleX) == null ? void 0 : _a.call($$)) || state.customType || state.hasTreemap) {
     return false;
   }
   return config.axis_rotated ? y >= top && y <= bottom && x >= left - axisBand && x <= right : x >= left && x <= right && y >= top && y <= bottom + axisBand;
@@ -19496,15 +19924,16 @@ function getCanvasHoverDatumFromPoint($$, point) {
   return $$.hitDetector.findNearest(point[0], point[1]) || (isCanvasXIndexHoverArea($$, point) ? (_b = (_a = $$.hitDetector).findNearestIndexByCoord) == null ? void 0 : _b.call(_a, point[0], point[1]) : null);
 }
 function getCanvasTooltipData($$, d) {
-  var _a;
+  var _a, _b;
   const { config, state } = $$;
   const targetsToShow = $$.filterTargetsToShow($$.data.targets);
   const pointBased = isCanvasPointBasedInteraction($$, d);
-  const sameXData = config.tooltip_grouped && !state.hasTreemap && !pointBased ? (_a = $$.filterByX) == null ? void 0 : _a.call($$, targetsToShow, d.x) : null;
-  return (state.hasTreemap ? [d] : pointBased ? [d] : config.tooltip_grouped ? (sameXData == null ? void 0 : sameXData.length) ? sameXData : targetsToShow.map((target) => target.values[d.index]).filter(Boolean) : [d]).map((v) => {
+  const addName = state.customType && ((_a = $$.customTypeHooks) == null ? void 0 : _a.namedData) ? (v) => v : (v) => {
     var _a2;
     return ((_a2 = $$.addName) == null ? void 0 : _a2.call($$, v)) || v;
-  });
+  };
+  const sameXData = config.tooltip_grouped && !state.customType && !state.hasTreemap && !pointBased ? (_b = $$.filterByX) == null ? void 0 : _b.call($$, targetsToShow, d.x) : null;
+  return (state.customType || state.hasTreemap ? [d] : pointBased ? [d] : config.tooltip_grouped ? (sameXData == null ? void 0 : sameXData.length) ? sameXData : targetsToShow.map((target) => target.values[d.index]).filter(Boolean) : [d]).map(addName);
 }
 function getCanvasFocusData($$, d, selectedData) {
   var _a, _b;
@@ -19519,161 +19948,8 @@ function getCanvasEventPoint($$, event) {
   const rect = getBoundingRect(canvas2, true);
   return [point.clientX - rect.left, point.clientY - rect.top];
 }
-function normalizeCanvasSubchartDomain($$, domain) {
-  var _a, _b;
-  if (!Array.isArray(domain) || domain.length < 2) {
-    return null;
-  }
-  const values = domain.slice(0, 2);
-  return ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a)) ? values.map((value) => parseDate.call($$, value)) : values;
-}
-function getCanvasSubchartRect($$) {
-  const { config, state } = $$;
-  if (!config.subchart_show || !state.hasAxis || state.width2 <= 0 || state.height2 <= 0) {
-    return null;
-  }
-  return {
-    x: state.margin2.left,
-    y: state.margin2.top,
-    w: state.width2,
-    h: state.height2
-  };
-}
-function isCanvasSubchartPoint($$, point) {
-  const rect = getCanvasSubchartRect($$);
-  return !!rect && point[0] >= rect.x && point[0] <= rect.x + rect.w && point[1] >= rect.y && point[1] <= rect.y + rect.h;
-}
-function getCanvasMainPointFromSubchart($$, point) {
-  const { config, state } = $$;
-  const rect = getCanvasSubchartRect($$);
-  if (config.subchart_brush_enabled !== false || !rect || !isCanvasSubchartPoint($$, point)) {
-    return null;
-  }
-  const mainCoord = getMainCoordFromSubchartCoord(
-    $$,
-    config.axis_rotated ? point[1] - rect.y : point[0] - rect.x
-  );
-  if (mainCoord === null) {
-    return null;
-  }
-  return config.axis_rotated ? [state.margin.left + state.width / 2, state.margin.top + mainCoord] : [state.margin.left + mainCoord, state.margin.top + state.height / 2];
-}
-function getCanvasSubchartBrushExtent($$) {
-  var _a, _b;
-  const rect = getCanvasSubchartRect($$);
-  const axisLength = rect ? $$.config.axis_rotated ? rect.h : rect.w : 0;
-  const extent = (_b = (_a = $$.axis) == null ? void 0 : _a.getExtent) == null ? void 0 : _b.call(_a);
-  const values = Array.isArray(extent) ? extent.slice(0, 2) : [];
-  if (values.length === 2 && values.every(Number.isFinite)) {
-    const start = Math.max(0, Math.min(axisLength, values[0]));
-    const end = Math.max(0, Math.min(axisLength, values[1]));
-    return [Math.min(start, end), Math.max(start, end)];
-  }
-  return [0, axisLength];
-}
-function getCanvasSubchartBrushCoord($$, event, clampToExtent = false) {
-  const point = getCanvasEventPoint($$, event);
-  const rect = point && getCanvasSubchartRect($$);
-  if (!point || !rect || !isCanvasSubchartPoint($$, point)) {
-    return null;
-  }
-  const raw = $$.config.axis_rotated ? point[1] - rect.y : point[0] - rect.x;
-  const [min, max] = getCanvasSubchartBrushExtent($$);
-  if (!clampToExtent && (raw < min || raw > max)) {
-    return null;
-  }
-  return Math.max(min, Math.min(max, raw));
-}
-function getCanvasSubchartDomainFromCoords($$, start, end) {
-  const coordStart = Math.min(start, end);
-  const coordEnd = Math.max(start, end);
-  return [
-    $$.scale.subX.invert(coordStart),
-    $$.scale.subX.invert(coordEnd)
-  ];
-}
-function getCanvasSubchartBrushSelection($$) {
-  const { scale, state } = $$;
-  const domain = state.domain;
-  if (!(domain == null ? void 0 : domain.length) || !scale.subX) {
-    return null;
-  }
-  const rect = getCanvasSubchartRect($$);
-  const p0 = scale.subX(domain[0]);
-  const p1 = scale.subX(domain[1]);
-  if (!rect || !Number.isFinite(p0) || !Number.isFinite(p1)) {
-    return null;
-  }
-  const [min, max] = getCanvasSubchartBrushExtent($$);
-  return [
-    Math.max(min, Math.min(max, Math.min(p0, p1))),
-    Math.max(min, Math.min(max, Math.max(p0, p1)))
-  ];
-}
-function getCanvasSubchartBrushMode($$, coord) {
-  const selection = getCanvasSubchartBrushSelection($$);
-  if (!selection) {
-    return "select";
-  }
-  const [start, end] = selection;
-  if (Math.abs(coord - start) <= CANVAS_SUBCHART_HANDLE_SIZE) {
-    return "resize-start";
-  }
-  if (Math.abs(coord - end) <= CANVAS_SUBCHART_HANDLE_SIZE) {
-    return "resize-end";
-  }
-  return coord > start && coord < end ? "move" : "select";
-}
-function clampCanvasSubchartSelection($$, start, end) {
-  const [min, max] = getCanvasSubchartBrushExtent($$);
-  return [
-    Math.max(min, Math.min(max, start)),
-    Math.max(min, Math.min(max, end))
-  ];
-}
-function getCanvasSubchartCursor($$, mode) {
-  if (/^resize/.test(mode)) {
-    return $$.config.axis_rotated ? "ns-resize" : "ew-resize";
-  }
-  return mode === "move" ? "move" : "crosshair";
-}
 function getCanvasDataKey(d) {
   return d ? `${d.id}:${d.index}` : null;
-}
-function getCanvasSelectionDragDelta($$, dataRows) {
-  const previousKeys = $$.state.canvasSelectionDragIncluded;
-  const previousRows = canvasSelectionDragRows.get($$) || /* @__PURE__ */ new Map();
-  const currentRows = /* @__PURE__ */ new Map();
-  const included = /* @__PURE__ */ new Set();
-  const rows = [];
-  dataRows.filter((d) => isCanvasSelectableData($$, d)).forEach((d) => {
-    const key = getCanvasDataKey(d);
-    if (key) {
-      included.add(key);
-      !currentRows.has(key) && currentRows.set(key, d);
-    }
-  });
-  currentRows.forEach((d, key) => {
-    !previousKeys.has(key) && rows.push(d);
-  });
-  previousRows.forEach((d, key) => {
-    !included.has(key) && rows.push(d);
-  });
-  canvasSelectionDragRows.set($$, currentRows);
-  return { included, rows };
-}
-function getCanvasSelectionIds(ids) {
-  return ids ? Array.isArray(ids) ? ids : [ids] : null;
-}
-function isCanvasSelectableData($$, d) {
-  return d && hasCanvasDrawableValue($$, d) && isCanvasTargetSupported($$, d, CANVAS_SELECTABLE_TYPE_FILTERS) && CANVAS_SELECTABLE_TYPE_FILTERS.some((filter) => filter($$, d)) && $$.config.data_selection_isselectable.bind($$.api)(d);
-}
-function eachCanvasSelectableData($$, callback) {
-  $$.filterTargetsToShow($$.data.targets).filter((target) => isCanvasTargetSupported($$, target, CANVAS_SELECTABLE_TYPE_FILTERS)).forEach((target) => {
-    target.values.forEach((d) => {
-      isCanvasSelectableData($$, d) && callback(d);
-    });
-  });
 }
 function isCanvasPointBasedInteraction($$, d) {
   return !($$.config.axis_x_forceAsSingle && $$.config.tooltip_grouped) && (isCanvasScatterType($$, d) || isCanvasBubbleType($$, d));
@@ -19732,36 +20008,66 @@ function markCanvasInputClick($$, d) {
   $$.state.canvasLastInputClickKey = getCanvasDataKey(d);
   $$.state.canvasLastInputClickTime = Date.now();
 }
-function getCanvasAnimationTime() {
-  var _a, _b, _c;
-  return (_c = (_b = (_a = win.performance) == null ? void 0 : _a.now) == null ? void 0 : _b.call(_a)) != null ? _c : Date.now();
-}
-function isCanvasFlowDomain(domain, isLog = false) {
-  return Array.isArray(domain) && domain.length >= 2 && domain.every((v) => Number.isFinite(+v) && (!isLog || +v > 0));
-}
-function interpolateCanvasFlowDomain(start, end, ratio, isLog = false) {
-  return start.slice(0, 2).map((value, index) => {
-    const next = isLog ? Math.exp(Math.log(+value) + (Math.log(+end[index]) - Math.log(+value)) * ratio) : +value + (+end[index] - +value) * ratio;
-    return value instanceof Date || end[index] instanceof Date ? new Date(next) : next;
-  });
-}
-function getCanvasFlowValueCount($$) {
-  return $$.data.targets.reduce((sum, target) => sum + target.values.length, 0);
-}
-function syncCanvasFlowYDomains($$) {
-  const { scale } = $$;
-  const targetsToShow = $$.filterTargetsToShow($$.data.targets);
-  ["y", "y2"].forEach((key) => {
-    var _a;
-    (_a = scale[key]) == null ? void 0 : _a.domain($$.getYDomain(targetsToShow, key));
-  });
-  $$.withSubchartTypeContext(() => {
-    var _a, _b;
-    (_a = scale.subY) == null ? void 0 : _a.domain($$.getYDomain(targetsToShow, "y"));
-    (_b = scale.subY2) == null ? void 0 : _b.domain($$.getYDomain(targetsToShow, "y2"));
-  });
-}
+const CANVAS_PART_NEEDED = ["treemap"];
 const canvasInternal = {
+  /**
+   * Get the reason of the svg fallback for a type whose canvas part is not imported.
+   * @returns {string|null} Unsupported chart type reason
+   * @private
+   */
+  getUnsupportedCanvasPart() {
+    const missing = CANVAS_PART_NEEDED.find(
+      (name) => {
+        var _a;
+        return this.hasType(name) && !((_a = this.canvasTypes) == null ? void 0 : _a[name]);
+      }
+    );
+    return missing ? `${missing} chart without its canvas module` : null;
+  },
+  /**
+   * Get the canvas drawing of an optional feature (registerCanvasFeature()).
+   * @param {string} name Feature name
+   * @returns {object|undefined} Functions of the feature, undefined if its module is not imported
+   * @private
+   */
+  getCanvasFeature(name) {
+    var _a;
+    return (_a = this.canvasFeatures) == null ? void 0 : _a[name];
+  },
+  /**
+   * Get the canvas parts of the chart types the chart has (registerCanvasType()).
+   * @returns {Array} Parts of the types, in the order they were registered
+   * @private
+   */
+  getCanvasTypeParts() {
+    const types = this.canvasTypes;
+    return types ? Object.keys(types).filter((name) => this.hasType(name)).map((name) => types[name]) : [];
+  },
+  /**
+   * Warn when a feature module of the svg entry is imported, but its canvas drawing is not.
+   * The canvas drawing comes with the module of the canvas entry ("billboard.js/canvas").
+   * @private
+   */
+  warnMissingCanvasFeatures() {
+    var _a, _b;
+    const { config } = this;
+    const features = [
+      // [feature, installed by the svg module, used by the chart]
+      [
+        "grid",
+        this.initGrid,
+        config.grid_x_show || config.grid_y_show || ((_a = config.grid_x_lines) == null ? void 0 : _a.length) || ((_b = config.grid_y_lines) == null ? void 0 : _b.length)
+      ],
+      ["subchart", this.initSubchart, config.subchart_show],
+      ["selection", this.selectPoint, config.data_selection_enabled]
+    ];
+    features.forEach(([name, installed, used]) => {
+      var _a2;
+      installed && used && !((_a2 = this.canvasFeatures) == null ? void 0 : _a2[name]) && warn(
+        `canvas mode: ${name} is not drawn, because it is not imported from "billboard.js/canvas".`
+      );
+    });
+  },
   /**
    * Normalize unsupported options before initializing canvas mode.
    * @private
@@ -19770,6 +20076,7 @@ const canvasInternal = {
     var _a, _b;
     const { config, state } = this;
     this.warnUnsupportedCanvasOptions();
+    this.warnMissingCanvasFeatures();
     if (((_a = state.orgConfig) == null ? void 0 : _a.transition) && Object.prototype.hasOwnProperty.call(state.orgConfig.transition, "duration") && state.orgConfig.transition.duration) {
       warn("canvas mode: transition.duration is ignored; canvas redraws synchronously.");
     }
@@ -19789,217 +20096,11 @@ const canvasInternal = {
     }
   },
   /**
-   * Apply the current canvas subchart selection to the main x domain.
-   * @private
-   */
-  applyCanvasSubchartDomain() {
-    const $$ = this;
-    const { axis, config, scale, state } = $$;
-    if (!config.subchart_show || !state.hasAxis || !scale.subX) {
-      return;
-    }
-    if (!state.rendered && !state.domain && config.subchart_init_range) {
-      state.domain = normalizeCanvasSubchartDomain($$, config.subchart_init_range);
-    }
-    const domain = normalizeCanvasSubchartDomain($$, state.domain);
-    if (!domain || !$$.withinRange(domain, $$.getZoomDomain("subX", true), $$.getZoomDomain("subX"))) {
-      return;
-    }
-    state.domain = domain;
-    scale.x.domain(domain);
-    axis.x.scale(scale.x);
-  },
-  /**
-   * Set the canvas subchart selection domain and redraw the main chart.
-   * @param {Array} domain Domain range
-   * @param {boolean} redraw Whether to redraw immediately
-   * @param {boolean} callCallback Whether to call subchart.onbrush
-   * @returns {Array|undefined} Applied domain range
-   * @private
-   */
-  setCanvasSubchartDomain(domain, redraw = true, callCallback = false) {
-    const $$ = this;
-    const { config, scale, state } = $$;
-    const nextDomain = normalizeCanvasSubchartDomain($$, domain);
-    if (!config.subchart_show || !nextDomain || !$$.withinRange(nextDomain, $$.getZoomDomain("subX", true), $$.getZoomDomain("subX"))) {
-      return void 0;
-    }
-    state.domain = nextDomain;
-    scale.zoom = null;
-    if (redraw) {
-      $$.redraw({
-        withTransition: false,
-        withY: config.zoom_rescale,
-        withSubchart: false,
-        withEventRect: false,
-        withDimension: false
-      });
-    }
-    callCallback && config.subchart_onbrush.bind($$.api)(state.domain);
-    return state.domain;
-  },
-  /**
-   * Clear the canvas subchart brush selection and restore the full x domain.
-   * @param {boolean} redraw Whether to redraw immediately
-   * @param {boolean} callCallback Whether to call subchart.onbrush
-   * @private
-   */
-  clearCanvasSubchartDomain(redraw = true, callCallback = false) {
-    var _a;
-    const $$ = this;
-    const { axis, config, org, scale, state } = $$;
-    if (!config.subchart_show) {
-      return;
-    }
-    state.domain = void 0;
-    scale.zoom = null;
-    if ((_a = org.xDomain) == null ? void 0 : _a.length) {
-      scale.x.domain(org.xDomain);
-      axis.x.scale(scale.x);
-    }
-    if (redraw) {
-      $$.redraw({
-        withTransition: false,
-        withUpdateXDomain: true,
-        withUpdateOrgXDomain: false,
-        withY: config.zoom_rescale,
-        withSubchart: false,
-        withEventRect: false,
-        withDimension: false
-      });
-    }
-    callCallback && config.subchart_onbrush.bind($$.api)(scale.x.orgDomain());
-  },
-  /**
-   * Show the focus and tooltip of the data the flow moved under the pointer.
-   * @private
-   */
-  updateCanvasFlowFocus() {
-    var _a;
-    const $$ = this;
-    const { state } = $$;
-    state.canvasFocusKey = null;
-    ((_a = $$.$el.tooltip) == null ? void 0 : _a.style("display")) === "block" && state.event && $$.onCanvasMouseMove(state.event);
-  },
-  /**
-   * Finish a pending canvas flow animation before accepting another flow mutation.
-   * @private
-   */
-  flushCanvasFlow() {
-    var _a, _b;
-    const { state } = this;
-    if (!state.canvasFlowFinish) {
-      return;
-    }
-    state.canvasFlowFrame !== null && ((_b = (_a = win).cancelAnimationFrame) == null ? void 0 : _b.call(_a, state.canvasFlowFrame));
-    state.canvasFlowFrame = null;
-    state.canvasFlowFinish();
-  },
-  /**
-   * Animate canvas flow by interpolating the x domain, then commit the final data window.
-   * @param {object} flow Flow metadata
-   * @returns {boolean} Whether animation was started
-   * @private
-   */
-  animateCanvasFlow(flow) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
-    const $$ = this;
-    const { axis, data, org, scale, state } = $$;
-    const { done = () => {
-    }, duration, length, orgDataCount } = flow;
-    const requestFrame = (_a = win.requestAnimationFrame) == null ? void 0 : _a.bind(win);
-    const isLog = !!((_b = axis.isLog) == null ? void 0 : _b.call(axis, "x"));
-    if (!requestFrame || !duration || !length || !orgDataCount || getCanvasFlowValueCount($$) > CANVAS_FLOW_ANIMATION_MAX_VALUES) {
-      return false;
-    }
-    const startDomain = scale.x.domain().slice(0, 2);
-    const startOrgDomain = (_d = (_c = org.xDomain) == null ? void 0 : _c.slice) == null ? void 0 : _d.call(_c);
-    const startSubXDomain = (_h = (_f = (_e = scale.subX) == null ? void 0 : _e.domain) == null ? void 0 : (_g = _f.call(_e)).slice) == null ? void 0 : _h.call(_g);
-    const focusData = state.canvasFocusKey ? state.canvasFocusData : null;
-    if (!isCanvasFlowDomain(startDomain, isLog)) {
-      return false;
-    }
-    const removed = data.targets.map((target) => target.values.splice(0, length));
-    $$.updateXDomain($$.filterTargetsToShow(data.targets), true, true);
-    const endDomain = scale.x.domain().slice(0, 2);
-    const endOrgDomain = (_j = (_i = org.xDomain) == null ? void 0 : _i.slice) == null ? void 0 : _j.call(_i);
-    data.targets.forEach((target, index) => {
-      target.values.unshift(...removed[index]);
-    });
-    if (!isCanvasFlowDomain(endDomain, isLog)) {
-      startOrgDomain && (org.xDomain = startOrgDomain);
-      scale.x.domain(startDomain);
-      startSubXDomain && scale.subX.domain(startSubXDomain);
-      axis.x.scale(scale.x);
-      return false;
-    }
-    syncCanvasFlowYDomains($$);
-    let finished = false;
-    const started = getCanvasAnimationTime();
-    const finish = () => {
-      var _a2, _b2;
-      if (finished) {
-        return;
-      }
-      finished = true;
-      data.targets.forEach((target) => {
-        target.values.splice(0, length);
-      });
-      endOrgDomain && (org.xDomain = endOrgDomain);
-      scale.x.domain(endDomain);
-      (_b2 = (_a2 = scale.subX) == null ? void 0 : _a2.domain) == null ? void 0 : _b2.call(_a2, endOrgDomain != null ? endOrgDomain : endDomain);
-      axis.x.scale(scale.x);
-      state.dirty.data = true;
-      state._eventRectFingerprint = null;
-      state.canvasShape = null;
-      state._cachedDrawShape = null;
-      $$.redraw({
-        withLegend: true,
-        withTransition: false,
-        withTrimXDomain: false,
-        withUpdateOrgXDomain: true,
-        withUpdateXAxis: true,
-        withUpdateXDomain: true
-      });
-      $$.updateTypesElements();
-      state.canvasFlowFrame = null;
-      state.canvasFlowFinish = null;
-      state.flowing = false;
-      $$.updateCanvasFlowFocus();
-      done.call($$.api);
-    };
-    const render = (timestamp) => {
-      const ratio = Math.min(1, Math.max(0, (timestamp - started) / duration));
-      const domain = interpolateCanvasFlowDomain(startDomain, endDomain, ratio, isLog);
-      scale.x.domain(domain);
-      axis.x.scale(scale.x);
-      state.canvasShape = null;
-      state._cachedDrawShape = null;
-      state._canvasVisibleRangeCache = null;
-      state._canvasXTickValuesCache = null;
-      $$.renderCanvasFrame(void 0, focusData, false);
-      if (ratio < 1) {
-        state.canvasFlowFrame = requestFrame(render);
-      } else {
-        finish();
-      }
-    };
-    startOrgDomain && (org.xDomain = startOrgDomain);
-    scale.x.domain(startDomain);
-    startSubXDomain && scale.subX.domain(startSubXDomain);
-    axis.x.scale(scale.x);
-    state.flowing = true;
-    state.cancelClick = true;
-    state.canvasFlowFinish = finish;
-    state.canvasFlowFrame = requestFrame(render);
-    return true;
-  },
-  /**
    * Initialize canvas renderers, theme, hit detector and event bindings.
    * @private
    */
   initCanvas() {
-    var _a;
+    var _a, _b, _c, _d, _e, _f, _g;
     const $$ = this;
     const { config, state, $el } = $$;
     const container = $el.chart.node();
@@ -20013,19 +20114,26 @@ const canvasInternal = {
     $$.canvasEngine.init(container, state.current.width, $$.getCanvasSurfaceHeight());
     $el.canvas = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)($$.canvasEngine.canvas);
     $$.canvasTheme = new CanvasTheme();
-    $$.canvasTheme.load(container, config.canvas_theme);
+    $$.canvasTheme.load(
+      container,
+      config.canvas_theme,
+      (_f = (_c = (_b = (_a = $$.getCustomTypeParts) == null ? void 0 : _a.call($$)) == null ? void 0 : _b.canvas) == null ? void 0 : _c.theme) != null ? _f : (_e = (_d = $$.getAxisTypeParts) == null ? void 0 : _d.call($$).find((part) => {
+        var _a2;
+        return (_a2 = part.canvas) == null ? void 0 : _a2.theme;
+      })) == null ? void 0 : _e.canvas.theme
+    );
     $$.canvasAxisRenderer = new CanvasAxisRenderer($$.canvasEngine, $$.canvasTheme);
     $$.canvasRenderer = new CanvasRenderer($$.canvasEngine, $$.canvasTheme);
     $$.hitDetector = new HitDetector();
     $$.bindCanvasEvents();
-    config.zoom_enabled && ((_a = $$.bindZoomEvent) == null ? void 0 : _a.call($$));
+    config.zoom_enabled && ((_g = $$.bindZoomEvent) == null ? void 0 : _g.call($$));
   },
   /**
    * Warn about options that canvas mode does not support yet.
    * @private
    */
   warnUnsupportedCanvasOptions() {
-    var _a, _b, _c, _d;
+    var _a, _b, _c;
     const { config } = this;
     const unsupported = [
       [
@@ -20043,8 +20151,7 @@ const canvasInternal = {
       [config.boost_useCssRule, "boost.useCssRule"],
       [(_a = this.hasArcType) == null ? void 0 : _a.call(this), "arc charts"],
       [(_b = this.hasType) == null ? void 0 : _b.call(this, "radar"), "radar chart"],
-      [(_c = this.hasType) == null ? void 0 : _c.call(this, "polar"), "polar chart"],
-      [(_d = this.hasType) == null ? void 0 : _d.call(this, "funnel"), "funnel chart"]
+      [(_c = this.hasType) == null ? void 0 : _c.call(this, "polar"), "polar chart"]
     ];
     unsupported.forEach(([condition, name]) => {
       condition && warn(`canvas mode: ${name} is not yet supported.`);
@@ -20073,11 +20180,11 @@ const canvasInternal = {
       (_a = config.onout) == null ? void 0 : _a.bind($$.api)(event);
     });
     canvas2.addEventListener("mousedown", (event) => {
-      var _a;
+      var _a, _b;
       if ((_a = $$.onCanvasSubchartBrushStart) == null ? void 0 : _a.call($$, event)) {
         return;
       }
-      $$.onCanvasSelectionDragStart(event);
+      (_b = $$.onCanvasSelectionDragStart) == null ? void 0 : _b.call($$, event);
     });
     canvas2.addEventListener("click", $$.onCanvasClick.bind($$));
     canvas2.addEventListener("pointerdown", $$.onCanvasPointerDown.bind($$));
@@ -20261,7 +20368,8 @@ const canvasInternal = {
           id,
           hidden,
           width,
-          height
+          height,
+          text: rect
         };
       });
       const areaLength = isRightOrInset ? $$.getLegendHeight() : $$.getLegendWidth();
@@ -20304,7 +20412,8 @@ const canvasInternal = {
       const yForLegend = state.isLegendRight || state.isLegendInset ? (id) => sizes.margins[sizes.steps[id]] + sizes.offsets[id] : (id) => dimension.max.height * sizes.steps[id];
       const titleX = 4 + itemTileSize.width;
       const tileCenterY = 9;
-      measured.forEach(({ id, hidden }) => {
+      const getTitleY = (id, text) => text ? 14 - text.ascent - (sizes.heights[id] - text.height) / 2 : 0;
+      measured.forEach(({ id, hidden, text }) => {
         const x = hidden ? 0 : xForLegend(id);
         const y = hidden ? 0 : yForLegend(id);
         itemLayouts[id] = {
@@ -20316,7 +20425,7 @@ const canvasInternal = {
           },
           title: {
             x: titleX,
-            y: 0,
+            y: hidden ? 0 : getTitleY(id, text),
             height: sizes.heights[id]
           },
           tile: {
@@ -20416,6 +20525,689 @@ const canvasInternal = {
       );
     }
   },
+  /**
+   * Dispatch canvas data.onout callback for the current hovered row.
+   * @param {HTMLCanvasElement} canvas Canvas element
+   * @private
+   */
+  dispatchCanvasDataOut(canvas2) {
+    const $$ = this;
+    const { config, state } = $$;
+    const d = state.canvasDataHover;
+    if (!d) {
+      return;
+    }
+    state.canvasDataHover = null;
+    state.canvasDataHoverKey = null;
+    config.interaction_enabled && callFn(config.data_onout, $$.api, d, canvas2);
+  },
+  /**
+   * Dispatch canvas data.onover callback when the hovered row changes.
+   * @param {object} d Data row
+   * @param {HTMLCanvasElement} canvas Canvas element
+   * @private
+   */
+  dispatchCanvasDataOver(d, canvas2) {
+    const $$ = this;
+    const { config, state } = $$;
+    const key = getCanvasDataKey(d);
+    if (state.canvasDataHoverKey === key) {
+      return;
+    }
+    $$.dispatchCanvasDataOut(canvas2);
+    state.canvasDataHover = d;
+    state.canvasDataHoverKey = key;
+    config.interaction_enabled && d && callFn(config.data_onover, $$.api, d, canvas2);
+  },
+  /**
+   * Dispatch canvas data.onclick callback for a pointer position.
+   * @param {Event} event Input event
+   * @param {boolean} markInputClick Whether to suppress following compatibility click
+   * @returns {object|null} Clicked data row
+   * @private
+   */
+  dispatchCanvasDataClick(event, markInputClick = false) {
+    var _a;
+    const $$ = this;
+    const { config, $el } = $$;
+    const canvas2 = $el.canvas.node();
+    const d = getCanvasEventDatum($$, event, true);
+    if (!d || isDuplicateCanvasInputClick($$, d)) {
+      return d;
+    }
+    if (config.interaction_enabled) {
+      const dataRows = config.data_selection_grouped ? $$.filterTargetsToShow($$.data.targets).map((target) => target.values[d.index]).filter(Boolean) : [d];
+      (_a = $$.toggleCanvasSelection) == null ? void 0 : _a.call($$, dataRows);
+      dataRows.forEach((row) => callFn(config.data_onclick, $$.api, row, canvas2));
+      markInputClick && markCanvasInputClick($$, d);
+    }
+    return d;
+  },
+  /**
+   * Handle canvas click and dispatch shape-level data onclick.
+   * @param {MouseEvent} event Mouse click event
+   * @private
+   */
+  onCanvasClick(event) {
+    var _a;
+    const $$ = this;
+    const { config, state } = $$;
+    state.event = event;
+    if (state.flowing || state.cancelClick) {
+      state.cancelClick = false;
+      return;
+    }
+    $$.dispatchCanvasDataClick(event);
+    (_a = config.onclick) == null ? void 0 : _a.bind($$.api)(event);
+  },
+  /**
+   * Start non-mouse pointer-driven canvas subchart brushing.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerDown(event) {
+    var _a, _b;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    const $$ = this;
+    const canvas2 = $$.$el.canvas.node();
+    if (!((_a = $$.startCanvasSubchartBrush) == null ? void 0 : _a.call($$, event))) {
+      return;
+    }
+    const pointerId = event.pointerId;
+    const matchesPointer = (event2) => event2.pointerId === pointerId;
+    const move = (event2) => {
+      var _a2;
+      matchesPointer(event2) && ((_a2 = $$.updateCanvasSubchartBrush) == null ? void 0 : _a2.call($$, event2));
+    };
+    const end = (event2) => {
+      var _a2;
+      if (matchesPointer(event2)) {
+        (_a2 = $$.endCanvasSubchartBrush) == null ? void 0 : _a2.call($$, event2);
+        cleanup();
+      }
+    };
+    const cancel = (event2) => {
+      var _a2;
+      if (matchesPointer(event2)) {
+        (_a2 = $$.cancelCanvasSubchartBrush) == null ? void 0 : _a2.call($$, event2);
+        cleanup();
+      }
+    };
+    function cleanup() {
+      var _a2;
+      win.removeEventListener("pointermove", move);
+      win.removeEventListener("pointerup", end);
+      win.removeEventListener("pointercancel", cancel);
+      try {
+        (_a2 = canvas2.releasePointerCapture) == null ? void 0 : _a2.call(canvas2, pointerId);
+      } catch (e) {
+      }
+    }
+    try {
+      (_b = canvas2.setPointerCapture) == null ? void 0 : _b.call(canvas2, pointerId);
+    } catch (e) {
+    }
+    win.addEventListener("pointermove", move);
+    win.addEventListener("pointerup", end);
+    win.addEventListener("pointercancel", cancel);
+  },
+  /**
+   * Handle non-mouse pointer entering the canvas.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerEnter(event) {
+    var _a;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    this.state.event = event;
+    (_a = this.config.onover) == null ? void 0 : _a.bind(this.api)(event);
+  },
+  /**
+   * Handle non-mouse pointer movement over the canvas.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerMove(event) {
+    var _a;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    if ((_a = this.updateCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      return;
+    }
+    this.onCanvasMouseMove(event);
+  },
+  /**
+   * Handle non-mouse pointer click.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerUp(event) {
+    var _a, _b;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    this.state.event = event;
+    if ((_a = this.endCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      (_b = this.config.onout) == null ? void 0 : _b.bind(this.api)(event);
+      return;
+    }
+    this.dispatchCanvasDataClick(event, true);
+    this.dispatchCanvasDataOut(this.$el.canvas.node());
+  },
+  /**
+   * Handle non-mouse pointer leaving the canvas.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerOut(event) {
+    var _a;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    if (this.state.canvasSubchartBrushDragging) {
+      return;
+    }
+    this.state.event = event;
+    this.onCanvasMouseOut();
+    (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
+  },
+  /**
+   * Handle non-mouse pointer cancellation.
+   * @param {PointerEvent} event Pointer event
+   * @private
+   */
+  onCanvasPointerCancel(event) {
+    var _a, _b;
+    if (!shouldHandleCanvasPointerEvent(this, event)) {
+      return;
+    }
+    this.state.event = event;
+    if ((_a = this.cancelCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      (_b = this.config.onout) == null ? void 0 : _b.bind(this.api)(event);
+      return;
+    }
+    this.onCanvasPointerOut(event);
+  },
+  /**
+   * Handle touch start over the canvas.
+   * @param {TouchEvent} event Touch event
+   * @private
+   */
+  onCanvasTouchStart(event) {
+    var _a, _b, _c;
+    if (event.touches.length > 1) {
+      return;
+    }
+    this.state.event = event;
+    if ((_a = this.startCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      return;
+    }
+    if ((_b = this.startCanvasSelectionDrag) == null ? void 0 : _b.call(this, event)) {
+      return;
+    }
+    (_c = this.config.onover) == null ? void 0 : _c.bind(this.api)(event);
+    this.onCanvasMouseMove(event);
+  },
+  /**
+   * Handle touch move over the canvas.
+   * @param {TouchEvent} event Touch event
+   * @private
+   */
+  onCanvasTouchMove(event) {
+    var _a, _b;
+    if (event.touches.length > 1) {
+      return;
+    }
+    if ((_a = this.updateCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      return;
+    }
+    if ((_b = this.updateCanvasSelectionDrag) == null ? void 0 : _b.call(this, event)) {
+      return;
+    }
+    this.onCanvasMouseMove(event);
+  },
+  /**
+   * Handle touch end over the canvas.
+   * @param {TouchEvent} event Touch event
+   * @private
+   */
+  onCanvasTouchEnd(event) {
+    var _a, _b, _c, _d, _e;
+    this.state.event = event;
+    if ((_a = this.endCanvasSubchartBrush) == null ? void 0 : _a.call(this, event)) {
+      (_b = this.config.onout) == null ? void 0 : _b.bind(this.api)(event);
+      return;
+    }
+    if ((_c = this.endCanvasSelectionDrag) == null ? void 0 : _c.call(this, event)) {
+      (_d = this.config.onout) == null ? void 0 : _d.bind(this.api)(event);
+      return;
+    }
+    this.dispatchCanvasDataClick(event, true);
+    this.dispatchCanvasDataOut(this.$el.canvas.node());
+    (_e = this.config.onout) == null ? void 0 : _e.bind(this.api)(event);
+  },
+  /**
+   * Handle touch cancellation.
+   * @param {TouchEvent} event Touch event
+   * @private
+   */
+  onCanvasTouchCancel(event) {
+    var _a, _b, _c;
+    this.state.event = event;
+    (_a = this.cancelCanvasSubchartBrush) == null ? void 0 : _a.call(this, event);
+    (_b = this.endCanvasSelectionDrag) == null ? void 0 : _b.call(this, event);
+    this.onCanvasMouseOut();
+    (_c = this.config.onout) == null ? void 0 : _c.bind(this.api)(event);
+  },
+  /**
+   * Update canvas focus state and tooltip on pointer movement.
+   * @param {Event} event Mouse, pointer or touch move event
+   * @private
+   */
+  onCanvasMouseMove(event) {
+    var _a, _b, _c, _d, _e, _f;
+    const $$ = this;
+    const { config, state, $el } = $$;
+    const canvas2 = $el.canvas.node();
+    state.event = event;
+    if (state.flowing) {
+      return;
+    }
+    if (state.canvasSelectionDragging) {
+      return;
+    }
+    if ((_a = $$.updateCanvasSubchartCursor) == null ? void 0 : _a.call($$, event)) {
+      $$.dispatchCanvasDataOut(canvas2);
+      if (state.canvasFocusKey) {
+        state.canvasFocusKey = null;
+        $$.clearCanvasFocus();
+      }
+      (_b = $$.hideTooltip) == null ? void 0 : _b.call($$);
+      return;
+    }
+    const rawPoint = getCanvasEventPoint($$, event);
+    const point = rawPoint && (((_c = $$.getCanvasMainPointFromSubchart) == null ? void 0 : _c.call($$, rawPoint)) || rawPoint);
+    const d = point ? getCanvasHoverDatumFromPoint($$, point) : null;
+    if (!d) {
+      $$.dispatchCanvasDataOut(canvas2);
+      if (state.canvasFocusKey) {
+        state.canvasFocusKey = null;
+        $$.clearCanvasFocus();
+      }
+      if (rawPoint && config.axis_tooltip && isCanvasAxisTooltipArea($$, rawPoint)) {
+        $$.renderCanvasAxisTooltip(rawPoint);
+        (_d = $$.hideTooltip) == null ? void 0 : _d.call($$);
+        return;
+      }
+      (_e = $$.hideTooltip) == null ? void 0 : _e.call($$);
+      return;
+    }
+    $$.dispatchCanvasDataOver(d, canvas2);
+    const selectedData = getCanvasTooltipData($$, d);
+    const focusData = getCanvasFocusData($$, d, selectedData);
+    const focusKey = focusData.map((v) => `${v.id}:${v.index}`).join("|");
+    if (state.canvasFocusKey !== focusKey || config.axis_tooltip) {
+      state.canvasFocusKey = focusKey;
+      $$.renderCanvasFocus(focusData, point);
+    }
+    (_f = $$.showTooltip) == null ? void 0 : _f.call($$, selectedData, canvas2);
+  },
+  /**
+   * Clear focus and tooltip state when the pointer leaves the canvas.
+   * @private
+   */
+  onCanvasMouseOut() {
+    var _a;
+    const canvas2 = this.$el.canvas.node();
+    canvas2.style.cursor = "";
+    this.dispatchCanvasDataOut(canvas2);
+    if (this.state.canvasFocusKey) {
+      this.state.canvasFocusKey = null;
+      this.clearCanvasFocus();
+    } else if (this.config.axis_tooltip) {
+      this.clearCanvasFocus();
+    }
+    (_a = this.hideTooltip) == null ? void 0 : _a.call(this);
+  },
+  /**
+   * Show canvas tooltip from linked tooltip propagation.
+   * @param {number} index Data index
+   * @returns {boolean} Whether linked tooltip was shown
+   * @private
+   */
+  showCanvasLinkedTooltip(index) {
+    var _a, _b, _c, _d;
+    const $$ = this;
+    const { $el, state } = $$;
+    const canvas2 = (_a = $el.canvas) == null ? void 0 : _a.node();
+    const targetsToShow = $$.filterTargetsToShow($$.data.targets);
+    const d = targetsToShow.map((target) => target.values[index]).find(Boolean);
+    if (!canvas2 || !d) {
+      (_b = $$.hideTooltip) == null ? void 0 : _b.call($$);
+      return false;
+    }
+    const selectedData = getCanvasTooltipData($$, d);
+    const focus = selectedData.find((v) => v && hasCanvasDrawableValue($$, v)) || selectedData[0];
+    if (!selectedData.length || !focus) {
+      (_c = $$.hideTooltip) == null ? void 0 : _c.call($$);
+      return false;
+    }
+    const { left, top } = getBoundingRect(canvas2, true);
+    const point = getRenderDataPoint($$, focus);
+    const eventPoint = [
+      state.margin.left + point.x,
+      state.margin.top + point.y
+    ];
+    state.event = {
+      clientX: left + eventPoint[0],
+      clientY: top + eventPoint[1],
+      currentTarget: canvas2,
+      target: canvas2
+    };
+    state.canvasFocusKey = selectedData.map((v) => `${v.id}:${v.index}`).join("|");
+    $$.renderCanvasFocus(selectedData, eventPoint);
+    (_d = $$.showTooltip) == null ? void 0 : _d.call($$, selectedData, canvas2);
+    return true;
+  },
+  /**
+   * Draw drag-zoom brush overlay on the cached canvas frame.
+   * @param {number} start Start coordinate
+   * @param {number} end End coordinate
+   * @private
+   */
+  renderCanvasZoomBrush(start, end) {
+    const $$ = this;
+    $$.canvasEngine.withOverlay((ctx) => {
+      $$.canvasRenderer.withContext(ctx, () => {
+        $$.canvasRenderer.drawZoomBrush($$, start, end);
+      });
+    });
+  },
+  /**
+   * Clear drag-zoom brush overlay.
+   * @private
+   */
+  clearCanvasZoomBrush() {
+    this.canvasEngine.clearOverlay();
+  },
+  /**
+   * Draw a complete canvas frame and optionally rebuild hit indexes.
+   * @param {object} shape Cached draw shape object
+   * @param {Array} focusData Focused data rows
+   * @param {boolean} rebuildHit Whether to rebuild hit indexes
+   * @private
+   */
+  renderCanvasFrame(shape, focusData, rebuildHit = false) {
+    var _a, _b, _c, _d, _e, _f, _g, _h;
+    const $$ = this;
+    const { state } = $$;
+    const drawShape = shape || state.canvasShape || $$.getDrawShape();
+    state.canvasShape = drawShape;
+    state._canvasVisibleRangeCache = null;
+    state._canvasXTickValuesCache = null;
+    $$.canvasEngine.beginFrame(state.current.width, $$.getCanvasSurfaceHeight());
+    try {
+      $$.canvasRenderer.drawBackground($$);
+      $$.canvasAxisRenderer.drawTitle($$);
+      state.hasAxis && $$.canvasAxisRenderer.draw($$);
+      $$.canvasRenderer.draw($$, drawShape);
+      state.hasAxis && $$.config.grid_lines_front && ((_b = (_a = $$.getCanvasFeature) == null ? void 0 : _a.call($$, "grid")) == null ? void 0 : _b.drawLines.call($$, $$.canvasAxisRenderer));
+      (_d = (_c = $$.getCanvasFeature) == null ? void 0 : _c.call($$, "subchart")) == null ? void 0 : _d.draw.call($$, $$.canvasRenderer, drawShape);
+      state.hasAxis && ((_f = (_e = $$.getCanvasFeature) == null ? void 0 : _e.call($$, "subchart")) == null ? void 0 : _f.drawXAxis.call($$, $$.canvasAxisRenderer));
+      state.hasAxis && ((_h = (_g = $$.getCanvasFeature) == null ? void 0 : _g.call($$, "subchart")) == null ? void 0 : _h.drawYAxes.call($$, $$.canvasAxisRenderer));
+      $$.canvasRenderer.drawEmptyLabel($$);
+      rebuildHit && $$.hitDetector.rebuild($$, drawShape);
+    } finally {
+      $$.canvasEngine.endFrame();
+    }
+    $$.canvasEngine.clearOverlay();
+    state.canvasFocusMainRedraw = false;
+    focusData && $$.renderCanvasFocus(focusData);
+  },
+  /**
+   * Restore the cached frame and draw focus overlays.
+   * @param {Array} focusData Focused data rows
+   * @param {Array} point Canvas-local pointer coordinate
+   * @private
+   */
+  renderCanvasFocus(focusData, point) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+    const $$ = this;
+    const { state } = $$;
+    const withMainRedraw = (_b = (_a = $$.canvasRenderer).hasExpandedShapeFocus) == null ? void 0 : _b.call(_a, $$, focusData);
+    state.canvasFocusData = focusData;
+    if (withMainRedraw || state.canvasFocusMainRedraw) {
+      const drawShape = state.canvasShape || $$.getDrawShape();
+      $$.canvasEngine.beginFrame(state.current.width, $$.getCanvasSurfaceHeight());
+      try {
+        $$.canvasRenderer.drawBackground($$);
+        $$.canvasAxisRenderer.drawTitle($$);
+        state.hasAxis && $$.canvasAxisRenderer.draw($$);
+        $$.canvasRenderer.draw($$, drawShape, withMainRedraw ? focusData : void 0);
+        state.hasAxis && $$.config.grid_lines_front && ((_d = (_c = $$.getCanvasFeature) == null ? void 0 : _c.call($$, "grid")) == null ? void 0 : _d.drawLines.call($$, $$.canvasAxisRenderer));
+        (_f = (_e = $$.getCanvasFeature) == null ? void 0 : _e.call($$, "subchart")) == null ? void 0 : _f.draw.call($$, $$.canvasRenderer, drawShape);
+        state.hasAxis && ((_h = (_g = $$.getCanvasFeature) == null ? void 0 : _g.call($$, "subchart")) == null ? void 0 : _h.drawXAxis.call($$, $$.canvasAxisRenderer));
+        state.hasAxis && ((_j = (_i = $$.getCanvasFeature) == null ? void 0 : _i.call($$, "subchart")) == null ? void 0 : _j.drawYAxes.call($$, $$.canvasAxisRenderer));
+        $$.canvasRenderer.drawEmptyLabel($$);
+      } finally {
+        $$.canvasEngine.endFrame();
+      }
+    }
+    state.canvasFocusMainRedraw = !!withMainRedraw;
+    $$.canvasEngine.withOverlay((ctx) => {
+      $$.canvasRenderer.withContext(ctx, () => {
+        $$.canvasRenderer.drawFocus($$, focusData);
+      });
+      $$.canvasAxisRenderer.withContext(ctx, () => {
+        $$.canvasAxisRenderer.drawFocusedXAxisTick($$, focusData);
+        point && $$.canvasAxisRenderer.drawAxisTooltip($$, point);
+      });
+    });
+  },
+  /**
+   * Draw only the canvas axis tooltip overlay.
+   * @param {Array} point Canvas-local pointer coordinate
+   * @private
+   */
+  renderCanvasAxisTooltip(point) {
+    const $$ = this;
+    $$.canvasEngine.withOverlay((ctx) => {
+      $$.canvasAxisRenderer.withContext(ctx, () => {
+        $$.canvasAxisRenderer.drawAxisTooltip($$, point);
+      });
+    });
+  },
+  /**
+   * Restore the cached canvas frame without focus overlays.
+   * @private
+   */
+  clearCanvasFocus() {
+    var _a;
+    const $$ = this;
+    if ($$.state.canvasFocusMainRedraw) {
+      $$.state.canvasFocusMainRedraw = false;
+      $$.renderCanvasFrame(void 0, null, false);
+    } else {
+      (_a = $$.canvasEngine) == null ? void 0 : _a.clearOverlay();
+    }
+  },
+  /**
+   * Resize canvas surfaces and reload canvas theme values.
+   * @private
+   */
+  resizeCanvas() {
+    var _a, _b;
+    const $$ = this;
+    const { config, state, $el } = $$;
+    const container = $el.chart.node();
+    $$.clearResizePreview();
+    $el.chart.style("min-height", `${state.current.height}px`);
+    (_a = $$.canvasEngine) == null ? void 0 : _a.resize(state.current.width, $$.getCanvasSurfaceHeight());
+    (_b = $$.canvasTheme) == null ? void 0 : _b.reload(container, config.canvas_theme);
+  }
+};
+let canvas = () => {
+  extend(ChartInternal.prototype, canvasInternal);
+  return (canvas = () => "canvas")();
+};
+
+;// ./src/canvas/selection.ts
+
+
+
+
+
+
+
+
+
+const CANVAS_SELECTABLE_TYPE_FILTERS = [
+  isCanvasPointType,
+  isCanvasBarType,
+  isCanvasCandlestickType,
+  isCanvasTreemapType
+];
+const canvasSelectionDragRows = /* @__PURE__ */ new WeakMap();
+function getCanvasSelectionDragDelta($$, dataRows) {
+  const previousKeys = $$.state.canvasSelectionDragIncluded;
+  const previousRows = canvasSelectionDragRows.get($$) || /* @__PURE__ */ new Map();
+  const currentRows = /* @__PURE__ */ new Map();
+  const included = /* @__PURE__ */ new Set();
+  const rows = [];
+  dataRows.filter((d) => isCanvasSelectableData($$, d)).forEach((d) => {
+    const key = getCanvasDataKey(d);
+    if (key) {
+      included.add(key);
+      !currentRows.has(key) && currentRows.set(key, d);
+    }
+  });
+  currentRows.forEach((d, key) => {
+    !previousKeys.has(key) && rows.push(d);
+  });
+  previousRows.forEach((d, key) => {
+    !included.has(key) && rows.push(d);
+  });
+  canvasSelectionDragRows.set($$, currentRows);
+  return { included, rows };
+}
+function getCanvasSelectionIds(ids) {
+  return ids ? Array.isArray(ids) ? ids : [ids] : null;
+}
+function isCanvasSelectableData($$, d) {
+  return d && hasCanvasDrawableValue($$, d) && isCanvasTargetSupported($$, d, CANVAS_SELECTABLE_TYPE_FILTERS) && CANVAS_SELECTABLE_TYPE_FILTERS.some((filter) => filter($$, d)) && $$.config.data_selection_isselectable.bind($$.api)(d);
+}
+function eachCanvasSelectableData($$, callback) {
+  $$.filterTargetsToShow($$.data.targets).filter((target) => isCanvasTargetSupported($$, target, CANVAS_SELECTABLE_TYPE_FILTERS)).forEach((target) => {
+    target.values.forEach((d) => {
+      isCanvasSelectableData($$, d) && callback(d);
+    });
+  });
+}
+function drawSelections(renderer, $$, shape) {
+  var _a, _b;
+  const selectedData = (_a = $$.getCanvasSelectedData) == null ? void 0 : _a.call($$);
+  if (!$$.config.data_selection_enabled || !(selectedData == null ? void 0 : selectedData.length) || $$.state.customType || $$.state.hasTreemap) {
+    return;
+  }
+  const { ctx, painter, theme: { style } } = renderer;
+  const { margin } = $$.state;
+  const isBar = isCanvasBarType.bind(null, $$);
+  const isCandlestick = isCanvasCandlestickType.bind(null, $$);
+  const barPoints = selectedData.some(isBar) ? $$.generateGetBarPoints(
+    getCanvasShapeIndices($$, shape, TYPE.BAR, isBar),
+    false
+  ) : null;
+  const candlestickPoints = selectedData.some(isCandlestick) ? (_b = $$.generateGetCandlestickPoints) == null ? void 0 : _b.call(
+    $$,
+    getCanvasShapeIndices($$, shape, TYPE.CANDLESTICK, isCandlestick),
+    false
+  ) : null;
+  const getRadius = barPoints ? getBarRadiusResolver($$) : null;
+  const stackingRadiusSet = getRadius ? getStackingBarRadiusSet($$) : /* @__PURE__ */ new Set();
+  painter.withTranslation(margin.left, margin.top, () => {
+    selectedData.forEach((d) => {
+      var _a2, _b2, _c, _d, _e, _f, _g;
+      const color = $$.color(d.id);
+      if (isBar(d) && barPoints) {
+        const geometry = getCanvasBarGeometry($$, barPoints, d, d.index);
+        if (!geometry) {
+          return;
+        }
+        const { points, rect } = geometry;
+        const corners = getRadius ? getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet).corners : 0;
+        getRadius ? painter.fillRoundRect(rect, corners, { fill: "#fff", alpha: 0.3 }) : painter.fillRect(rect, { fill: "#fff", alpha: 0.3 });
+        getRadius ? painter.strokeRoundRect(rect, corners, { stroke: color, lineWidth: 2 }) : painter.strokeRect(rect, { stroke: color, lineWidth: 2 });
+      } else if (isCandlestick(d) && candlestickPoints) {
+        const value = (_a2 = $$.getCandlestickData) == null ? void 0 : _a2.call($$, d);
+        if (!value) {
+          return;
+        }
+        const geometry = getCanvasCandlestickGeometry($$, candlestickPoints, d, d.index);
+        if (!geometry) {
+          return;
+        }
+        const { body, wickStart, wickEnd } = geometry;
+        painter.strokePath(() => {
+          painter.traceLine(wickStart[0], wickStart[1], wickEnd[0], wickEnd[1]);
+        }, { stroke: color, lineWidth: 3 });
+        painter.fillRect(body, { fill: "#fff", alpha: 0.3 });
+        painter.strokeRect(body, { stroke: color, lineWidth: 2 });
+      } else if (isCanvasPointType($$, d)) {
+        const pointType = getPointType($$, { id: d.id });
+        const { x, y } = getRenderDataPoint($$, d);
+        const r = (_c = (_b2 = $$.pointR) == null ? void 0 : _b2.call($$, d)) != null ? _c : 2.5;
+        const selectR = (_e = (_d = $$.pointSelectR) == null ? void 0 : _d.call($$, d)) != null ? _e : r * 2;
+        if (!isFiniteCanvasCoordinate(x, y)) {
+          return;
+        }
+        drawPointPattern(painter, "circle", x, y, selectR, {
+          fill: style.selectedPoint.fill,
+          lineWidth: style.selectedPoint.lineWidth,
+          stroke: style.selectedPoint.stroke || color
+        });
+        if (!((_f = $$.isPointFocusOnly) == null ? void 0 : _f.call($$))) {
+          drawPointPattern(painter, pointType, x, y, r, {
+            fill: style.shape.pointFillColor || color,
+            stroke: style.shape.pointStrokeColor || color,
+            lineWidth: (_g = style.shape.pointLineWidth) != null ? _g : 1
+          });
+        }
+      }
+    });
+    ctx.globalAlpha = 1;
+  });
+}
+function drawSelectionDragArea(renderer, $$, rect) {
+  const { margin, width, height } = $$.state;
+  const plot = {
+    x: margin.left,
+    y: margin.top,
+    w: width,
+    h: height
+  };
+  const x = Math.max(plot.x, rect.x);
+  const y = Math.max(plot.y, rect.y);
+  const right = Math.min(plot.x + plot.w, rect.x + rect.w);
+  const bottom = Math.min(plot.y + plot.h, rect.y + rect.h);
+  if (right <= x || bottom <= y) {
+    return;
+  }
+  renderer.painter.fillRect({
+    x,
+    y,
+    w: right - x,
+    h: bottom - y
+  }, {
+    fill: renderer.theme.style.zoomBrush.fill,
+    alpha: renderer.theme.style.zoomBrush.opacity
+  });
+}
+/* harmony default export */ var selection = ({
   /**
    * Get selected canvas data rows.
    * @param {string} targetId Target id
@@ -20664,62 +21456,723 @@ const canvasInternal = {
     return true;
   },
   /**
-   * Dispatch canvas data.onout callback for the current hovered row.
-   * @param {HTMLCanvasElement} canvas Canvas element
+   * Start mouse-driven canvas draggable selection.
+   * @param {MouseEvent} event Mouse event
    * @private
    */
-  dispatchCanvasDataOut(canvas2) {
+  onCanvasSelectionDragStart(event) {
     const $$ = this;
-    const { config, state } = $$;
-    const d = state.canvasDataHover;
-    if (!d) {
+    const { state } = $$;
+    if (!$$.startCanvasSelectionDrag(event)) {
       return;
     }
-    state.canvasDataHover = null;
-    state.canvasDataHoverKey = null;
-    config.interaction_enabled && callFn(config.data_onout, $$.api, d, canvas2);
+    const move = (event2) => {
+      $$.updateCanvasSelectionDrag(event2);
+    };
+    const end = (event2) => {
+      $$.endCanvasSelectionDrag(event2);
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mouseup", end);
+      state.canvasSelectionDragMoveHandler = null;
+      state.canvasSelectionDragEndHandler = null;
+    };
+    state.canvasSelectionDragMoveHandler = move;
+    state.canvasSelectionDragEndHandler = end;
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
   },
   /**
-   * Dispatch canvas data.onover callback when the hovered row changes.
-   * @param {object} d Data row
-   * @param {HTMLCanvasElement} canvas Canvas element
+   * Draw selection drag overlay on the cached canvas frame.
+   * @param {object} rect Selection rectangle
    * @private
    */
-  dispatchCanvasDataOver(d, canvas2) {
+  renderCanvasSelectionDrag(rect) {
     const $$ = this;
-    const { config, state } = $$;
-    const key = getCanvasDataKey(d);
-    if (state.canvasDataHoverKey === key) {
+    $$.canvasEngine.withOverlay((ctx) => {
+      $$.canvasRenderer.withContext(ctx, () => {
+        drawSelectionDragArea($$.canvasRenderer, $$, rect);
+      });
+    });
+  }
+});
+const selectionDraw = {
+  draw(renderer, shape) {
+    drawSelections(renderer, this, shape);
+  },
+  drawDragArea(renderer, rect) {
+    drawSelectionDragArea(renderer, this, rect);
+  }
+};
+
+;// ./src/canvas/subchart.ts
+var subchart_defProp = Object.defineProperty;
+var subchart_defProps = Object.defineProperties;
+var subchart_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var subchart_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var subchart_hasOwnProp = Object.prototype.hasOwnProperty;
+var subchart_propIsEnum = Object.prototype.propertyIsEnumerable;
+var subchart_defNormalProp = (obj, key, value) => key in obj ? subchart_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var subchart_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (subchart_hasOwnProp.call(b, prop))
+      subchart_defNormalProp(a, prop, b[prop]);
+  if (subchart_getOwnPropSymbols)
+    for (var prop of subchart_getOwnPropSymbols(b)) {
+      if (subchart_propIsEnum.call(b, prop))
+        subchart_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var subchart_spreadProps = (a, b) => subchart_defProps(a, subchart_getOwnPropDescs(b));
+
+
+
+
+
+
+
+
+
+
+
+const CANVAS_SUBCHART_HANDLE_SIZE = 6;
+const CANVAS_SUBCHART_CLICK_TOLERANCE = 2;
+const subchartBrushHandlePathCache = /* @__PURE__ */ new Map();
+function normalizeCanvasSubchartDomain($$, domain) {
+  var _a, _b;
+  if (!Array.isArray(domain) || domain.length < 2) {
+    return null;
+  }
+  const values = domain.slice(0, 2);
+  return ((_b = (_a = $$.axis) == null ? void 0 : _a.isTimeSeries) == null ? void 0 : _b.call(_a)) ? values.map((value) => parseDate.call($$, value)) : values;
+}
+function getCanvasSubchartRect($$) {
+  const { config, state } = $$;
+  if (!config.subchart_show || !state.hasAxis || state.width2 <= 0 || state.height2 <= 0) {
+    return null;
+  }
+  return {
+    x: state.margin2.left,
+    y: state.margin2.top,
+    w: state.width2,
+    h: state.height2
+  };
+}
+function isCanvasSubchartPoint($$, point) {
+  const rect = getCanvasSubchartRect($$);
+  return !!rect && point[0] >= rect.x && point[0] <= rect.x + rect.w && point[1] >= rect.y && point[1] <= rect.y + rect.h;
+}
+function getCanvasMainPointFromSubchart($$, point) {
+  const { config, state } = $$;
+  const rect = getCanvasSubchartRect($$);
+  if (config.subchart_brush_enabled !== false || !rect || !isCanvasSubchartPoint($$, point)) {
+    return null;
+  }
+  const mainCoord = getMainCoordFromSubchartCoord(
+    $$,
+    config.axis_rotated ? point[1] - rect.y : point[0] - rect.x
+  );
+  if (mainCoord === null) {
+    return null;
+  }
+  return config.axis_rotated ? [state.margin.left + state.width / 2, state.margin.top + mainCoord] : [state.margin.left + mainCoord, state.margin.top + state.height / 2];
+}
+function getCanvasSubchartBrushExtent($$) {
+  var _a, _b;
+  const rect = getCanvasSubchartRect($$);
+  const axisLength = rect ? $$.config.axis_rotated ? rect.h : rect.w : 0;
+  const extent = (_b = (_a = $$.axis) == null ? void 0 : _a.getExtent) == null ? void 0 : _b.call(_a);
+  const values = Array.isArray(extent) ? extent.slice(0, 2) : [];
+  if (values.length === 2 && values.every(Number.isFinite)) {
+    const start = Math.max(0, Math.min(axisLength, values[0]));
+    const end = Math.max(0, Math.min(axisLength, values[1]));
+    return [Math.min(start, end), Math.max(start, end)];
+  }
+  return [0, axisLength];
+}
+function getCanvasSubchartBrushCoord($$, event, clampToExtent = false) {
+  const point = getCanvasEventPoint($$, event);
+  const rect = point && getCanvasSubchartRect($$);
+  if (!point || !rect || !isCanvasSubchartPoint($$, point)) {
+    return null;
+  }
+  const raw = $$.config.axis_rotated ? point[1] - rect.y : point[0] - rect.x;
+  const [min, max] = getCanvasSubchartBrushExtent($$);
+  if (!clampToExtent && (raw < min || raw > max)) {
+    return null;
+  }
+  return Math.max(min, Math.min(max, raw));
+}
+function getCanvasSubchartDomainFromCoords($$, start, end) {
+  const coordStart = Math.min(start, end);
+  const coordEnd = Math.max(start, end);
+  return [
+    $$.scale.subX.invert(coordStart),
+    $$.scale.subX.invert(coordEnd)
+  ];
+}
+function getCanvasSubchartBrushSelection($$) {
+  const { scale, state } = $$;
+  const domain = state.domain;
+  if (!(domain == null ? void 0 : domain.length) || !scale.subX) {
+    return null;
+  }
+  const rect = getCanvasSubchartRect($$);
+  const p0 = scale.subX(domain[0]);
+  const p1 = scale.subX(domain[1]);
+  if (!rect || !Number.isFinite(p0) || !Number.isFinite(p1)) {
+    return null;
+  }
+  const [min, max] = getCanvasSubchartBrushExtent($$);
+  return [
+    Math.max(min, Math.min(max, Math.min(p0, p1))),
+    Math.max(min, Math.min(max, Math.max(p0, p1)))
+  ];
+}
+function getCanvasSubchartBrushMode($$, coord) {
+  const selection = getCanvasSubchartBrushSelection($$);
+  if (!selection) {
+    return "select";
+  }
+  const [start, end] = selection;
+  if (Math.abs(coord - start) <= CANVAS_SUBCHART_HANDLE_SIZE) {
+    return "resize-start";
+  }
+  if (Math.abs(coord - end) <= CANVAS_SUBCHART_HANDLE_SIZE) {
+    return "resize-end";
+  }
+  return coord > start && coord < end ? "move" : "select";
+}
+function clampCanvasSubchartSelection($$, start, end) {
+  const [min, max] = getCanvasSubchartBrushExtent($$);
+  return [
+    Math.max(min, Math.min(max, start)),
+    Math.max(min, Math.min(max, end))
+  ];
+}
+function getCanvasSubchartCursor($$, mode) {
+  if (/^resize/.test(mode)) {
+    return $$.config.axis_rotated ? "ns-resize" : "ew-resize";
+  }
+  return mode === "move" ? "move" : "crosshair";
+}
+function getSubchartBrushHandlePath(axis, type) {
+  const Path2DCtor = win.Path2D;
+  if (!Path2DCtor) {
+    return null;
+  }
+  const key = `${axis}:${type}`;
+  const cached = subchartBrushHandlePathCache.get(key);
+  if (cached) {
+    return cached;
+  }
+  const path = new Path2DCtor(SUBCHART_BRUSH_HANDLE_PATH[axis][type]);
+  subchartBrushHandlePathCache.set(key, path);
+  return path;
+}
+function getSubYTickFormat($$, id) {
+  var _a, _b, _c;
+  const subAxisId = id === "y2" ? "subY2" : "subY";
+  const axisFormat = (_c = (_b = (_a = $$.axis) == null ? void 0 : _a[subAxisId]) == null ? void 0 : _b.tickFormat) == null ? void 0 : _c.call(_b);
+  const configFormat = $$.config[`subchart_axis_${id}_tick_format`] || $$.config[`axis_${id}_tick_format`];
+  if (axisFormat) {
+    return axisFormat;
+  }
+  return typeof configFormat === "function" ? configFormat.bind($$.api) : ((v) => v);
+}
+function drawSubchart(renderer, $$, _shape) {
+  const { config, state } = $$;
+  void _shape;
+  if (!config.subchart_show || !state.hasAxis || state.width2 <= 0 || state.height2 <= 0) {
+    return;
+  }
+  const { ctx, painter, theme: { style } } = renderer;
+  const { margin2, width2, height2 } = state;
+  const rect = { x: margin2.left, y: margin2.top, w: width2, h: height2 };
+  $$.withSubchartTypeContext(() => {
+    var _a;
+    const targets = $$.filterTargetsToShow().filter(isCanvasRenderableTarget.bind(null, $$));
+    const shape = $$.getDrawShape();
+    (_a = $$.updateSubchartYDomain) == null ? void 0 : _a.call($$, targets);
+    painter.withState(() => {
+      painter.clipRect(rect, () => {
+        painter.withTranslation(rect.x, rect.y, () => {
+          var _a2, _b, _c, _d, _e, _f;
+          const areaTargets = targets.filter(isCanvasAreaType.bind(null, $$));
+          const areaIndices = getCanvasShapeIndices(
+            $$,
+            shape,
+            TYPE.AREA,
+            isCanvasAreaType.bind(null, $$)
+          );
+          for (const target of areaTargets) {
+            if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) {
+              continue;
+            }
+            ctx.globalAlpha = style.shape.areaOpacity * getCanvasTargetFocusOpacity($$, target);
+            ctx.fillStyle = $$.color(target.id);
+            drawCanvasArea($$, target, areaIndices, painter, true);
+          }
+          ctx.globalAlpha = 1;
+          const barTargets = targets.filter(isCanvasBarType.bind(null, $$));
+          const barIndices = getCanvasShapeIndices(
+            $$,
+            shape,
+            TYPE.BAR,
+            isCanvasBarType.bind(null, $$)
+          );
+          const getBarPoints = (_a2 = $$.generateGetBarPoints) == null ? void 0 : _a2.call($$, barIndices, true);
+          if (getBarPoints) {
+            for (const target of barTargets) {
+              ctx.globalAlpha = style.shape.barOpacity * getCanvasTargetFocusOpacity($$, target);
+              ctx.fillStyle = $$.color(target.id);
+              target.values.forEach((d, i) => {
+                var _a3;
+                if (!hasCanvasDrawableValue($$, d)) {
+                  return;
+                }
+                const geometry = getCanvasBarGeometry($$, getBarPoints, d, i);
+                const fill = ((_a3 = $$.getSubchartCandlestickBarColor) == null ? void 0 : _a3.call($$, d, true)) || ctx.fillStyle;
+                geometry && painter.fillRect(geometry.rect, { fill });
+              });
+            }
+            ctx.globalAlpha = 1;
+          }
+          const candlestickTargets = targets.filter(
+            isCanvasCandlestickType.bind(null, $$)
+          );
+          const candlestickIndices = getCanvasShapeIndices(
+            $$,
+            shape,
+            TYPE.CANDLESTICK,
+            isCanvasCandlestickType.bind(null, $$)
+          );
+          const getCandlestickPoints = (_b = $$.generateGetCandlestickPoints) == null ? void 0 : _b.call(
+            $$,
+            candlestickIndices,
+            true
+          );
+          if (getCandlestickPoints) {
+            ctx.lineWidth = style.shape.candlestickLineWidth;
+            for (const target of candlestickTargets) {
+              const targetOpacity = getCanvasTargetFocusOpacity($$, target);
+              ctx.globalAlpha = targetOpacity;
+              target.values.forEach((d, i) => {
+                var _a3;
+                const value = (_a3 = $$.getCandlestickData) == null ? void 0 : _a3.call($$, d);
+                const geometry = value && getCanvasCandlestickGeometry(
+                  $$,
+                  getCandlestickPoints,
+                  d,
+                  i
+                );
+                if (!geometry) {
+                  return;
+                }
+                const color = getCandlestickColor($$, { id: target.id }, value);
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                painter.strokePath(() => {
+                  painter.traceLine(
+                    geometry.wickStart[0],
+                    geometry.wickStart[1],
+                    geometry.wickEnd[0],
+                    geometry.wickEnd[1]
+                  );
+                });
+                painter.fillRect(geometry.body, { fill: ctx.fillStyle });
+              });
+            }
+          }
+          const lineTargets = targets.filter(isCanvasLineType.bind(null, $$));
+          const lineIndices = getCanvasShapeIndices(
+            $$,
+            shape,
+            TYPE.LINE,
+            isCanvasLineType.bind(null, $$)
+          );
+          ctx.globalAlpha = 1;
+          for (const target of lineTargets) {
+            if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) {
+              continue;
+            }
+            ctx.globalAlpha = getCanvasTargetFocusOpacity($$, target);
+            ctx.lineWidth = isCanvasTargetFocused($$, target) ? style.shape.lineFocusedWidth : style.shape.lineWidth;
+            ctx.strokeStyle = $$.color(target.id);
+            drawCanvasLine($$, target, lineIndices, painter, true);
+          }
+          ctx.globalAlpha = 1;
+          if (config.point_show && !((_c = $$.isPointFocusOnly) == null ? void 0 : _c.call($$))) {
+            const cy = (_d = $$.updateCircleY) == null ? void 0 : _d.call($$, true);
+            const cx = (_e = $$.subxx) == null ? void 0 : _e.bind($$);
+            if (cx && cy) {
+              for (const target of targets) {
+                if (!isCanvasScatterType($$, target) && !isCanvasBubbleType($$, target)) {
+                  continue;
+                }
+                const color = $$.color(target.id);
+                const pointFill = style.shape.pointFillColor || color;
+                const pointStroke = style.shape.pointStrokeColor || color;
+                const pointLineWidth = pointStroke ? (_f = style.shape.pointLineWidth) != null ? _f : 1 : 0;
+                const pointStyle = pointStroke && pointLineWidth > 0 ? {
+                  fill: pointFill,
+                  stroke: pointStroke,
+                  lineWidth: pointLineWidth
+                } : { fill: pointFill };
+                ctx.globalAlpha = getPointOpacity($$, target) * getCanvasTargetFocusOpacity($$, target);
+                target.values.forEach((d, i) => {
+                  if (!hasCanvasDrawableValue($$, d)) {
+                    return;
+                  }
+                  const x = config.axis_rotated ? cy(d, i) : cx(d);
+                  const y = config.axis_rotated ? cx(d) : cy(d, i);
+                  const r = Math.min(getTargetPointRadius($$, target, d), 3);
+                  if (isFiniteCanvasCoordinate(x, y)) {
+                    drawPointPattern(painter, "circle", x, y, r, pointStyle);
+                  }
+                });
+              }
+              ctx.globalAlpha = 1;
+            }
+          }
+        });
+      });
+      drawSubchartBrush(renderer, $$);
+    });
+  });
+}
+function drawSubchartBrush(renderer, $$) {
+  var _a, _b;
+  const { config, scale, state } = $$;
+  const domain = state.domain;
+  if (!config.subchart_show || config.subchart_brush_enabled === false || !(domain == null ? void 0 : domain.length) || !scale.subX) {
+    return;
+  }
+  const { margin2, width2, height2 } = state;
+  const p0 = scale.subX(domain[0]);
+  const p1 = scale.subX(domain[1]);
+  const axisLength = config.axis_rotated ? height2 : width2;
+  const extent = (_b = (_a = $$.axis) == null ? void 0 : _a.getExtent) == null ? void 0 : _b.call(_a);
+  const extentValues = Array.isArray(extent) && extent.length >= 2 && extent.every(Number.isFinite) ? extent.slice(0, 2) : [0, axisLength];
+  const extentStart = Math.max(0, Math.min(axisLength, Math.min(...extentValues)));
+  const extentEnd = Math.max(0, Math.min(axisLength, Math.max(...extentValues)));
+  const start = Math.max(extentStart, Math.min(extentEnd, Math.min(p0, p1)));
+  const end = Math.max(extentStart, Math.min(extentEnd, Math.max(p0, p1)));
+  const size = end - start;
+  if (size <= 0) {
+    return;
+  }
+  const rect = config.axis_rotated ? { x: margin2.left, y: margin2.top + start, w: width2, h: size } : { x: margin2.left + start, y: margin2.top, w: size, h: height2 };
+  renderer.painter.fillRect(rect, {
+    fill: renderer.theme.style.subchartBrush.fill,
+    alpha: renderer.theme.style.subchartBrush.opacity
+  });
+  if (config.subchart_showHandle) {
+    drawSubchartBrushHandle(renderer, $$, start, "start");
+    drawSubchartBrushHandle(renderer, $$, end, "end");
+  }
+}
+function drawSubchartBrushHandle(renderer, $$, coord, type) {
+  const { config, state: { margin2, width2, height2 } } = $$;
+  const { ctx, painter, theme: { style } } = renderer;
+  const isRotated = config.axis_rotated;
+  const fill = style.subchartBrush.handleFill;
+  const stroke = style.subchartBrush.handleStroke;
+  const x = isRotated ? margin2.left + width2 / 2 : margin2.left + coord;
+  const y = isRotated ? margin2.top + coord : margin2.top + height2 / 2;
+  const path = getSubchartBrushHandlePath(isRotated ? "y" : "x", type);
+  if (!path) {
+    return;
+  }
+  painter.withState(() => {
+    ctx.translate(x, y);
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = style.subchartBrush.handleLineWidth;
+    ctx.globalAlpha = style.subchartBrush.handleOpacity;
+    ctx.fill(path);
+    ctx.globalAlpha = 1;
+    ctx.stroke(path);
+  });
+}
+function drawSubchartFocus(renderer, $$, selectedData) {
+  const { config, scale, state } = $$;
+  const focus = selectedData == null ? void 0 : selectedData.find(
+    (d) => d && hasCanvasDrawableValue($$, d)
+  );
+  if (!focus || !config.subchart_show || config.subchart_grid_focus_continuous || config.subchart_brush_enabled !== false || config.grid_focus_show === false || config.subchart_grid_focus === false || !config.tooltip_show || config.axis_tooltip || !scale.subX || state.width2 <= 0 || state.height2 <= 0) {
+    return;
+  }
+  const { margin2, width2, height2 } = state;
+  const pos = scale.subX(focus.x);
+  if (!Number.isFinite(pos)) {
+    return;
+  }
+  const { painter, theme: { style } } = renderer;
+  const lineWidth = style.axis.lineWidth;
+  const x = painter.crisp(margin2.left + pos, lineWidth);
+  const y = painter.crisp(margin2.top + pos, lineWidth);
+  painter.strokePath(() => {
+    config.axis_rotated ? painter.traceLine(margin2.left, y, margin2.left + width2, y) : painter.traceLine(x, margin2.top, x, margin2.top + height2);
+  }, {
+    lineDash: style.focusGrid.dashArray,
+    lineWidth: style.focusGrid.lineWidth,
+    stroke: style.focusGrid.lineColor
+  });
+}
+function drawSubXAxis(renderer, $$) {
+  var _a, _b, _c, _d;
+  const { ctx, painter, theme: { style: { axis } } } = renderer;
+  const {
+    config,
+    format,
+    scale,
+    state: { current, margin2, width2, height2 }
+  } = $$;
+  if (!config.subchart_show || !config.subchart_axis_x_show || !scale.subX || width2 <= 0 || height2 <= 0) {
+    return;
+  }
+  const isRotated = config.axis_rotated;
+  const x = painter.crisp(margin2.left, axis.lineWidth);
+  const y = painter.crisp(margin2.top + height2, axis.lineWidth);
+  const x1 = margin2.left;
+  const x2 = margin2.left + width2;
+  const y1 = margin2.top;
+  const y2 = margin2.top + height2;
+  const rangeStart = isRotated ? y1 : x1;
+  const rangeEnd = isRotated ? y2 : x2;
+  const ticks = getSubXTickValues($$);
+  const lineTicks = getSubXTickLineValues($$, ticks, axis.tickWidth);
+  const outerTick = (_a = config.subchart_axis_x_tick_outer) != null ? _a : config.axis_x_tick_outer;
+  const tickDirection = isRotated ? config.axis_x_tick_inner ? 1 : -1 : config.axis_x_tick_inner ? -1 : 1;
+  const outerTickDirection = getXOuterTickDirection(isRotated);
+  const tickTextDirection = getXTickTextDirection(isRotated);
+  const tickTextPosition = config.axis_x_tick_text_position;
+  const tickRotate = !isRotated ? ((_b = $$.getAxisTickRotate) == null ? void 0 : _b.call($$, "x")) || 0 : 0;
+  const tickFormat = format.subXAxisTick || ((_d = (_c = $$.axis) == null ? void 0 : _c.getXAxisTickFormat) == null ? void 0 : _d.call(_c, true));
+  painter.clipRect(
+    isRotated ? getRotatedXAxisClipRect(margin2, current.width, height2) : subchart_spreadProps(subchart_spreadValues({}, getHorizontalXAxisClipRect(
+      margin2,
+      width2,
+      current.height - margin2.top
+    )), {
+      y: margin2.top
+    }),
+    () => {
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = axis.lineColor;
+      ctx.lineWidth = axis.lineWidth;
+      ctx.setLineDash([]);
+      painter.strokePath(() => {
+        if (isRotated) {
+          painter.traceLine(x, y1, x, y2);
+        } else {
+          painter.traceLine(x1, y, x2, y);
+        }
+        if (outerTick) {
+          if (isRotated) {
+            painter.traceLine(x, y1, x + AXIS_TICK_SIZE * outerTickDirection, y1);
+            painter.traceLine(x, y2, x + AXIS_TICK_SIZE * outerTickDirection, y2);
+          } else {
+            painter.traceLine(x1, y, x1, y + AXIS_TICK_SIZE * outerTickDirection);
+            painter.traceLine(x2, y, x2, y + AXIS_TICK_SIZE * outerTickDirection);
+          }
+        }
+      });
+      const tickFont = getAxisTickFont(axis, "x");
+      ctx.font = tickFont;
+      ctx.fillStyle = axis.labelColor;
+      ctx.textAlign = isRotated ? tickTextDirection > 0 ? "left" : "right" : "center";
+      ctx.textBaseline = isRotated ? "middle" : tickTextDirection > 0 ? "top" : "bottom";
+      ctx.strokeStyle = axis.tickColor;
+      ctx.lineWidth = axis.tickWidth;
+      const lineHeight = getXTickTextLineHeight(painter, getFontSize(tickFont));
+      const tickTextWidth = getXTickTextWidth($$, ticks, isRotated, scale.subX);
+      if (config.subchart_axis_x_tick_show) {
+        for (const tick of lineTicks) {
+          const tickPos = scale.subX(normalizeXValue($$, tick));
+          const tx = margin2.left + tickPos;
+          const ty = margin2.top + tickPos;
+          const pos = isRotated ? ty : tx;
+          if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
+            continue;
+          }
+          painter.strokePath(() => {
+            if (isRotated) {
+              painter.traceLine(x, ty, x + AXIS_TICK_SIZE * tickDirection, ty);
+            } else {
+              painter.traceLine(tx, y, tx, y + AXIS_TICK_SIZE * tickDirection);
+            }
+          });
+        }
+      }
+      for (const tick of ticks) {
+        const tickPos = scale.subX(normalizeXValue($$, tick));
+        const tx = margin2.left + tickPos;
+        const ty = margin2.top + tickPos;
+        const pos = isRotated ? ty : tx;
+        if (!isInAxisRange(pos, rangeStart, rangeEnd)) {
+          continue;
+        }
+        if (!config.subchart_axis_x_tick_text_show) {
+          continue;
+        }
+        const lines = getXTickTextLines(
+          $$,
+          painter,
+          tickFormat,
+          tick,
+          ticks,
+          isRotated,
+          scale.subX,
+          tickTextWidth
+        );
+        let textX;
+        let textY;
+        if (isRotated) {
+          textX = x + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.x || 0);
+          textY = ty + (tickTextPosition.y || 0);
+          ctx.textAlign = tickTextDirection > 0 ? "left" : "right";
+          ctx.textBaseline = "middle";
+        } else {
+          textX = tx + (tickTextPosition.x || 0);
+          textY = y + (AXIS_TICK_SIZE + AXIS_TICK_PADDING) * tickTextDirection + (tickTextPosition.y || 0);
+          ctx.textAlign = tickRotate ? tickRotate > 0 ? "left" : "right" : "center";
+          ctx.textBaseline = tickTextDirection > 0 ? "top" : "bottom";
+        }
+        painter.withState((textCtx) => {
+          textCtx.translate(textX, textY);
+          tickRotate && textCtx.rotate(tickRotate * Math.PI / 180);
+          lines.forEach((line, i) => {
+            textCtx.fillText(line, 0, i * lineHeight);
+          });
+        });
+      }
+    }
+  );
+}
+function drawSubYAxes(renderer, $$) {
+  const {
+    config,
+    scale,
+    state: { margin2, width2, height2 }
+  } = $$;
+  if (!config.subchart_show || width2 <= 0 || height2 <= 0) {
+    return;
+  }
+  ["y", "y2"].forEach((id) => {
+    var _a;
+    const subScale = id === "y2" ? scale.subY2 : scale.subY;
+    if (!config[`subchart_axis_${id}_show`] || !subScale) {
       return;
     }
-    $$.dispatchCanvasDataOut(canvas2);
-    state.canvasDataHover = d;
-    state.canvasDataHoverKey = key;
-    config.interaction_enabled && d && callFn(config.data_onover, $$.api, d, canvas2);
-  },
+    renderer.drawYAxis($$, id, {
+      scale: subScale,
+      ticks: getYTickValues($$, id, void 0, true, subScale, `subchart_axis_${id}`),
+      format: getSubYTickFormat($$, id),
+      index: 0,
+      outerTick: (_a = config[`subchart_axis_${id}_tick_outer`]) != null ? _a : config[`axis_${id}_tick_outer`],
+      margin: margin2,
+      width: width2,
+      height: height2,
+      prefix: `subchart_axis_${id}`,
+      tickShow: config[`subchart_axis_${id}_tick_show`],
+      tickTextShow: config[`subchart_axis_${id}_tick_text_show`],
+      tickTextPosition: config[`axis_${id}_tick_text_position`]
+    });
+  });
+}
+/* harmony default export */ var subchart = ({
   /**
-   * Dispatch canvas data.onclick callback for a pointer position.
-   * @param {Event} event Input event
-   * @param {boolean} markInputClick Whether to suppress following compatibility click
-   * @returns {object|null} Clicked data row
+   * Convert a canvas subchart point to the equivalent main plot point.
+   * @param {Array} point Canvas-local point
+   * @returns {Array|null} Main plot point or null when not applicable
    * @private
    */
-  dispatchCanvasDataClick(event, markInputClick = false) {
+  getCanvasMainPointFromSubchart(point) {
+    return getCanvasMainPointFromSubchart(this, point);
+  },
+  /**
+   * Apply the current canvas subchart selection to the main x domain.
+   * @private
+   */
+  applyCanvasSubchartDomain() {
+    const $$ = this;
+    const { axis, config, scale, state } = $$;
+    if (!config.subchart_show || !state.hasAxis || !scale.subX) {
+      return;
+    }
+    if (!state.rendered && !state.domain && config.subchart_init_range) {
+      state.domain = normalizeCanvasSubchartDomain($$, config.subchart_init_range);
+    }
+    const domain = normalizeCanvasSubchartDomain($$, state.domain);
+    if (!domain || !$$.withinRange(domain, $$.getZoomDomain("subX", true), $$.getZoomDomain("subX"))) {
+      return;
+    }
+    state.domain = domain;
+    scale.x.domain(domain);
+    axis.x.scale(scale.x);
+  },
+  /**
+   * Set the canvas subchart selection domain and redraw the main chart.
+   * @param {Array} domain Domain range
+   * @param {boolean} redraw Whether to redraw immediately
+   * @param {boolean} callCallback Whether to call subchart.onbrush
+   * @returns {Array|undefined} Applied domain range
+   * @private
+   */
+  setCanvasSubchartDomain(domain, redraw = true, callCallback = false) {
+    const $$ = this;
+    const { config, scale, state } = $$;
+    const nextDomain = normalizeCanvasSubchartDomain($$, domain);
+    if (!config.subchart_show || !nextDomain || !$$.withinRange(nextDomain, $$.getZoomDomain("subX", true), $$.getZoomDomain("subX"))) {
+      return void 0;
+    }
+    state.domain = nextDomain;
+    scale.zoom = null;
+    if (redraw) {
+      $$.redraw({
+        withTransition: false,
+        withY: config.zoom_rescale,
+        withSubchart: false,
+        withEventRect: false,
+        withDimension: false
+      });
+    }
+    callCallback && config.subchart_onbrush.bind($$.api)(state.domain);
+    return state.domain;
+  },
+  /**
+   * Clear the canvas subchart brush selection and restore the full x domain.
+   * @param {boolean} redraw Whether to redraw immediately
+   * @param {boolean} callCallback Whether to call subchart.onbrush
+   * @private
+   */
+  clearCanvasSubchartDomain(redraw = true, callCallback = false) {
     var _a;
     const $$ = this;
-    const { config, $el } = $$;
-    const canvas2 = $el.canvas.node();
-    const d = getCanvasEventDatum($$, event, true);
-    if (!d || isDuplicateCanvasInputClick($$, d)) {
-      return d;
+    const { axis, config, org, scale, state } = $$;
+    if (!config.subchart_show) {
+      return;
     }
-    if (config.interaction_enabled) {
-      const dataRows = config.data_selection_grouped ? $$.filterTargetsToShow($$.data.targets).map((target) => target.values[d.index]).filter(Boolean) : [d];
-      (_a = $$.toggleCanvasSelection) == null ? void 0 : _a.call($$, dataRows);
-      dataRows.forEach((row) => callFn(config.data_onclick, $$.api, row, canvas2));
-      markInputClick && markCanvasInputClick($$, d);
+    state.domain = void 0;
+    scale.zoom = null;
+    if ((_a = org.xDomain) == null ? void 0 : _a.length) {
+      scale.x.domain(org.xDomain);
+      axis.x.scale(scale.x);
     }
-    return d;
+    if (redraw) {
+      $$.redraw({
+        withTransition: false,
+        withUpdateXDomain: true,
+        withUpdateOrgXDomain: false,
+        withY: config.zoom_rescale,
+        withSubchart: false,
+        withEventRect: false,
+        withDimension: false
+      });
+    }
+    callCallback && config.subchart_onbrush.bind($$.api)(scale.x.orgDomain());
   },
   /**
    * Update canvas subchart brush domain from an input event.
@@ -20785,18 +22238,18 @@ const canvasInternal = {
    */
   updateCanvasSubchartCursor(event) {
     const $$ = this;
-    const canvas2 = $$.$el.canvas.node();
+    const canvas = $$.$el.canvas.node();
     if ($$.config.subchart_brush_enabled === false) {
-      canvas2.style.cursor = "";
+      canvas.style.cursor = "";
       return false;
     }
     const coord = getCanvasSubchartBrushCoord($$, event);
     if (coord === null) {
-      canvas2.style.cursor = "";
+      canvas.style.cursor = "";
       return false;
     }
     const mode = getCanvasSubchartBrushMode($$, coord);
-    canvas2.style.cursor = getCanvasSubchartCursor($$, mode);
+    canvas.style.cursor = getCanvasSubchartCursor($$, mode);
     return true;
   },
   /**
@@ -20902,512 +22355,154 @@ const canvasInternal = {
     win.addEventListener("mousemove", move);
     win.addEventListener("mouseup", end);
     return true;
+  }
+});
+const subchartDraw = {
+  draw(renderer, shape) {
+    drawSubchart(renderer, this, shape);
   },
-  /**
-   * Handle canvas click and dispatch shape-level data onclick.
-   * @param {MouseEvent} event Mouse click event
-   * @private
-   */
-  onCanvasClick(event) {
-    var _a;
-    const $$ = this;
-    const { config, state } = $$;
-    state.event = event;
-    if (state.flowing || state.cancelClick) {
-      state.cancelClick = false;
-      return;
-    }
-    $$.dispatchCanvasDataClick(event);
-    (_a = config.onclick) == null ? void 0 : _a.bind($$.api)(event);
+  drawXAxis(axisRenderer) {
+    drawSubXAxis(axisRenderer, this);
   },
-  /**
-   * Start mouse-driven canvas draggable selection.
-   * @param {MouseEvent} event Mouse event
-   * @private
-   */
-  onCanvasSelectionDragStart(event) {
-    const $$ = this;
-    const { state } = $$;
-    if (!$$.startCanvasSelectionDrag(event)) {
-      return;
-    }
-    const move = (event2) => {
-      $$.updateCanvasSelectionDrag(event2);
-    };
-    const end = (event2) => {
-      $$.endCanvasSelectionDrag(event2);
-      win.removeEventListener("mousemove", move);
-      win.removeEventListener("mouseup", end);
-      state.canvasSelectionDragMoveHandler = null;
-      state.canvasSelectionDragEndHandler = null;
-    };
-    state.canvasSelectionDragMoveHandler = move;
-    state.canvasSelectionDragEndHandler = end;
-    win.addEventListener("mousemove", move);
-    win.addEventListener("mouseup", end);
+  drawYAxes(axisRenderer) {
+    drawSubYAxes(axisRenderer, this);
   },
-  /**
-   * Start non-mouse pointer-driven canvas subchart brushing.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerDown(event) {
-    var _a;
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    const $$ = this;
-    const canvas2 = $$.$el.canvas.node();
-    if (!$$.startCanvasSubchartBrush(event)) {
-      return;
-    }
-    const pointerId = event.pointerId;
-    const matchesPointer = (event2) => event2.pointerId === pointerId;
-    const move = (event2) => {
-      matchesPointer(event2) && $$.updateCanvasSubchartBrush(event2);
-    };
-    const end = (event2) => {
-      if (matchesPointer(event2)) {
-        $$.endCanvasSubchartBrush(event2);
-        cleanup();
-      }
-    };
-    const cancel = (event2) => {
-      if (matchesPointer(event2)) {
-        $$.cancelCanvasSubchartBrush(event2);
-        cleanup();
-      }
-    };
-    function cleanup() {
-      var _a2;
-      win.removeEventListener("pointermove", move);
-      win.removeEventListener("pointerup", end);
-      win.removeEventListener("pointercancel", cancel);
-      try {
-        (_a2 = canvas2.releasePointerCapture) == null ? void 0 : _a2.call(canvas2, pointerId);
-      } catch (e) {
-      }
-    }
-    try {
-      (_a = canvas2.setPointerCapture) == null ? void 0 : _a.call(canvas2, pointerId);
-    } catch (e) {
-    }
-    win.addEventListener("pointermove", move);
-    win.addEventListener("pointerup", end);
-    win.addEventListener("pointercancel", cancel);
+  drawBrush(renderer) {
+    drawSubchartBrush(renderer, this);
   },
-  /**
-   * Handle non-mouse pointer entering the canvas.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerEnter(event) {
-    var _a;
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    this.state.event = event;
-    (_a = this.config.onover) == null ? void 0 : _a.bind(this.api)(event);
+  drawBrushHandle(renderer, coord, type) {
+    drawSubchartBrushHandle(renderer, this, coord, type);
   },
-  /**
-   * Handle non-mouse pointer movement over the canvas.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerMove(event) {
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    if (this.updateCanvasSubchartBrush(event)) {
-      return;
-    }
-    this.onCanvasMouseMove(event);
-  },
-  /**
-   * Handle non-mouse pointer click.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerUp(event) {
-    var _a;
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    this.state.event = event;
-    if (this.endCanvasSubchartBrush(event)) {
-      (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
-      return;
-    }
-    this.dispatchCanvasDataClick(event, true);
-    this.dispatchCanvasDataOut(this.$el.canvas.node());
-  },
-  /**
-   * Handle non-mouse pointer leaving the canvas.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerOut(event) {
-    var _a;
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    if (this.state.canvasSubchartBrushDragging) {
-      return;
-    }
-    this.state.event = event;
-    this.onCanvasMouseOut();
-    (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
-  },
-  /**
-   * Handle non-mouse pointer cancellation.
-   * @param {PointerEvent} event Pointer event
-   * @private
-   */
-  onCanvasPointerCancel(event) {
-    var _a;
-    if (!shouldHandleCanvasPointerEvent(this, event)) {
-      return;
-    }
-    this.state.event = event;
-    if (this.cancelCanvasSubchartBrush(event)) {
-      (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
-      return;
-    }
-    this.onCanvasPointerOut(event);
-  },
-  /**
-   * Handle touch start over the canvas.
-   * @param {TouchEvent} event Touch event
-   * @private
-   */
-  onCanvasTouchStart(event) {
-    var _a;
-    if (event.touches.length > 1) {
-      return;
-    }
-    this.state.event = event;
-    if (this.startCanvasSubchartBrush(event)) {
-      return;
-    }
-    if (this.startCanvasSelectionDrag(event)) {
-      return;
-    }
-    (_a = this.config.onover) == null ? void 0 : _a.bind(this.api)(event);
-    this.onCanvasMouseMove(event);
-  },
-  /**
-   * Handle touch move over the canvas.
-   * @param {TouchEvent} event Touch event
-   * @private
-   */
-  onCanvasTouchMove(event) {
-    if (event.touches.length > 1) {
-      return;
-    }
-    if (this.updateCanvasSubchartBrush(event)) {
-      return;
-    }
-    if (this.updateCanvasSelectionDrag(event)) {
-      return;
-    }
-    this.onCanvasMouseMove(event);
-  },
-  /**
-   * Handle touch end over the canvas.
-   * @param {TouchEvent} event Touch event
-   * @private
-   */
-  onCanvasTouchEnd(event) {
-    var _a, _b, _c;
-    this.state.event = event;
-    if (this.endCanvasSubchartBrush(event)) {
-      (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
-      return;
-    }
-    if (this.endCanvasSelectionDrag(event)) {
-      (_b = this.config.onout) == null ? void 0 : _b.bind(this.api)(event);
-      return;
-    }
-    this.dispatchCanvasDataClick(event, true);
-    this.dispatchCanvasDataOut(this.$el.canvas.node());
-    (_c = this.config.onout) == null ? void 0 : _c.bind(this.api)(event);
-  },
-  /**
-   * Handle touch cancellation.
-   * @param {TouchEvent} event Touch event
-   * @private
-   */
-  onCanvasTouchCancel(event) {
-    var _a;
-    this.state.event = event;
-    this.cancelCanvasSubchartBrush(event);
-    this.endCanvasSelectionDrag(event);
-    this.onCanvasMouseOut();
-    (_a = this.config.onout) == null ? void 0 : _a.bind(this.api)(event);
-  },
-  /**
-   * Update canvas focus state and tooltip on pointer movement.
-   * @param {Event} event Mouse, pointer or touch move event
-   * @private
-   */
-  onCanvasMouseMove(event) {
-    var _a, _b, _c, _d, _e;
-    const $$ = this;
-    const { config, state, $el } = $$;
-    const canvas2 = $el.canvas.node();
-    state.event = event;
-    if (state.flowing) {
-      return;
-    }
-    if (state.canvasSelectionDragging) {
-      return;
-    }
-    if ((_a = $$.updateCanvasSubchartCursor) == null ? void 0 : _a.call($$, event)) {
-      $$.dispatchCanvasDataOut(canvas2);
-      if (state.canvasFocusKey) {
-        state.canvasFocusKey = null;
-        $$.clearCanvasFocus();
-      }
-      (_b = $$.hideTooltip) == null ? void 0 : _b.call($$);
-      return;
-    }
-    const rawPoint = getCanvasEventPoint($$, event);
-    const point = rawPoint && (getCanvasMainPointFromSubchart($$, rawPoint) || rawPoint);
-    const d = point ? getCanvasHoverDatumFromPoint($$, point) : null;
-    if (!d) {
-      $$.dispatchCanvasDataOut(canvas2);
-      if (state.canvasFocusKey) {
-        state.canvasFocusKey = null;
-        $$.clearCanvasFocus();
-      }
-      if (rawPoint && config.axis_tooltip && isCanvasAxisTooltipArea($$, rawPoint)) {
-        $$.renderCanvasAxisTooltip(rawPoint);
-        (_c = $$.hideTooltip) == null ? void 0 : _c.call($$);
-        return;
-      }
-      (_d = $$.hideTooltip) == null ? void 0 : _d.call($$);
-      return;
-    }
-    $$.dispatchCanvasDataOver(d, canvas2);
-    const selectedData = getCanvasTooltipData($$, d);
-    const focusData = getCanvasFocusData($$, d, selectedData);
-    const focusKey = focusData.map((v) => `${v.id}:${v.index}`).join("|");
-    if (state.canvasFocusKey !== focusKey || config.axis_tooltip) {
-      state.canvasFocusKey = focusKey;
-      $$.renderCanvasFocus(focusData, point);
-    }
-    (_e = $$.showTooltip) == null ? void 0 : _e.call($$, selectedData, canvas2);
-  },
-  /**
-   * Clear focus and tooltip state when the pointer leaves the canvas.
-   * @private
-   */
-  onCanvasMouseOut() {
-    var _a;
-    const canvas2 = this.$el.canvas.node();
-    canvas2.style.cursor = "";
-    this.dispatchCanvasDataOut(canvas2);
-    if (this.state.canvasFocusKey) {
-      this.state.canvasFocusKey = null;
-      this.clearCanvasFocus();
-    } else if (this.config.axis_tooltip) {
-      this.clearCanvasFocus();
-    }
-    (_a = this.hideTooltip) == null ? void 0 : _a.call(this);
-  },
-  /**
-   * Show canvas tooltip from linked tooltip propagation.
-   * @param {number} index Data index
-   * @returns {boolean} Whether linked tooltip was shown
-   * @private
-   */
-  showCanvasLinkedTooltip(index) {
-    var _a, _b, _c, _d;
-    const $$ = this;
-    const { $el, state } = $$;
-    const canvas2 = (_a = $el.canvas) == null ? void 0 : _a.node();
-    const targetsToShow = $$.filterTargetsToShow($$.data.targets);
-    const d = targetsToShow.map((target) => target.values[index]).find(Boolean);
-    if (!canvas2 || !d) {
-      (_b = $$.hideTooltip) == null ? void 0 : _b.call($$);
-      return false;
-    }
-    const selectedData = getCanvasTooltipData($$, d);
-    const focus = selectedData.find((v) => v && hasCanvasDrawableValue($$, v)) || selectedData[0];
-    if (!selectedData.length || !focus) {
-      (_c = $$.hideTooltip) == null ? void 0 : _c.call($$);
-      return false;
-    }
-    const { left, top } = getBoundingRect(canvas2, true);
-    const point = getRenderDataPoint($$, focus);
-    const eventPoint = [
-      state.margin.left + point.x,
-      state.margin.top + point.y
-    ];
-    state.event = {
-      clientX: left + eventPoint[0],
-      clientY: top + eventPoint[1],
-      currentTarget: canvas2,
-      target: canvas2
-    };
-    state.canvasFocusKey = selectedData.map((v) => `${v.id}:${v.index}`).join("|");
-    $$.renderCanvasFocus(selectedData, eventPoint);
-    (_d = $$.showTooltip) == null ? void 0 : _d.call($$, selectedData, canvas2);
-    return true;
-  },
-  /**
-   * Draw drag-zoom brush overlay on the cached canvas frame.
-   * @param {number} start Start coordinate
-   * @param {number} end End coordinate
-   * @private
-   */
-  renderCanvasZoomBrush(start, end) {
-    const $$ = this;
-    $$.canvasEngine.withOverlay((ctx) => {
-      $$.canvasRenderer.withContext(ctx, () => {
-        $$.canvasRenderer.drawZoomBrush($$, start, end);
-      });
-    });
-  },
-  /**
-   * Clear drag-zoom brush overlay.
-   * @private
-   */
-  clearCanvasZoomBrush() {
-    this.canvasEngine.clearOverlay();
-  },
-  /**
-   * Draw selection drag overlay on the cached canvas frame.
-   * @param {object} rect Selection rectangle
-   * @private
-   */
-  renderCanvasSelectionDrag(rect) {
-    const $$ = this;
-    $$.canvasEngine.withOverlay((ctx) => {
-      $$.canvasRenderer.withContext(ctx, () => {
-        $$.canvasRenderer.drawSelectionDragArea($$, rect);
-      });
-    });
-  },
-  /**
-   * Draw a complete canvas frame and optionally rebuild hit indexes.
-   * @param {object} shape Cached draw shape object
-   * @param {Array} focusData Focused data rows
-   * @param {boolean} rebuildHit Whether to rebuild hit indexes
-   * @private
-   */
-  renderCanvasFrame(shape, focusData, rebuildHit = false) {
-    const $$ = this;
-    const { state } = $$;
-    const drawShape = shape || state.canvasShape || $$.getDrawShape();
-    state.canvasShape = drawShape;
-    state._canvasVisibleRangeCache = null;
-    state._canvasXTickValuesCache = null;
-    $$.canvasEngine.beginFrame(state.current.width, $$.getCanvasSurfaceHeight());
-    try {
-      $$.canvasRenderer.drawBackground($$);
-      $$.canvasAxisRenderer.drawTitle($$);
-      state.hasAxis && $$.canvasAxisRenderer.draw($$);
-      $$.canvasRenderer.draw($$, drawShape);
-      state.hasAxis && $$.config.grid_lines_front && $$.canvasAxisRenderer.drawGridLines($$);
-      $$.canvasRenderer.drawSubchart($$, drawShape);
-      state.hasAxis && $$.canvasAxisRenderer.drawSubXAxis($$);
-      state.hasAxis && $$.canvasAxisRenderer.drawSubYAxes($$);
-      $$.canvasRenderer.drawEmptyLabel($$);
-      rebuildHit && $$.hitDetector.rebuild($$, drawShape);
-    } finally {
-      $$.canvasEngine.endFrame();
-    }
-    $$.canvasEngine.clearOverlay();
-    state.canvasFocusMainRedraw = false;
-    focusData && $$.renderCanvasFocus(focusData);
-  },
-  /**
-   * Restore the cached frame and draw focus overlays.
-   * @param {Array} focusData Focused data rows
-   * @param {Array} point Canvas-local pointer coordinate
-   * @private
-   */
-  renderCanvasFocus(focusData, point) {
-    var _a, _b;
-    const $$ = this;
-    const { state } = $$;
-    const withMainRedraw = (_b = (_a = $$.canvasRenderer).hasExpandedShapeFocus) == null ? void 0 : _b.call(_a, $$, focusData);
-    state.canvasFocusData = focusData;
-    if (withMainRedraw) {
-      const drawShape = state.canvasShape || $$.getDrawShape();
-      $$.canvasEngine.beginFrame(state.current.width, $$.getCanvasSurfaceHeight());
-      try {
-        $$.canvasRenderer.drawBackground($$);
-        $$.canvasAxisRenderer.drawTitle($$);
-        state.hasAxis && $$.canvasAxisRenderer.draw($$);
-        $$.canvasRenderer.draw($$, drawShape, focusData);
-        state.hasAxis && $$.config.grid_lines_front && $$.canvasAxisRenderer.drawGridLines($$);
-        $$.canvasRenderer.drawSubchart($$, drawShape);
-        state.hasAxis && $$.canvasAxisRenderer.drawSubXAxis($$);
-        state.hasAxis && $$.canvasAxisRenderer.drawSubYAxes($$);
-        $$.canvasRenderer.drawEmptyLabel($$);
-      } finally {
-        $$.canvasEngine.endFrame();
-      }
-    }
-    state.canvasFocusMainRedraw = !!withMainRedraw;
-    $$.canvasEngine.withOverlay((ctx) => {
-      $$.canvasRenderer.withContext(ctx, () => {
-        $$.canvasRenderer.drawFocus($$, focusData);
-      });
-      $$.canvasAxisRenderer.withContext(ctx, () => {
-        $$.canvasAxisRenderer.drawFocusedXAxisTick($$, focusData);
-        point && $$.canvasAxisRenderer.drawAxisTooltip($$, point);
-      });
-    });
-  },
-  /**
-   * Draw only the canvas axis tooltip overlay.
-   * @param {Array} point Canvas-local pointer coordinate
-   * @private
-   */
-  renderCanvasAxisTooltip(point) {
-    const $$ = this;
-    $$.canvasEngine.withOverlay((ctx) => {
-      $$.canvasAxisRenderer.withContext(ctx, () => {
-        $$.canvasAxisRenderer.drawAxisTooltip($$, point);
-      });
-    });
-  },
-  /**
-   * Restore the cached canvas frame without focus overlays.
-   * @private
-   */
-  clearCanvasFocus() {
-    var _a;
-    const $$ = this;
-    if ($$.state.canvasFocusMainRedraw) {
-      $$.state.canvasFocusMainRedraw = false;
-      $$.renderCanvasFrame(void 0, null, false);
-    } else {
-      (_a = $$.canvasEngine) == null ? void 0 : _a.clearOverlay();
-    }
-  },
-  /**
-   * Resize canvas surfaces and reload canvas theme values.
-   * @private
-   */
-  resizeCanvas() {
-    var _a, _b;
-    const $$ = this;
-    const { config, state, $el } = $$;
-    const container = $el.chart.node();
-    $$.clearResizePreview();
-    $el.chart.style("min-height", `${state.current.height}px`);
-    (_a = $$.canvasEngine) == null ? void 0 : _a.resize(state.current.width, $$.getCanvasSurfaceHeight());
-    (_b = $$.canvasTheme) == null ? void 0 : _b.reload(container, config.canvas_theme);
+  drawFocus(renderer, selectedData) {
+    drawSubchartFocus(renderer, this, selectedData);
   }
 };
-let canvas = () => {
-  extend(ChartInternal.prototype, canvasInternal);
-  return (canvas = () => "canvas")();
+
+;// ./src/canvas/treemap.ts
+
+
+
+/* harmony default export */ var treemap = ({
+  // treemap is laid out over the whole chart: nothing of the axis types is drawn with it
+  exclusive: true,
+  /**
+   * Draw treemap tiles and labels on canvas.
+   * @param {CanvasRenderer} renderer Canvas renderer
+   * @private
+   */
+  draw(renderer) {
+    var _a;
+    const $$ = this;
+    const { ctx, painter, theme: { style } } = renderer;
+    const { config } = $$;
+    const root = (_a = $$.getTreemapRoot) == null ? void 0 : _a.call($$, $$.data.targets);
+    const nodes = (root == null ? void 0 : root.children) || [];
+    painter.withState(() => {
+      var _a2;
+      ctx.lineWidth = style.treemap.lineWidth;
+      ctx.strokeStyle = style.treemap.stroke;
+      for (const node of nodes) {
+        const { data } = node;
+        if (!isCanvasTreemapType($$, data)) {
+          continue;
+        }
+        const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
+        if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h) || w <= 0 || h <= 0) {
+          continue;
+        }
+        const rect = { x, y, w, h };
+        ctx.fillStyle = $$.color(data.name);
+        painter.fillRect(rect);
+        painter.strokeRect(rect);
+        if (!config.treemap_label_show || (data.ratio || 0) < (config.treemap_label_threshold || 0)) {
+          continue;
+        }
+        const label = getTreemapLabelText($$, data, w, h);
+        if (!label) {
+          continue;
+        }
+        const lines = label.split("\n");
+        const isCentered = !!config.data_labels.centered;
+        ctx.font = style.label.font;
+        const lineHeight = getFontSize(ctx.font);
+        const metrics = ctx.measureText((_a2 = lines[0]) != null ? _a2 : "");
+        const fontBoundingHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0) || (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
+        const textHeight = Math.max(lineHeight, fontBoundingHeight) + (lines.length - 1) * lineHeight;
+        const blockY = isCentered ? y + h / 2 : y + textHeight + 5;
+        let textX = isCentered ? x + w / 2 : x + 5;
+        let textY = blockY - (lines.length - 1) * lineHeight / (isCentered ? 2 : 1);
+        ctx.textAlign = isCentered ? "center" : "left";
+        ctx.textBaseline = isCentered ? "middle" : "alphabetic";
+        ({ x: textX, y: textY } = renderer.drawLabelImage($$, data, label, textX, textY));
+        ctx.fillStyle = getLabelColor($$, data, style.label.color);
+        drawLabelDecorations(
+          $$,
+          painter,
+          data,
+          label,
+          textX,
+          isCentered ? textY + (lines.length - 1) * lineHeight / 2 : blockY
+        );
+        lines.forEach((line, i) => {
+          painter.text(line, textX, textY + i * lineHeight, {
+            maxWidth: Math.max(0, w - 8)
+          });
+        });
+      }
+    });
+  },
+  /**
+   * Add hit items of each treemap tile.
+   * @param {HitDetector} detector Hit detector
+   * @private
+   */
+  hits(detector) {
+    var _a;
+    const $$ = this;
+    const root = (_a = $$.getTreemapRoot) == null ? void 0 : _a.call($$, $$.data.targets);
+    const nodes = (root == null ? void 0 : root.children) || [];
+    for (const node of nodes) {
+      const { data } = node;
+      if (!isCanvasTreemapType($$, data)) {
+        continue;
+      }
+      const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
+      if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h)) {
+        continue;
+      }
+      detector.addBar({ x, y, w, h, data });
+    }
+  }
+});
+
+;// ./src/config/resolver/canvasType.ts
+var canvasType_defProp = Object.defineProperty;
+var canvasType_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var canvasType_hasOwnProp = Object.prototype.hasOwnProperty;
+var canvasType_propIsEnum = Object.prototype.propertyIsEnumerable;
+var canvasType_defNormalProp = (obj, key, value) => key in obj ? canvasType_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var canvasType_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (canvasType_hasOwnProp.call(b, prop))
+      canvasType_defNormalProp(a, prop, b[prop]);
+  if (canvasType_getOwnPropSymbols)
+    for (var prop of canvasType_getOwnPropSymbols(b)) {
+      if (canvasType_propIsEnum.call(b, prop))
+        canvasType_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
 };
+
+function registerCanvasType(name, parts) {
+  const proto = ChartInternal.prototype;
+  const types = proto.canvasTypes || (proto.canvasTypes = {});
+  types[name] = canvasType_spreadValues(canvasType_spreadValues({}, types[name]), parts);
+}
+function registerCanvasFeature(name, parts) {
+  const proto = ChartInternal.prototype;
+  const features = proto.canvasFeatures || (proto.canvasFeatures = {});
+  features[name] = canvasType_spreadValues(canvasType_spreadValues({}, features[name]), parts);
+}
 
 ;// ./src/Chart/api/category.ts
 
@@ -21593,7 +22688,7 @@ function loadConfig(config) {
       $$.charts.splice($$.charts.indexOf(this), 1);
       $$.charts.length === 0 && cleanupWorkers();
       $$.unbindAllEvents();
-      svg == null ? void 0 : svg.select("*").interrupt();
+      svg == null ? void 0 : svg.selectAll("*").interrupt();
       state.canvasFlowFrame !== null && ((_c = (_b = win).cancelAnimationFrame) == null ? void 0 : _c.call(_b, state.canvasFlowFrame));
       state.canvasFlowFrame = null;
       state.canvasFlowFinish = null;
@@ -21878,7 +22973,7 @@ extend(api_data_data, {
    * chart.focus();
    */
   focus(targetIdsValue) {
-    var _a;
+    var _a, _b, _c;
     const $$ = this.internal;
     const { state } = $$;
     const targetIds = $$.mapToTargetIds(targetIdsValue);
@@ -21907,6 +23002,7 @@ extend(api_data_data, {
     $$.toggleFocusLegend(targetIds, true);
     state.focusedTargetIds = new Set(targetIds);
     targetIds.forEach((id) => state.defocusedTargetIds.delete(id));
+    (_c = (_b = $$.customTypeHooks) == null ? void 0 : _b.afterFocus) == null ? void 0 : _c.call(_b, $$);
   },
   /**
    * This API fades out specified targets and reverts the others.<br><br>
@@ -21926,7 +23022,7 @@ extend(api_data_data, {
    * chart.defocus();
    */
   defocus(targetIdsValue) {
-    var _a;
+    var _a, _b, _c;
     const $$ = this.internal;
     const { state } = $$;
     const targetIds = $$.mapToTargetIds(targetIdsValue);
@@ -21949,6 +23045,7 @@ extend(api_data_data, {
     $$.toggleFocusLegend(targetIds, false);
     targetIds.forEach((id) => state.focusedTargetIds.delete(id));
     state.defocusedTargetIds = new Set(targetIds);
+    (_c = (_b = $$.customTypeHooks) == null ? void 0 : _b.afterFocus) == null ? void 0 : _c.call(_b, $$);
   },
   /**
    * Revert focused or defocused state to initial state.<br><br>
@@ -21968,7 +23065,7 @@ extend(api_data_data, {
    * chart.revert();
    */
   revert(targetIdsValue) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     const $$ = this.internal;
     const { config, state, $el } = $$;
     const targetIds = $$.mapToTargetIds(targetIdsValue);
@@ -21994,6 +23091,7 @@ extend(api_data_data, {
     resetLegend();
     state.focusedTargetIds = /* @__PURE__ */ new Set();
     state.defocusedTargetIds = /* @__PURE__ */ new Set();
+    (_e = (_d = $$.customTypeHooks) == null ? void 0 : _d.afterFocus) == null ? void 0 : _e.call(_d, $$);
   }
 });
 
@@ -22419,6 +23517,25 @@ function showHide(show, targetIdsValue, options, skipRedraw = false) {
 });
 
 ;// ./src/Chart/api/tooltip.ts
+var tooltip_defProp = Object.defineProperty;
+var tooltip_defProps = Object.defineProperties;
+var tooltip_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var tooltip_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var tooltip_hasOwnProp = Object.prototype.hasOwnProperty;
+var tooltip_propIsEnum = Object.prototype.propertyIsEnumerable;
+var tooltip_defNormalProp = (obj, key, value) => key in obj ? tooltip_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var tooltip_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (tooltip_hasOwnProp.call(b, prop))
+      tooltip_defNormalProp(a, prop, b[prop]);
+  if (tooltip_getOwnPropSymbols)
+    for (var prop of tooltip_getOwnPropSymbols(b)) {
+      if (tooltip_propIsEnum.call(b, prop))
+        tooltip_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var tooltip_spreadProps = (a, b) => tooltip_defProps(a, tooltip_getOwnPropDescs(b));
 
 
 const tooltip_tooltip = {
@@ -22432,9 +23549,9 @@ const tooltip_tooltip = {
    *    | Key | Type | Description |
    *    | --- | --- | --- |
    *    | index | Number | Determine focus by index |
-   *    | x | Number &vert; Date | Determine focus by x Axis index |
+   *    | x | Number &vert; String &vert; Date | Determine focus by x Axis index, or by the name of the column for a type that names its columns (heatmap) |
    *    | mouse | Array | Determine x and y coordinate value relative the targeted '.bb-event-rect' x Axis.<br>It should be used along with `data`, `index` or `x` value. The default value is set as `[0,0]` |
-   *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
+   *    | data | Object | When [data.xs](Options.html#.data%25E2%2580%25A4xs) option is used or [tooltip.grouped](Options.html#.tooltip) set to 'false', `should be used giving this param`.<br><br>**Key:**<br>- x {number &verbar; string &verbar; Date}: x Axis value<br>- index {number}: x Axis index (useless for data.xs)<br>- id {string}: data id<br>- value {number}: The corresponding value for tooltip. |
    *
    * @example
    *  // show the 2nd x Axis coordinate tooltip
@@ -22484,27 +23601,41 @@ const tooltip_tooltip = {
    *  });
    */
   show: function(args) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w;
     const $$ = this.internal;
-    const { $el, config, state: { eventReceiver, hasFunnel, hasTreemap, inputType } } = $$;
+    const {
+      $el,
+      config,
+      state: { customType, eventReceiver, hasTreemap, inputType, isCanvasMode }
+    } = $$;
     let index;
     let mouse;
+    if (customType && !isCanvasMode && !args.data) {
+      const found = (_b = (_a = $$.customTypeHooks) == null ? void 0 : _a.tooltipTarget) == null ? void 0 : _b.call(_a, $$, args).data[0];
+      found && (args = tooltip_spreadProps(tooltip_spreadValues({}, args), { data: { id: found.id }, index: (_c = args.index) != null ? _c : found.index }));
+    }
     if (args.mouse) {
       mouse = args.mouse;
     }
     if (args.data) {
       const { data } = args;
-      const y = (_a = $$.getYScaleById(data.id)) == null ? void 0 : _a(data.value);
-      if ((hasFunnel || hasTreemap) && data.id) {
-        const selector = $$.selectorTarget(data.id, void 0, `.${$SHAPE.shape}`);
-        eventReceiver.rect = $el.main.select(selector);
+      const y = (_d = $$.getYScaleById(data.id)) == null ? void 0 : _d(data.value);
+      if ((customType || hasTreemap) && data.id) {
+        if (!isCanvasMode) {
+          const shape = `.${$SHAPE.shape}`;
+          const at = (_j = (_e = args.index) != null ? _e : data.index) != null ? _j : isDefined((_f = args.x) != null ? _f : data.x) ? (_i = (_h = (_g = $$.customTypeHooks) == null ? void 0 : _g.tooltipTarget) == null ? void 0 : _h.call(_g, $$, args).data[0]) == null ? void 0 : _i.index : void 0;
+          const byIndex = isDefined(at) ? $el.main.select(
+            $$.selectorTarget(data.id, void 0, `${shape}${shape}-${at}`)
+          ) : null;
+          eventReceiver.rect = (byIndex == null ? void 0 : byIndex.node()) ? byIndex : $el.main.select($$.selectorTarget(data.id, void 0, shape));
+        }
       } else if ($$.isMultipleX()) {
         mouse = [$$.xx(data), y];
       } else {
         if (!config.tooltip_grouped) {
           mouse = [0, y];
         }
-        index = (_c = data.index) != null ? _c : $$.hasArcType() && data.id ? (_b = $$.getArcElementByIdOrIndex(data.id)) == null ? void 0 : _b.datum().index : $$.getIndexByX(data.x);
+        index = (_l = data.index) != null ? _l : $$.hasArcType() && data.id ? (_k = $$.getArcElementByIdOrIndex(data.id)) == null ? void 0 : _k.datum().index : $$.getIndexByX(data.x);
       }
     } else if (isDefined(args.x)) {
       index = $$.getIndexByX(args.x);
@@ -22512,21 +23643,26 @@ const tooltip_tooltip = {
       index = args.index;
     }
     if ($$.state.isCanvasMode) {
-      const targets = ((_d = $$.filterTargetsToShow) == null ? void 0 : _d.call($$)) || $$.data.targets;
-      const selectedData = ((_e = args.data) == null ? void 0 : _e.id) && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index != null ? index : args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
-      const canvas = (_g = (_f = $el.canvas) == null ? void 0 : _f.node) == null ? void 0 : _g.call(_f);
-      const shape = $$.state.canvasShape || ((_h = $$.getDrawShape) == null ? void 0 : _h.call($$));
+      const targets = ((_m = $$.filterTargetsToShow) == null ? void 0 : _m.call($$)) || $$.data.targets;
+      const custom = customType ? (_o = (_n = $$.customTypeHooks) == null ? void 0 : _n.tooltipTarget) == null ? void 0 : _o.call(_n, $$, args) : null;
+      const selectedData = custom ? custom.data : ((_p = args.data) == null ? void 0 : _p.id) && !config.tooltip_grouped ? targets.filter((target) => target.id === args.data.id).map((target) => target.values[index != null ? index : args.data.index]).filter(Boolean) : targets.map((target) => target.values[index]).filter(Boolean);
+      const canvas = (_r = (_q = $el.canvas) == null ? void 0 : _q.node) == null ? void 0 : _r.call(_q);
+      const shape = $$.state.canvasShape || ((_s = $$.getDrawShape) == null ? void 0 : _s.call($$));
       const first = selectedData[0];
-      const point = mouse || (first && ((_i = shape == null ? void 0 : shape.pos) == null ? void 0 : _i.cx) && ((_j = shape == null ? void 0 : shape.pos) == null ? void 0 : _j.cy) ? [
+      const point = mouse || (custom ? custom.point : first && ((_t = shape == null ? void 0 : shape.pos) == null ? void 0 : _t.cx) && ((_u = shape == null ? void 0 : shape.pos) == null ? void 0 : _u.cy) ? [
         $$.state.margin.left + shape.pos.cx(first),
         $$.state.margin.top + shape.pos.cy(first)
       ] : void 0);
       if (!selectedData.length || !canvas) {
         return;
       }
+      if (custom && point) {
+        const rect = canvas.getBoundingClientRect();
+        $$.state.event = { clientX: rect.left + point[0], clientY: rect.top + point[1] };
+      }
       $$.state.canvasFocusKey = selectedData.map((v) => `${v.id}:${v.index}`).join("|");
-      (_k = $$.renderCanvasFocus) == null ? void 0 : _k.call($$, selectedData, point);
-      (_l = $$.showTooltip) == null ? void 0 : _l.call($$, selectedData, canvas);
+      (_v = $$.renderCanvasFocus) == null ? void 0 : _v.call($$, selectedData, point);
+      (_w = $$.showTooltip) == null ? void 0 : _w.call($$, selectedData, canvas);
       return;
     }
     (inputType === "mouse" ? ["mouseover", "mousemove"] : ["touchstart"]).forEach((eventName) => {
@@ -22626,6 +23762,35 @@ let category_category = () => {
   Chart.prototype.categories = api_category.categories;
   return (category_category = () => ({}))();
 };
+
+;// ./src/config/resolver/customType.ts
+var customType_defProp = Object.defineProperty;
+var customType_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var customType_hasOwnProp = Object.prototype.hasOwnProperty;
+var customType_propIsEnum = Object.prototype.propertyIsEnumerable;
+var customType_defNormalProp = (obj, key, value) => key in obj ? customType_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var customType_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (customType_hasOwnProp.call(b, prop))
+      customType_defNormalProp(a, prop, b[prop]);
+  if (customType_getOwnPropSymbols)
+    for (var prop of customType_getOwnPropSymbols(b)) {
+      if (customType_propIsEnum.call(b, prop))
+        customType_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+
+function registerCustomType(name, parts) {
+  const proto = ChartInternal.prototype;
+  const types = proto.customTypes || (proto.customTypes = {});
+  types[name] = customType_spreadValues(customType_spreadValues({}, types[name]), parts);
+}
+function registerAxisType(name, parts) {
+  const proto = ChartInternal.prototype;
+  const types = proto.axisTypes || (proto.axisTypes = {});
+  types[name] = customType_spreadValues(customType_spreadValues({}, types[name]), parts);
+}
 
 ;// ./src/Chart/api/export.ts
 
@@ -22863,7 +24028,7 @@ let exportApi = () => {
 
 ;// ./src/Chart/api/flow.ts
 
-/* harmony default export */ var flow = ({
+/* harmony default export */ var api_flow = ({
   /**
    * Flow data to the chart.<br><br>
    * By this API, you can append new data points to the chart.
@@ -23300,7 +24465,7 @@ let exportApi = () => {
 
 let flow_flow = () => {
   extend(ChartInternal.prototype, interactions_flow);
-  Chart.prototype.flow = flow.flow;
+  Chart.prototype.flow = api_flow.flow;
   return (flow_flow = () => ({}))();
 };
 
@@ -23314,7 +24479,7 @@ function redrawCanvasGrid($$) {
   $$.state.canvasShape = null;
   (_a = $$.renderCanvasFrame) == null ? void 0 : _a.call($$, void 0, null, false);
 }
-function grid(grids, axisId) {
+function grid_grid(grids, axisId) {
   const $$ = this.internal;
   const { config } = $$;
   const withTransition = config.transition_duration && isTabVisible();
@@ -23333,7 +24498,7 @@ function grid(grids, axisId) {
 }
 function add(grids, axisId) {
   const gridPropLines = `grid_${axisId}_lines`;
-  return grid.bind(this)(
+  return grid_grid.bind(this)(
     this.internal.config[gridPropLines].concat(grids ? toGrids(grids) : []),
     axisId
   );
@@ -23351,7 +24516,7 @@ function remove(grids, isXAxis) {
   $$.removeGridLines(grids, isXAxis);
 }
 const xgrids = function(grids) {
-  return grid.bind(this)(grids, "x");
+  return grid_grid.bind(this)(grids, "x");
 };
 extend(xgrids, {
   /**
@@ -23404,7 +24569,7 @@ extend(xgrids, {
   }
 });
 const ygrids = function(grids) {
-  return grid.bind(this)(grids, "y");
+  return grid_grid.bind(this)(grids, "y");
 };
 extend(ygrids, {
   /**
@@ -23902,12 +25067,12 @@ function _smoothLines(el, type) {
 
 
 
-let grid_grid = () => {
+let resolver_grid_grid = () => {
   extend(ChartInternal.prototype, internals_grid);
   Chart.prototype.xgrids = api_grid.xgrids;
   Chart.prototype.ygrids = api_grid.ygrids;
   Options.setOptions([common_grid]);
-  return (grid_grid = () => ({}))();
+  return (resolver_grid_grid = () => ({}))();
 };
 
 ;// ./src/Chart/api/selection.ts
@@ -24002,7 +25167,7 @@ function setSelection(isSelection = false, ids, indices, resetOther) {
     }
   });
 }
-/* harmony default export */ var selection = ({
+/* harmony default export */ var api_selection = ({
   /**
    * Get selected data points.<br><br>
    * By this API, you can get selected data points information. To use this API, data.selection.enabled needs to be set true.
@@ -24484,7 +25649,7 @@ var selection_spreadProps = (a, b) => selection_defProps(a, selection_getOwnProp
 
 let selectionModule = () => {
   extend(ChartInternal.prototype, internals_selection);
-  extend(Chart.prototype, selection);
+  extend(Chart.prototype, api_selection);
   Options.setOptions([data_selection]);
   return (selectionModule = () => true)();
 };
@@ -24492,8 +25657,8 @@ let selectionModule = () => {
 ;// ./src/Chart/api/subchart.ts
 
 
-const subchart = function(domainValue) {
-  var _a, _b;
+const subchart_subchart = function(domainValue) {
+  var _a, _b, _c;
   const $$ = this.internal;
   const { axis, brush, config, scale: { x, subX }, state } = $$;
   let domain;
@@ -24502,9 +25667,9 @@ const subchart = function(domainValue) {
       domain = domainValue;
       if (Array.isArray(domain)) {
         domain = axis.isTimeSeries() ? domain.map((x2) => parseDate.bind($$)(x2)) : domain;
-        domain = $$.setCanvasSubchartDomain(domain) || state.domain;
+        domain = ((_a = $$.setCanvasSubchartDomain) == null ? void 0 : _a.call($$, domain)) || state.domain;
       } else {
-        domain = (_a = state.domain) != null ? _a : x.orgDomain();
+        domain = (_b = state.domain) != null ? _b : x.orgDomain();
       }
     }
     return domain;
@@ -24528,12 +25693,12 @@ const subchart = function(domainValue) {
         );
       }
     } else {
-      domain = (_b = state.domain) != null ? _b : x.orgDomain();
+      domain = (_c = state.domain) != null ? _c : x.orgDomain();
     }
   }
   return domain;
 };
-extend(subchart, {
+extend(subchart_subchart, {
   /**
    * Show subchart
    * - **NOTE:** for ESM imports, needs to import 'subchart' exports and instantiate it by calling `subchart()`.
@@ -24647,7 +25812,7 @@ extend(subchart, {
   }
 });
 /* harmony default export */ var api_subchart = ({
-  subchart
+  subchart: subchart_subchart
 });
 
 ;// ./src/ChartInternal/interactions/subchart.ts
@@ -27597,6 +28762,7 @@ var AxisRendererHelper_defNormalProp = (obj, key, value) => key in obj ? AxisRen
 var AxisRendererHelper_publicField = (obj, key, value) => AxisRendererHelper_defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
 
+const charSizeCache = /* @__PURE__ */ new WeakMap();
 class AxisRendererHelper {
   constructor(owner) {
     AxisRendererHelper_publicField(this, "owner");
@@ -27622,6 +28788,7 @@ class AxisRendererHelper {
    * @private
    */
   getSizeFor1Char(orient, text, memoize = true) {
+    var _a;
     const size = {
       w: 5.5,
       h: 11.5
@@ -27629,17 +28796,38 @@ class AxisRendererHelper {
     if (this.charSize[orient] && memoize) {
       return this.charSize[orient];
     }
-    !text.empty() && text.text("0").call((el) => {
+    const node = text.node();
+    if (node) {
+      const chart = this.owner.params.owner;
+      const style = window.getComputedStyle(node);
+      const key = [
+        orient,
+        style.fontStyle,
+        style.fontWeight,
+        style.fontSize,
+        style.fontFamily,
+        style.letterSpacing
+      ].join(" ");
+      const cache = (_a = charSizeCache.get(chart)) != null ? _a : {};
+      const cached = cache[key];
+      charSizeCache.set(chart, cache);
       try {
-        const { width, height } = getBBox(el.node(), true);
-        if (width && height) {
-          size.w = width;
-          size.h = height;
+        if (cached) {
+          size.w = cached.w;
+          size.h = cached.h;
+        } else {
+          node.textContent = "0";
+          const { width, height } = getBBox(node, true);
+          if (width && height) {
+            size.w = width;
+            size.h = height;
+            cache[key] = { w: width, h: height };
+          }
         }
       } finally {
-        el.text("");
+        text.text("");
       }
-    });
+    }
     this.charSize[orient] = size;
     return size;
   }
@@ -27834,6 +29022,7 @@ class AxisRenderer {
         return isTopBottom ? `M${range[0]},${outerTickSized}V0H${range[1]}V${outerTickSized}` : `M${outerTickSized},${range[0]}H0V${range[1]}H${outerTickSized}`;
       });
       if (tickShow.tick || tickShow.text) {
+        const domainNode = g2.select(".domain").node();
         const ticks = config.tickValues || helper.generateTicks(scale1, isLeftRight || params.config.axis_rotated);
         ctx.generatedTicks = ticks;
         let tick = g2.selectAll(".tick");
@@ -27847,7 +29036,7 @@ class AxisRenderer {
           tickTransform(tick, scale1);
         } else {
           tick = tick.data(ticks, scale1);
-          const tickEnter = tick.enter().insert("g", ".domain").attr("class", "tick");
+          const tickEnter = tick.enter().insert("g", () => domainNode).attr("class", "tick");
           const tickExit = tick.exit().remove();
           tick = tickEnter.merge(tick);
           tickShow.tick && tickEnter.append("line");
@@ -27894,7 +29083,9 @@ class AxisRenderer {
               return split.map((splitted) => ({ index, splitted }));
             });
             tspan.exit().remove();
-            tspan = tspan.enter().append("tspan").merge(tspan).text((d) => d.splitted);
+            tspan = tspan.enter().append("tspan").merge(tspan).each(function(d) {
+              this.textContent !== d.splitted && (this.textContent = d.splitted);
+            });
             tspan.attr("x", isTopBottom ? 0 : tickLength * sign).attr("dx", (() => {
               let dx = 0;
               if (/(top|bottom)/.test(orient) && rotate) {
@@ -32679,6 +33870,481 @@ function _getConnectLineType(id) {
 
 let bar_bar = () => (extendAxis([bar, point], [shape_bar, common_point]), (bar_bar = () => TYPE.BAR)());
 
+;// ./src/ChartInternal/shape/core/boxplot.ts
+
+const $BOXPLOT = {
+  boxplot: "bb-boxplot",
+  boxplotBox: "bb-boxplot-box",
+  boxplotMean: "bb-boxplot-mean",
+  boxplotMedian: "bb-boxplot-median",
+  boxplotOutlier: "bb-boxplot-outlier",
+  boxplotPercentile: "bb-boxplot-percentile",
+  boxplotWhisker: "bb-boxplot-whisker",
+  chartBoxplot: "bb-chart-boxplot",
+  chartBoxplots: "bb-chart-boxplots"
+};
+function fromObject(value, needMax) {
+  const { min, median, max, p95, mean, outliers } = value;
+  const isNum = (v) => isNumber(v) && isFinite(v);
+  const q1 = isNum(value.p25) ? value.p25 : value.q1;
+  const q3 = isNum(value.p75) ? value.p75 : value.q3;
+  if (![min, q1, median, q3].every(isNum) || needMax && !isNum(max)) {
+    return null;
+  }
+  return {
+    min,
+    q1,
+    median,
+    q3,
+    max: isNum(max) ? max : void 0,
+    p95: isNum(p95) ? p95 : void 0,
+    outliers: isArray(outliers) ? outliers.filter(isNum) : [],
+    mean: isNum(mean) ? mean : void 0
+  };
+}
+function quantile(sorted, p) {
+  const pos = (sorted.length - 1) * p;
+  const base = Math.floor(pos);
+  const rest = pos - base;
+  return sorted[base] + (rest && sorted[base + 1] !== void 0 ? rest * (sorted[base + 1] - sorted[base]) : 0);
+}
+function fromSamples(samples, iqr) {
+  const sorted = samples.filter(isNumber).sort((a, b) => a - b);
+  if (!sorted.length) {
+    return null;
+  }
+  const q1 = quantile(sorted, 0.25);
+  const q3 = quantile(sorted, 0.75);
+  const range = (q3 - q1) * iqr;
+  const inside = sorted.filter((v) => v >= q1 - range && v <= q3 + range);
+  return {
+    min: inside[0],
+    q1,
+    median: quantile(sorted, 0.5),
+    q3,
+    max: inside[inside.length - 1],
+    outliers: sorted.filter((v) => v < q1 - range || v > q3 + range),
+    mean: sorted.reduce((a, c) => a + c, 0) / sorted.length
+  };
+}
+/* harmony default export */ var core_boxplot = ({
+  /**
+   * Check if the data belongs to the boxplot type
+   * @param {object|string} d Data object or id
+   * @returns {boolean}
+   * @private
+   */
+  isBoxplotType(d) {
+    return this.isTypeOf(d, "boxplot");
+  },
+  /**
+   * Get boxplot data as object.
+   * The value is `[min, q1, median, q3, max, outliers?, mean?]`, the samples when
+   * `boxplot.samples` is set, or the object `{min, p25, median, p75, p95?, max, mean?, outliers?}`.
+   * @param {object} row Data row
+   * @param {Array|object} row.value Data value
+   * @returns {object|null} Parsed value, null when the value isn't valid
+   * @private
+   */
+  getBoxplotData(row) {
+    var _a;
+    const { value } = row;
+    if (!isArray(value) && !isObject(value)) {
+      return null;
+    }
+    const { config } = this;
+    const parsed = (_a = this.boxplotParsed) != null ? _a : this.boxplotParsed = /* @__PURE__ */ new WeakMap();
+    let data = parsed.get(row);
+    if (data === void 0) {
+      const {
+        boxplot_outlier_show: showOutlier,
+        boxplot_mean_show: showMean,
+        boxplot_max_show: showMax
+      } = config;
+      if (!isArray(value)) {
+        data = fromObject(value, showMax);
+      } else if (config.boxplot_samples) {
+        data = fromSamples(value, config.boxplot_whisker_iqr);
+      } else if (value.length >= 5 && value.slice(0, 5).every(isNumber)) {
+        const [min, q1, median, q3, max, outliers, mean] = value;
+        data = {
+          min,
+          q1,
+          median,
+          q3,
+          max,
+          outliers: isArray(outliers) ? outliers.filter(isNumber) : [],
+          mean: isNumber(mean) ? mean : void 0
+        };
+      } else {
+        data = null;
+      }
+      if (data) {
+        !showOutlier && (data.outliers = []);
+        !showMean && (data.mean = void 0);
+        !showMax && (data.max = void 0);
+      }
+      parsed.set(row, data);
+    }
+    return data;
+  },
+  /**
+   * Get the values the y domain has to cover, of a data row
+   * @param {object} row Data row
+   * @returns {Array} Values
+   * @private
+   */
+  getBoxplotDomainValues(row) {
+    const data = this.getBoxplotData(row);
+    return data ? [data.min, data.q3, data.max, data.p95, ...data.outliers].filter(isNumber) : [];
+  },
+  /**
+   * Get the value the upper whisker reaches: the max, or the 95th percentile or q3 when the max is hidden
+   * @param {object} data Parsed value
+   * @returns {number}
+   * @private
+   */
+  getBoxplotUpperWhisker(data) {
+    var _a, _b;
+    return (_b = (_a = data.max) != null ? _a : data.p95) != null ? _b : data.q3;
+  },
+  /**
+   * Generate shape drawing points
+   * @param {object} indices Indice data
+   * @param {boolean} isSub Subchart draw
+   * @returns {function}
+   * @private
+   */
+  generateGetBoxplotPoints(indices, isSub = false) {
+    const $$ = this;
+    const axis = isSub ? $$.axis.subX : $$.axis.x;
+    const targetsNum = $$.getIndicesMax(indices) + 1;
+    const barW = $$.getBarW("boxplot", axis, targetsNum);
+    if (isObject(barW)) {
+      const ids = $$.getTargetsToShow().map((v) => v.id);
+      ids.forEach((id) => {
+        var _a;
+        (_a = barW[id]) != null ? _a : barW[id] = barW._$width;
+      });
+      barW._$total = ids.map((id) => barW[id]);
+    }
+    const x = $$.getShapeX(barW, indices, !!isSub);
+    const y = $$.getShapeY(!!isSub);
+    return (d) => {
+      const value = $$.getBoxplotData(d);
+      if (!value) {
+        return null;
+      }
+      const width = isNumber(barW) ? barW : barW[d.id] || barW._$width;
+      const x0 = x(d);
+      return [
+        [x0, y(value.q1)],
+        [x0 + width, y(value.q3)],
+        [x0 + width / 2, y(value.min), y($$.getBoxplotUpperWhisker(value))],
+        [y(value.median)],
+        value.outliers.map((v) => y(v)),
+        isNumber(value.mean) ? [y(value.mean)] : [],
+        isNumber(value.p95) && $$.config.boxplot_percentile_show ? [y(value.p95)] : []
+      ];
+    };
+  },
+  /**
+   * Get the name and the formatted value of each part of the box, for the tooltip
+   * @param {object} row Data row
+   * @param {function} format Value formatter
+   * @param {Array} param Parameters of the formatter
+   * @returns {Array} [name, value] pairs
+   * @private
+   */
+  getBoxplotTooltipRows(row, format, param) {
+    const value = this.getBoxplotData(row);
+    if (!value) {
+      return [];
+    }
+    const f = (v) => format(v, ...param);
+    const shown = value.outliers.slice(0, 5).map(f).join(", ");
+    const rows = [
+      ...isNumber(value.max) ? [["Max", f(value.max)]] : [],
+      ...isNumber(value.p95) && this.config.boxplot_percentile_show ? [[this.config.boxplot_percentile_label, f(value.p95)]] : [],
+      ["Q3", f(value.q3)],
+      ["Median", f(value.median)],
+      ...isNumber(value.mean) ? [["Mean", f(value.mean)]] : [],
+      ["Q1", f(value.q1)],
+      ["Min", f(value.min)]
+    ];
+    value.outliers.length && rows.push([
+      "Outliers",
+      shown + (value.outliers.length > 5 ? `, ... (${value.outliers.length})` : "")
+    ]);
+    return rows;
+  }
+});
+
+;// ./src/ChartInternal/shape/boxplot.ts
+var boxplot_defProp = Object.defineProperty;
+var boxplot_defProps = Object.defineProperties;
+var boxplot_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var boxplot_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var boxplot_hasOwnProp = Object.prototype.hasOwnProperty;
+var boxplot_propIsEnum = Object.prototype.propertyIsEnumerable;
+var boxplot_defNormalProp = (obj, key, value) => key in obj ? boxplot_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var boxplot_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (boxplot_hasOwnProp.call(b, prop))
+      boxplot_defNormalProp(a, prop, b[prop]);
+  if (boxplot_getOwnPropSymbols)
+    for (var prop of boxplot_getOwnPropSymbols(b)) {
+      if (boxplot_propIsEnum.call(b, prop))
+        boxplot_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var boxplot_spreadProps = (a, b) => boxplot_defProps(a, boxplot_getOwnPropDescs(b));
+
+
+
+
+/* harmony default export */ var shape_boxplot = (boxplot_spreadProps(boxplot_spreadValues({}, core_boxplot), {
+  /**
+   * Initialize the container of the boxplot elements
+   * @private
+   */
+  initBoxplot() {
+    const $$ = this;
+    const { $el } = $$;
+    $el.boxplot = $el.main.select(`.${$COMMON.chart}`).append("g").attr("class", $BOXPLOT.chartBoxplots);
+  },
+  /**
+   * Update targets by its data
+   * @param {Array} targets Filtered target by type
+   * @private
+   */
+  updateTargetsForBoxplot(targets) {
+    const $$ = this;
+    const { $el } = $$;
+    !$$.$el.boxplot && $$.initBoxplot();
+    const update = $el.main.select(`.${$BOXPLOT.chartBoxplots}`).selectAll(`.${$BOXPLOT.chartBoxplot}`).data($$.filterNullish(targets)).attr("class", (d) => $BOXPLOT.chartBoxplot + $$.classTarget(d.id));
+    update.enter().append("g").attr("class", (d) => $BOXPLOT.chartBoxplot + $$.classTarget(d.id)).style("pointer-events", "none");
+  },
+  /**
+   * Generate/Update elements
+   * @param {boolean} withTransition Transition for exit elements
+   * @private
+   */
+  updateBoxplot(withTransition) {
+    const $$ = this;
+    const { $el, $T } = $$;
+    const boxplot = $el.main.selectAll(`.${$BOXPLOT.chartBoxplot}`).selectAll(`.${$BOXPLOT.boxplot}`).data((d) => $$.getBoxplotRows(d));
+    $T(boxplot.exit(), withTransition).style("opacity", "0").remove();
+    const enter = boxplot.enter().append("g").attr("class", (d) => $$.generateClass($BOXPLOT.boxplot, d.index).trim());
+    enter.append("path").attr("class", $BOXPLOT.boxplotWhisker);
+    enter.append("path").attr("class", $BOXPLOT.boxplotBox);
+    enter.append("path").attr("class", $BOXPLOT.boxplotMedian);
+    enter.append("path").attr("class", $BOXPLOT.boxplotPercentile);
+    $el.boxplot = boxplot.merge(enter).attr("class", (d) => $$.generateClass($BOXPLOT.boxplot, d.index).trim()).style("opacity", $$.initialOpacity.bind($$));
+  },
+  /**
+   * Get the rows of a target that have a boxplot value
+   * @param {object} d Target
+   * @returns {Array} Data rows
+   * @private
+   */
+  getBoxplotRows(d) {
+    return this.isBoxplotType(d) ? d.values.filter((v) => this.getBoxplotData(v)) : [];
+  },
+  /**
+   * Get draw function
+   * @param {object} indices Indice data
+   * @param {boolean} isSub Subchart draw
+   * @returns {function}
+   * @private
+   */
+  generateDrawBoxplot(indices, isSub) {
+    const $$ = this;
+    const getPoints = $$.generateGetBoxplotPoints(indices, isSub);
+    const P = $$.config.axis_rotated ? (i, v) => `${v},${i}` : (i, v) => `${i},${v}`;
+    return (d, i, g) => {
+      const points = getPoints(d, i);
+      if (!points) {
+        return;
+      }
+      const { config } = $$;
+      const [[x0, q1], [x1, q3], [xc, min, upper], [median], outliers, mean, percentile] = points;
+      const cap = (x1 - x0) * config.boxplot_whisker_width / 2;
+      const capPath = cap > 0 ? `M${P(xc - cap, upper)}L${P(xc + cap, upper)}M${P(xc - cap, min)}L${P(xc + cap, min)}` : "";
+      const tick = (x1 - x0) * config.boxplot_percentile_width / 2;
+      g.select(`.${$BOXPLOT.boxplotBox}`).attr("d", `M${P(x0, q1)}L${P(x1, q1)}L${P(x1, q3)}L${P(x0, q3)}z`).style("fill", $$.color(d));
+      g.select(`.${$BOXPLOT.boxplotMedian}`).attr("d", `M${P(x0, median)}L${P(x1, median)}`);
+      g.select(`.${$BOXPLOT.boxplotWhisker}`).attr("d", `M${P(xc, upper)}L${P(xc, q3)}M${P(xc, q1)}L${P(xc, min)}${capPath}`);
+      g.select(`.${$BOXPLOT.boxplotPercentile}`).attr(
+        "d",
+        percentile.length && tick > 0 ? `M${P(xc - tick, percentile[0])}L${P(xc + tick, percentile[0])}` : null
+      );
+      const el = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(g.node());
+      const r = config.boxplot_outlier_r;
+      const m = config.boxplot_mean_r;
+      el.selectAll(`.${$BOXPLOT.boxplotOutlier}`).data(outliers).join("path").attr("class", $BOXPLOT.boxplotOutlier).attr("d", (v) => {
+        const [cx, cy] = config.axis_rotated ? [v, xc] : [xc, v];
+        return `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`;
+      });
+      el.selectAll(`.${$BOXPLOT.boxplotMean}`).data(mean).join("path").attr("class", $BOXPLOT.boxplotMean).attr(
+        "d",
+        (v) => `M${P(xc - m, v)}L${P(xc, v - m)}L${P(xc + m, v)}L${P(xc, v + m)}z`
+      );
+    };
+  },
+  /**
+   * Redraw function
+   * @param {function} drawFn Returned function from .generateDrawBoxplot()
+   * @param {boolean} withTransition With or without transition
+   * @returns {Array}
+   * @private
+   */
+  redrawBoxplot(drawFn, withTransition) {
+    const $$ = this;
+    const { $el, $T } = $$;
+    const rand = getRandom(true);
+    return [
+      $el.boxplot.each(function(d, i) {
+        drawFn(d, i, $T((0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this), withTransition, rand));
+      }).style("opacity", null)
+    ];
+  }
+}));
+
+;// ./src/config/Options/shape/boxplot.ts
+/* harmony default export */ var Options_shape_boxplot = ({
+  /**
+   * Set boxplot options
+   * - **NOTE:**
+   *   - Each data value is the five-number summary: `[min, q1, median, q3, max]`. The list can have
+   *     the outliers (array) and the mean (number) after them: `[min, q1, median, q3, max, [outliers], mean]`.
+   *   - Each data value can be an object of the pre-computed values instead:
+   *     `{min, p25, median, p75, p95, max, mean, outliers}`. `q1` and `q3` are the aliases of `p25` and `p75`.
+   *     `min`, `p25`, `median` and `p75` are required, and `max` is required unless `boxplot.max.show` is false.
+   *     `p95` is drawn as a tick across the upper whisker. The object form is not affected by `boxplot.samples`.
+   *   - When `boxplot.samples` is set, each data value is the list of the samples instead, and the
+   *     chart calculates the quartiles (linear interpolation, the default method of Plotly), the whiskers,
+   *     the outliers and the mean from it.
+   *   - The color of the box is the color of the data (`data.colors`, `color.pattern`). The stroke and
+   *     the opacity of the parts are set by CSS (`.bb-boxplot-box`, `.bb-boxplot-median`, `.bb-boxplot-whisker`,
+   *     `.bb-boxplot-outlier`, `.bb-boxplot-mean`, `.bb-boxplot-percentile`), or by the canvas theme when the chart is rendered on canvas.
+   *   - The data labels and the subchart are not supported.
+   * @name boxplot
+   * @memberof Options
+   * @type {object}
+   * @property {object} boxplot Boxplot object
+   * @property {boolean} [boxplot.samples=false] Set true to give the samples as the data value, instead of the five-number summary.
+   * @property {number} [boxplot.width] Change the width.
+   * @property {number} [boxplot.width.ratio=0.6] Change the width by ratio.
+   * @property {number} [boxplot.width.max] The maximum width value for ratio.
+   * @property {number} [boxplot.width.dataname] Change the width for indicated dataset only.
+   * @property {number} [boxplot.width.dataname.ratio=0.6] Change the width of the dataset by ratio.
+   * @property {number} [boxplot.width.dataname.max] The maximum width value for ratio.
+   * @property {number} [boxplot.whisker.width=0.5] Set the width of the cap at the end of the whiskers, by the ratio of the width of the box. 0 hides the caps.
+   * @property {number} [boxplot.whisker.iqr=1.5] Set how far the whiskers reach, by the multiple of the interquartile range. A sample out of it is an outlier. Applied when `boxplot.samples` is set.
+   * @property {boolean} [boxplot.outlier.show=true] Show the outliers.
+   * @property {number} [boxplot.outlier.r=3] Set the radius of the outliers.
+   * @property {boolean} [boxplot.mean.show=false] Show the mean.
+   * @property {number} [boxplot.mean.r=4] Set the size of the mean marker.
+   * @property {boolean} [boxplot.max.show=true] Show the max. When false, the upper whisker ends at the 95th percentile (or at q3 when there is no 95th percentile), and the max is left out of the tooltip and the domain of y. The whisker still ends at the 95th percentile when `boxplot.percentile.show` is false.
+   * @property {boolean} [boxplot.percentile.show=true] Show the tick and the tooltip row of the 95th percentile (`p95`) of the object form of the value. It doesn't change where the upper whisker ends.
+   * @property {number} [boxplot.percentile.width=0.5] Set the width of the tick of the 95th percentile, by the ratio of the width of the box.
+   * @property {string} [boxplot.percentile.label="95th"] Set the name of the 95th percentile in the tooltip.
+   * @see [Demo](https://naver.github.io/billboard.js/demo/#Chart.BoxplotChart)
+   * @example
+   *  data: {
+   *      columns: [
+   *          // min, q1, median, q3, max
+   *          ["data1", [1, 3, 5, 7, 9], [2, 4, 6, 8, 10]],
+   *
+   *          // with the outliers and the mean: min, q1, median, q3, max, [outliers], mean
+   *          ["data2", [1, 3, 5, 7, 9, [14, 15], 5.5], [2, 4, 6, 8, 10, [], 6.1]],
+   *
+   *          // the pre-computed values, with the 95th percentile
+   *          ["data3", {min: 1, p25: 3, median: 5, p75: 7, p95: 8.5, max: 9}]
+   *      ],
+   *      type: "boxplot"
+   *  },
+   *  boxplot: {
+   *      // give the samples, and get the quartiles calculated
+   *      samples: false,
+   *
+   *      width: 10,
+   *
+   *      // or
+   *      width: {
+   *         	ratio: 0.2,
+   *         	max: 20
+   *      },
+   *
+   *      // or specify width per dataset
+   *      width: {
+   *         	data1: 20,
+   *         	data2: {
+   *         	    ratio: 0.2,
+   *         		max: 20
+   *         	}
+   *      },
+   *
+   *      whisker: {
+   *          width: 0.5,
+   *          iqr: 1.5
+   *      },
+   *      outlier: {
+   *          show: true,
+   *          r: 3
+   *      },
+   *      mean: {
+   *          show: false,
+   *          r: 4
+   *      },
+   *
+   *      // hide the max: the upper whisker ends at the 95th percentile
+   *      max: {
+   *          show: false
+   *      },
+   *      percentile: {
+   *          show: true,
+   *          width: 0.5,
+   *          label: "95th"
+   *      }
+   *  }
+   */
+  boxplot_samples: false,
+  boxplot_width: void 0,
+  boxplot_width_ratio: 0.6,
+  boxplot_width_max: void 0,
+  boxplot_whisker_width: 0.5,
+  boxplot_whisker_iqr: 1.5,
+  boxplot_outlier_show: true,
+  boxplot_outlier_r: 3,
+  boxplot_mean_show: false,
+  boxplot_mean_r: 4,
+  boxplot_max_show: true,
+  boxplot_percentile_show: true,
+  boxplot_percentile_width: 0.5,
+  boxplot_percentile_label: "95th"
+});
+
+;// ./src/config/resolver/shape/boxplot.ts
+
+
+
+
+
+
+
+
+const boxplotAxisType = {
+  padded: true,
+  domainValues: ($$, row) => core_boxplot.getBoxplotDomainValues.call($$, row),
+  // the box of the shape: the pointer is on the data when it is within the box
+  hit: ($$, d) => `.${$BOXPLOT.chartBoxplot}.${$COMMON.target}${$$.getTargetSelectorSuffix(d.id)} .${$BOXPLOT.boxplot}-${d.index} .${$BOXPLOT.boxplotBox}`,
+  tooltipRows: ($$, row, format, param) => core_boxplot.getBoxplotTooltipRows.call($$, row, format, param)
+};
+let boxplot_boxplot = () => (extendAxis([shape_boxplot, point], [Options_shape_boxplot, common_point]), registerAxisType("boxplot", boxplotAxisType), (boxplot_boxplot = () => "boxplot")());
+
 ;// ./src/ChartInternal/shape/core/bubble.ts
 
 
@@ -32790,6 +34456,844 @@ let bubble_bubble = () => (extendAxis(
   [point, shape_point, shape_bubble],
   [Options_shape_bubble, common_point]
 ), (bubble_bubble = () => TYPE.BUBBLE)());
+
+// EXTERNAL MODULE: external {"commonjs":"d3-axis","commonjs2":"d3-axis","amd":"d3-axis","root":"d3"}
+var external_commonjs_d3_axis_commonjs2_d3_axis_amd_d3_axis_root_d3_ = __webpack_require__(10);
+;// ./src/ChartInternal/shape/core/bullet.ts
+var bullet_defProp = Object.defineProperty;
+var bullet_defProps = Object.defineProperties;
+var bullet_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var bullet_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var bullet_hasOwnProp = Object.prototype.hasOwnProperty;
+var bullet_propIsEnum = Object.prototype.propertyIsEnumerable;
+var bullet_defNormalProp = (obj, key, value) => key in obj ? bullet_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var bullet_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (bullet_hasOwnProp.call(b, prop))
+      bullet_defNormalProp(a, prop, b[prop]);
+  if (bullet_getOwnPropSymbols)
+    for (var prop of bullet_getOwnPropSymbols(b)) {
+      if (bullet_propIsEnum.call(b, prop))
+        bullet_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var bullet_spreadProps = (a, b) => bullet_defProps(a, bullet_getOwnPropDescs(b));
+
+
+
+const $BULLET = {
+  bullet: "bb-bullet",
+  chartBullet: "bb-chart-bullet",
+  chartBullets: "bb-chart-bullets",
+  bulletRange: "bb-bullet-range",
+  bulletMeasure: "bb-bullet-measure",
+  bulletTarget: "bb-bullet-target",
+  bulletAxis: "bb-bullet-axis",
+  bulletTitle: "bb-bullet-title"
+};
+const AXIS_EDGE = 16;
+const MAX_DOT_RADIUS = 10;
+const isValid = (v) => Number.isFinite(v);
+const own = (obj, key) => obj && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : void 0;
+function _getExtent(values) {
+  let min = 0;
+  let max = 0;
+  values.forEach((v) => {
+    min = Math.min(min, v);
+    max = Math.max(max, v);
+  });
+  return [min, max];
+}
+function _getTitleText(id, value) {
+  var _a;
+  const { config, api } = this;
+  const text = config.bullet_title_text;
+  let resolved;
+  if (isFunction(text)) {
+    resolved = text.call(api, id, value);
+  } else if (isObject(text)) {
+    resolved = own(text, id);
+  }
+  return String((_a = resolved != null ? resolved : own(config.data_names, id)) != null ? _a : id);
+}
+function _getTitleSize(rows) {
+  const $$ = this;
+  const { config, cache, state: { isCanvasMode }, $el } = $$;
+  if (config.bullet_rotated) {
+    return 18;
+  }
+  const titles = rows.map((d) => d.title);
+  const key = `bullet-title-${isCanvasMode}-${titles.join("\0")}`;
+  let width = cache.get(key) || 0;
+  if (!width && isCanvasMode && $$.canvasRenderer) {
+    const { ctx } = $$.canvasRenderer;
+    ctx.save();
+    ctx.font = $$.canvasTheme.style.bullet.titleFont;
+    width = titles.reduce((w, v) => Math.max(w, ctx.measureText(v).width), 0);
+    ctx.restore();
+  } else if (!width && !isCanvasMode && $el.bullet) {
+    const text = $el.bullet.append("text").attr("class", $BULLET.bulletTitle).style("visibility", "hidden");
+    titles.forEach((v) => {
+      var _a, _b;
+      width = Math.max(width, ((_b = (_a = text.text(v).node()).getComputedTextLength) == null ? void 0 : _b.call(_a)) || 0);
+    });
+    text.remove();
+  }
+  if (width) {
+    $$.bulletTitleKey && $$.bulletTitleKey !== key && cache.remove($$.bulletTitleKey);
+    $$.bulletTitleKey = key;
+    cache.add(key, width);
+  } else {
+    width = titles.reduce((n, v) => Math.max(n, v.length), 0) * 6.5;
+  }
+  return Math.ceil(width) + 8;
+}
+function _getArea(rows) {
+  var _a, _b;
+  const $$ = this;
+  const { config, state: { current: { width, height }, isCanvasMode, isLegendRight } } = $$;
+  const padding = $$.getCurrentPadding();
+  const legendHeight = config.legend_show && config.legend_position === "bottom" ? (isCanvasMode ? 0 : $$.getLegendHeight()) + 10 : 0;
+  const surfaceHeight = isCanvasMode ? $$.getCanvasSurfaceHeight() : height;
+  const edge = config.bullet_axis_show && !config.bullet_rotated ? AXIS_EDGE : 0;
+  const legendRight = config.legend_show && isLegendRight ? $$.getLegendWidth() + (((_a = config.padding) == null ? void 0 : _a.mode) === "fit" ? 0 : 20) : 0;
+  const hasLabel = config.bullet_label_show && $$.hasDataLabel();
+  const isDot = config.bullet_type === "dot";
+  const list = hasLabel || isDot || config.bullet_title_show ? rows != null ? rows : $$.getBulletData() : [];
+  const labelRoom = (hasLabel || isDot) && list.some((d) => d.domainMax <= 0 || d.value >= d.domainMax) ? (hasLabel ? config.bullet_rotated ? 18 : 14 : 0) + (isDot ? config.bullet_marker_size || MAX_DOT_RADIUS : 0) : 0;
+  const titleSize = config.bullet_title_show ? _getTitleSize.call($$, list) : 0;
+  const titleWidth = config.bullet_rotated ? 0 : titleSize;
+  const titleHeight = config.bullet_rotated ? titleSize : 0;
+  const top = padding.top + (isCanvasMode ? ((_b = $$.getCanvasTitleDescent) == null ? void 0 : _b.call($$)) || 0 : 0) + (config.bullet_rotated ? labelRoom : 0);
+  return {
+    width: Math.max(
+      0,
+      width - padding.left - padding.right - edge * 2 - (config.bullet_rotated ? 0 : labelRoom) - titleWidth - legendRight
+    ),
+    height: Math.max(0, surfaceHeight - legendHeight - top - padding.bottom - titleHeight),
+    left: padding.left + edge + titleWidth,
+    top
+  };
+}
+function _getAxisSize() {
+  const { config } = this;
+  return config.bullet_axis_show ? config.bullet_rotated ? 34 : 20 : 0;
+}
+function _getRanges(id, value) {
+  const ranges = this.config.bullet_ranges;
+  let resolved = [];
+  if (isFunction(ranges)) {
+    resolved = ranges.call(this.api, id, value) || [];
+  } else if (isArray(ranges)) {
+    resolved = ranges;
+  } else if (isObject(ranges) && isArray(ranges[id])) {
+    resolved = ranges[id];
+  }
+  return resolved.filter(isValid).sort((a, b) => a - b);
+}
+function _getTargets(id, value) {
+  const target = this.config.bullet_target;
+  let resolved;
+  if (isFunction(target)) {
+    resolved = target.call(this.api, id, value);
+  } else if (isArray(target) || isValid(target)) {
+    resolved = target;
+  } else if (isObject(target)) {
+    resolved = own(target, id);
+  }
+  return (isArray(resolved) ? resolved : [resolved]).filter(isValid);
+}
+function _getRangeColor(index, length) {
+  const colors = this.config.bullet_range_colors;
+  if (isFunction(colors)) {
+    return colors.call(this.api, index, length);
+  } else if (isArray(colors) && colors[index]) {
+    return colors[index];
+  }
+  return null;
+}
+function _getAxis(layout, domainMin, domainMax) {
+  const { config, api } = this;
+  const { axes, axisLen, isRotated } = layout;
+  const key = `${domainMin}|${domainMax}`;
+  let axis = axes.get(key);
+  if (!axis) {
+    const scale = (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().domain([domainMin, domainMax]).range(isRotated ? [axisLen, 0] : [0, axisLen]);
+    const {
+      bullet_axis_tick_count: tickCount,
+      bullet_axis_tick_values: tickValues,
+      bullet_axis_tick_format: tickFormat
+    } = config;
+    const count = isValid(tickCount) && tickCount > 0 ? Math.min(tickCount, Math.max(2, axisLen)) : Math.max(2, Math.floor(axisLen / (isRotated ? 40 : 60)));
+    const [min, max] = [domainMin, domainMax];
+    const ticks = isArray(tickValues) ? tickValues.filter((v) => isValid(v) && v >= min && v <= max) : scale.ticks(count);
+    const format = isFunction(tickFormat) ? (value) => String(tickFormat.call(api, value)) : scale.tickFormat(count);
+    axis = {
+      scale,
+      count,
+      ticks,
+      format,
+      // the rows of the same domain share the axis: its labels are made once
+      key: `${scale.domain()}|${scale.range()}|${ticks}|${ticks.map(format)}`
+    };
+    axes.set(key, axis);
+  }
+  return axis;
+}
+function _getLayout() {
+  const $$ = this;
+  const { config } = $$;
+  const rows = $$.getBulletData();
+  const area = _getArea.call($$, rows);
+  const isRotated = config.bullet_rotated;
+  const axisSize = _getAxisSize.call($$);
+  const band = (isRotated ? area.width : area.height) / (rows.length || 1);
+  return {
+    rows,
+    area,
+    isRotated,
+    axisSize,
+    band,
+    bandInner: Math.max(0, band - config.bullet_padding - axisSize),
+    axisLen: isRotated ? area.height : area.width,
+    axes: /* @__PURE__ */ new Map()
+  };
+}
+function _getRowGeometry(d, layout) {
+  const $$ = this;
+  const { config } = $$;
+  const { area, isRotated, axisSize, band, bandInner, axisLen } = layout;
+  const { height, left, top } = area;
+  const { domainMin, domainMax } = d;
+  const measureThickness = bandInner * config.bullet_width_ratio;
+  const targetLen = bandInner * config.bullet_width_target_ratio;
+  const scale = (v) => (v - domainMin) / (domainMax - domainMin) * axisLen;
+  const pos = (v) => Math.min(Math.max(scale(v), 0), axisLen);
+  const zero = pos(0);
+  const ranges = d.ranges.map((value, index) => ({ value, index })).sort((a, b) => b.value - a.value).map(({ value, index }) => {
+    const len2 = pos(value);
+    return bullet_spreadProps(bullet_spreadValues({}, isRotated ? { x: 0, y: height - len2, width: bandInner, height: len2 } : { x: 0, y: 0, width: len2, height: bandInner }), {
+      fill: _getRangeColor.call($$, index, d.ranges.length),
+      // the default grayscale: smaller range (index 0) is the darkest
+      t: index / Math.max(d.ranges.length - 1, 1)
+    });
+  });
+  const isDot = config.bullet_type === "dot";
+  const markerSize = config.bullet_marker_size || Math.min(measureThickness / 2, MAX_DOT_RADIUS);
+  const len = pos(d.value);
+  const isNegative = d.value < 0;
+  let measure;
+  if (isDot) {
+    measure = {
+      cx: isRotated ? bandInner / 2 : len,
+      cy: isRotated ? height - len : bandInner / 2,
+      r: markerSize
+    };
+  } else {
+    const size = Math.abs(len - zero);
+    measure = isRotated ? {
+      x: (bandInner - measureThickness) / 2,
+      y: height - Math.max(zero, len),
+      width: measureThickness,
+      height: size
+    } : {
+      x: Math.min(zero, len),
+      y: (bandInner - measureThickness) / 2,
+      width: size,
+      height: measureThickness
+    };
+  }
+  const targets = d.targets.filter((value) => value >= domainMin && value <= domainMax).map((value) => {
+    const at = scale(value);
+    return isRotated ? {
+      x1: (bandInner - targetLen) / 2,
+      x2: (bandInner + targetLen) / 2,
+      y1: height - at,
+      y2: height - at
+    } : {
+      x1: at,
+      x2: at,
+      y1: (bandInner - targetLen) / 2,
+      y2: (bandInner + targetLen) / 2
+    };
+  });
+  const gap = isDot ? markerSize : 0;
+  const labelPos = isNegative ? zero : len;
+  const label = bullet_spreadProps(bullet_spreadValues({}, isRotated ? { x: bandInner / 2, y: height - labelPos - gap - 6 } : { x: labelPos + gap + 5, y: bandInner / 2 }), {
+    center: isDot ? { x: measure.cx, y: measure.cy } : { x: measure.x + measure.width / 2, y: measure.y + measure.height / 2 }
+  });
+  const title = config.bullet_title_show ? isRotated ? { text: d.title, x: bandInner / 2, y: height + 13, anchor: "middle" } : { text: d.title, x: -(axisSize ? AXIS_EDGE : 0) - 6, y: bandInner / 2, anchor: "end" } : null;
+  return {
+    area: { left, top },
+    offset: isRotated ? { x: d.index * band + axisSize, y: 0 } : { x: 0, y: d.index * band },
+    ranges,
+    isDot,
+    measure,
+    color: $$.color(d),
+    targets,
+    title,
+    // quantitative scale axis
+    axis: axisSize ? bullet_spreadProps(bullet_spreadValues({}, _getAxis.call($$, layout, domainMin, domainMax)), {
+      rotated: isRotated,
+      x: 0,
+      y: isRotated ? 0 : bandInner
+    }) : null,
+    label
+  };
+}
+const customTypeHooks = {
+  // the legend is placed beside its own plot, not by the size of an arc
+  ownLegendLayout: true,
+  // the label is not drawn with the color of the series
+  themeTextColor: true,
+  // beside the measure, or above it when rotated
+  textAnchor($$) {
+    return $$.config.bullet_rotated || $$.config.data_labels.centered ? "middle" : "start";
+  },
+  // a bullet has one label, for its measure: the last value
+  labelData($$, d) {
+    const last = d.values[d.values.length - 1];
+    return $$.config.bullet_label_show && last && (isNumber(last.value) || Boolean(last.value)) ? [last] : [];
+  },
+  // bullet.label.format takes precedence over data.labels.format
+  labelFormat($$) {
+    const format = $$.config.bullet_label_format;
+    return isFunction(format) ? (value, id) => format.call($$.api, value, id) : void 0;
+  },
+  // a bullet is one row per data id, not a value per index: tooltip.show() addresses it so,
+  // and the tooltip is placed at its measure
+  tooltipTarget($$, args) {
+    var _a;
+    const rows = $$.getBulletData().filter((d) => $$.isTargetToShow(d.id));
+    const data = ((_a = args.data) == null ? void 0 : _a.id) ? rows.filter((d) => d.id === args.data.id) : [rows[args.index]].filter(Boolean);
+    return { data, point: data[0] && $$.getBulletMeasureCenter(data[0]) };
+  },
+  // points[0]: label anchor, points[1]: center of the measure
+  // Preserve current position when points unavailable (during hide transition)
+  textX($$, points, d, textElement) {
+    return points ? points[$$.config.data_labels.centered ? 1 : 0][0] + getTextPos.call($$, d, "x") : getElementPos(textElement, "x");
+  },
+  // beside the measure the label is centered on the row, above it (rotated) it sits on y
+  textY($$, points, d, textElement, rect) {
+    if (!points) {
+      return getElementPos(textElement, "y");
+    }
+    const centered = $$.config.data_labels.centered;
+    const y = points[centered ? 1 : 0][1];
+    return (centered || !$$.config.bullet_rotated ? y + rect.height / 2 - 3 : y) + getTextPos.call($$, d, "y");
+  }
+};
+/* harmony default export */ var core_bullet = ({
+  /**
+   * Whether the data belongs to the bullet type.
+   * @param {object} d Data object
+   * @returns {boolean}
+   * @private
+   */
+  isBulletType(d) {
+    return this.isTypeOf(d, "bullet");
+  },
+  /**
+   * Get the plot area of the bullets
+   * @returns {object} Plot size and offset
+   * @private
+   */
+  getBulletSize() {
+    return _getArea.call(this);
+  },
+  /**
+   * Get the space the canvas title text takes below its baseline.
+   * SVG title padding includes it, but canvas title padding stops at the baseline.
+   * @returns {number} Title descent
+   * @private
+   */
+  getCanvasTitleDescent() {
+    const { config, canvasRenderer, canvasTheme } = this;
+    if (!config.title_text || !canvasRenderer) {
+      return 0;
+    }
+    const { ctx } = canvasRenderer;
+    ctx.save();
+    ctx.font = canvasTheme.style.title.font;
+    const descent = ctx.measureText(String(config.title_text)).fontBoundingBoxDescent || 0;
+    ctx.restore();
+    return descent;
+  },
+  /**
+   * Get bullet rows data
+   * @returns {Array} Bullet rows
+   * @private
+   */
+  getBulletData() {
+    const $$ = this;
+    const targets = $$.data.targets.filter($$.isBulletType.bind($$));
+    return targets.map((t, index) => {
+      var _a;
+      const latest = Number((_a = t.values[t.values.length - 1]) == null ? void 0 : _a.value);
+      const value = isValid(latest) ? latest : 0;
+      const ranges = _getRanges.call($$, t.id, value);
+      const targets2 = _getTargets.call($$, t.id, value);
+      const [autoMin, autoMax] = _getExtent([value].concat(targets2, ranges));
+      const { bullet_axis_min: min, bullet_axis_max: max } = $$.config;
+      let domainMin = isValid(min) ? min : autoMin;
+      let domainMax = isValid(max) ? max : autoMax;
+      if (domainMin >= domainMax) {
+        domainMin = autoMin;
+        domainMax = autoMax;
+      }
+      if (domainMax === domainMin) {
+        domainMax = domainMin + 1;
+      }
+      const span = domainMax - domainMin;
+      const resolvedRanges = ranges.length ? ranges : [0.5, 0.75, 1].map((v) => domainMin + span * v);
+      return {
+        id: t.id,
+        index,
+        x: index,
+        name: t.id,
+        value,
+        title: $$.config.bullet_title_show ? _getTitleText.call($$, t.id, value) : "",
+        ranges: resolvedRanges,
+        targets: targets2,
+        domainMin,
+        domainMax
+      };
+    });
+  },
+  /**
+   * Get the layout shared by all rows. Compute it once per draw and pass it to each row.
+   * @returns {object} Bullet layout
+   * @private
+   */
+  getBulletLayout() {
+    return _getLayout.call(this);
+  },
+  /**
+   * Get the center of the measure of a bullet row, in chart coordinates.
+   * @param {object} d Bullet row data
+   * @returns {Array} x, y coordinate
+   * @private
+   */
+  getBulletMeasureCenter(d) {
+    const { area, offset, measure } = _getRowGeometry.call(this, d, _getLayout.call(this));
+    const [x, y] = "cx" in measure ? [measure.cx, measure.cy] : [measure.x + measure.width / 2, measure.y + measure.height / 2];
+    return [area.left + offset.x + x, area.top + offset.y + y];
+  },
+  /**
+   * Get the positions of the data label of each row, for the data label pipeline.
+   * @returns {function(IDataRow): Array.<Array.<number>>} Point getter: [anchor, measure center]
+   * @private
+   */
+  generateGetBulletPoints() {
+    const $$ = this;
+    let points;
+    return (d) => {
+      if (!points) {
+        const layout = _getLayout.call($$);
+        points = {};
+        layout.rows.forEach((row) => {
+          const { area, offset, label } = _getRowGeometry.call($$, row, layout);
+          const x = area.left + offset.x;
+          const y = area.top + offset.y;
+          points[row.id] = [
+            [x + label.x, y + label.y],
+            [x + label.center.x, y + label.center.y]
+          ];
+        });
+      }
+      return points[d.id];
+    };
+  },
+  /**
+   * Get the geometry of a bullet row. Shared by the SVG and the canvas renderer.
+   * @param {object} d Bullet row data
+   * @param {object} layout Bullet layout from getBulletLayout()
+   * @returns {object} Row geometry, relative to the row origin
+   * @private
+   */
+  getBulletRowGeometry(d, layout) {
+    return _getRowGeometry.call(this, d, layout);
+  }
+});
+
+;// ./src/ChartInternal/shape/bullet.ts
+var shape_bullet_defProp = Object.defineProperty;
+var shape_bullet_defProps = Object.defineProperties;
+var shape_bullet_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var shape_bullet_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var shape_bullet_hasOwnProp = Object.prototype.hasOwnProperty;
+var shape_bullet_propIsEnum = Object.prototype.propertyIsEnumerable;
+var shape_bullet_defNormalProp = (obj, key, value) => key in obj ? shape_bullet_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var shape_bullet_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (shape_bullet_hasOwnProp.call(b, prop))
+      shape_bullet_defNormalProp(a, prop, b[prop]);
+  if (shape_bullet_getOwnPropSymbols)
+    for (var prop of shape_bullet_getOwnPropSymbols(b)) {
+      if (shape_bullet_propIsEnum.call(b, prop))
+        shape_bullet_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var shape_bullet_spreadProps = (a, b) => shape_bullet_defProps(a, shape_bullet_getOwnPropDescs(b));
+
+
+
+
+
+const axisState = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.local)();
+function _upsert(g, tag, cls, before) {
+  const el = g.select(`${tag}.${cls}`);
+  const isNew = el.empty();
+  return [isNew ? g.insert(tag, before).classed(cls, true) : el, isNew];
+}
+function _move($$, el, isNew, withTransition, attrs, fill) {
+  const target = isNew ? el : $$.$T(el, withTransition);
+  Object.keys(attrs).forEach((key) => target.attr(key, attrs[key]));
+  fill !== void 0 && target.style("fill", fill);
+}
+function _drawRow(g, d, layout, withTransition) {
+  var _a, _b;
+  const $$ = this;
+  const { offset, ranges, isDot, measure, color, targets, axis, title } = $$.getBulletRowGeometry(
+    d,
+    layout
+  );
+  const sel = {
+    target: `.${$BULLET.bulletTarget}`,
+    axis: `.${$BULLET.bulletAxis}`
+  };
+  _move($$, g, g.attr("transform") === null, withTransition, {
+    transform: `translate(${offset.x}, ${offset.y})`
+  });
+  const rangeSel = g.selectAll(`.${$BULLET.bulletRange}`).data(ranges);
+  const rangeAttrs = ({ x, y, width, height }) => ({ x, y, width, height });
+  const rangeTheme = (el, { fill, t }) => el.style("--bb-t", fill ? null : t);
+  rangeSel.exit().remove();
+  rangeSel.each(function(range) {
+    const el = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this);
+    _move($$, el, false, withTransition, rangeAttrs(range), range.fill);
+    rangeTheme(el, range);
+  });
+  rangeSel.enter().insert("rect", `.${$BULLET.bulletMeasure}`).attr("class", $BULLET.bulletRange).each(function(range) {
+    const el = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this);
+    _move($$, el, true, withTransition, rangeAttrs(range), range.fill);
+    rangeTheme(el, range);
+  });
+  const measureTag = isDot ? "circle" : "rect";
+  g.selectAll(`.${$BULLET.bulletMeasure}`).filter(function() {
+    return this.tagName.toLowerCase() !== measureTag;
+  }).remove();
+  const [measureEl, isNewMeasure] = _upsert(
+    g,
+    measureTag,
+    $BULLET.bulletMeasure,
+    `${sel.target}, ${sel.axis}`
+  );
+  measureEl.attr("class", [
+    $BULLET.bulletMeasure,
+    $$.generateClass($SHAPE.shape, d.index),
+    $$.generateClass($BULLET.bullet, d.id)
+  ].join("").replace(/\s+/g, " ").trim()).datum(d);
+  _move($$, measureEl, isNewMeasure, withTransition, measure, color);
+  const targetEls = g.selectAll(`line${sel.target}`).nodes();
+  targetEls.slice(targets.length).forEach((el) => el.remove());
+  targets.forEach((target, i) => {
+    const isNewTarget = !targetEls[i];
+    const targetEl = isNewTarget ? g.insert("line", sel.axis).classed($BULLET.bulletTarget, true) : (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(targetEls[i]);
+    targetEl.datum(d);
+    _move($$, targetEl, isNewTarget, withTransition, target);
+  });
+  let axisEl = g.select(sel.axis);
+  if (axis && !axisEl.empty() && ((_a = axisState.get(axisEl.node())) == null ? void 0 : _a.rotated) !== axis.rotated) {
+    axisEl.remove();
+    axisEl = g.select(sel.axis);
+  }
+  if (axis) {
+    const isNewAxis = axisEl.empty();
+    if (isNewAxis) {
+      axisEl = g.append("g").attr("class", $BULLET.bulletAxis);
+    }
+    if (axis.rotated) {
+      axisEl.attr("transform", null);
+    } else {
+      _move($$, axisEl, isNewAxis, withTransition, {
+        transform: `translate(${axis.x}, ${axis.y})`
+      });
+    }
+    const { key } = axis;
+    if (((_b = axisState.get(axisEl.node())) == null ? void 0 : _b.key) !== key) {
+      (isNewAxis ? axisEl : $$.$T(axisEl, withTransition)).call(
+        (axis.rotated ? external_commonjs_d3_axis_commonjs2_d3_axis_amd_d3_axis_root_d3_.axisLeft : external_commonjs_d3_axis_commonjs2_d3_axis_amd_d3_axis_root_d3_.axisBottom)(axis.scale).tickValues(axis.ticks).tickFormat(axis.format).tickSizeOuter(0)
+      );
+      axisEl.attr("font-family", null).attr("font-size", null);
+      axisState.set(axisEl.node(), { rotated: axis.rotated, key });
+    }
+  } else {
+    axisEl.remove();
+  }
+  if (title) {
+    const [titleEl, isNewTitle] = _upsert(g, "text", $BULLET.bulletTitle, null);
+    titleEl.text(title.text).style("text-anchor", title.anchor).attr("dy", title.anchor === "end" ? ".35em" : null);
+    _move($$, titleEl, isNewTitle, withTransition, { x: title.x, y: title.y });
+  } else {
+    g.select(`.${$BULLET.bulletTitle}`).remove();
+  }
+}
+/* harmony default export */ var shape_bullet = (shape_bullet_spreadProps(shape_bullet_spreadValues({}, core_bullet), {
+  /**
+   * Initialize bullet
+   * @private
+   */
+  initBullet() {
+    const $$ = this;
+    const { $el } = $$;
+    $el.bullet = $el.main.select(`.${$COMMON.chart}`).append("g").classed($BULLET.chartBullets, true);
+    $$.bindBulletEvent();
+  },
+  /**
+   * Bind events
+   * @private
+   */
+  bindBulletEvent() {
+    const $$ = this;
+    const { $el: { bullet }, config, state } = $$;
+    if (!config.interaction_enabled) {
+      return;
+    }
+    const getTarget = (event) => {
+      var _a, _b;
+      const target = event.target === bullet.node() ? (_b = (_a = state.eventReceiver.rect) == null ? void 0 : _a.node) == null ? void 0 : _b.call(_a) : event.target;
+      if (target && /^(rect|circle|line)$/i.test(target.tagName)) {
+        const datum = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum();
+        if (datum && isObject(datum) && "id" in datum) {
+          state.event = event;
+          return datum;
+        }
+      }
+    };
+    const isTouch = state.inputType === "touch";
+    bullet.on(isTouch ? "touchstart" : "mouseover mousemove", (event) => {
+      const data = getTarget(event);
+      if (data) {
+        $$.showTooltip([$$.addName(data)], $$.$el.svg.node());
+        /^(touchstart|mouseover)$/.test(event.type) && $$.setOverOut(true, data);
+      }
+    }, isTouch ? { passive: true } : void 0).on(isTouch ? "touchend" : "mouseout", (event) => {
+      const data = getTarget(event);
+      if (config.interaction_onout) {
+        $$.hideTooltip();
+        $$.setOverOut(false, data);
+      }
+    }).on("click", (event) => {
+      const data = getTarget(event);
+      data && config.data_onclick.bind($$.api)(data, event.target);
+    });
+  },
+  /**
+   * Update targets for bullet
+   * @private
+   */
+  updateTargetsForBullet() {
+    const $$ = this;
+    const { $el } = $$;
+    if (!$el.bullet) {
+      $$.initBullet();
+    }
+    const bulletData = $$.getBulletData();
+    const classChartBullet = (d) => $BULLET.chartBullet + $$.classTarget(d.id);
+    const groups = $el.bullet.selectAll(`.${$BULLET.chartBullet}`).data(bulletData, (d) => d.id);
+    groups.exit().remove();
+    groups.enter().append("g").merge(groups).attr("class", classChartBullet);
+  },
+  /**
+   * Render bullet
+   * @param {boolean} withTransition Whether to transit
+   * @private
+   */
+  redrawBullet(withTransition) {
+    const $$ = this;
+    const { $el: { bullet } } = $$;
+    const layout = $$.getBulletLayout();
+    const { left, top } = layout.area;
+    bullet.attr("transform", `translate(${left}, ${top})`);
+    bullet.selectAll(`.${$BULLET.chartBullet}`).data(layout.rows, (d) => d.id).each(function(d) {
+      _drawRow.call($$, (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this), d, layout, withTransition);
+    });
+  }
+}));
+
+;// ./src/config/Options/shape/bullet.ts
+/* harmony default export */ var Options_shape_bullet = ({
+  /**
+   * Set bullet options.<br><br>
+   * The bullet chart (a.k.a. bullet graph) compares a single quantitative measure
+   * against qualitative ranges and an optional comparative target marker.<br>
+   * Each data series renders as one bullet, using the last data value of the series as the measure.<br>
+   * By default the scale of a bullet includes everything drawn and 0, and the measure is drawn from the 0 position to its value: a negative value extends the scale below 0, and its label is placed at the 0 position. Use `bullet.axis.min` and `bullet.axis.max` to set the scale, and to share it between the bullets.<br>
+   * [data.onover](#.data․onover), [data.onout](#.data․onout) and [data.onclick](#.data․onclick) are called with the row of the bullet when its measure or its target markers are hovered or clicked. The range bands are not the data of the row. Use `bullet.rotated` to switch between
+   * horizontal (default) and vertical layouts, and `bullet.type` to render the
+   * measure as a solid bar or as a dot marker.
+   * @name bullet
+   * @memberof Options
+   * @type {object}
+   * @property {object} bullet Bullet object
+   * @property {boolean} [bullet.rotated=false] Set bullet orientation.<br>When `false`, bullets are rendered horizontally (measure grows to the right). When `true`, bullets are rendered vertically (measure grows upward).
+   * @property {string} [bullet.type="bar"] Set how the measure value is rendered.<br>
+   * - **Available type values:**
+   *   - `bar`: render the measure as a solid bar growing from the baseline.
+   *   - `dot`: render the measure as a dot marker positioned at the measure value.
+   * @property {number} [bullet.marker.size=0] Set the dot radius (in px) used when `bullet.type="dot"`. When `0`, the radius is derived from the bullet thickness, 10px at most.
+   * @property {Array|function|object} [bullet.ranges] Set the qualitative range band thresholds.<br>
+   *  - Can be given as:
+   *    - `Array`: shared ascending thresholds applied to every bullet (e.g. `[50, 75, 90]`).
+   *    - `object`: per-data-id thresholds (e.g. `{data1: [50, 75, 90]}`).
+   *    - `Function`: callback `function(id, value) { return [...] }` returning thresholds per bullet.
+   *  - When omitted, three bands are generated automatically from the measure/target domain.
+   * @property {number|Array|function|object} [bullet.target] Set the comparative target marker value.<br>
+   *  - Can be given as a `number` or an `Array` of numbers (shared), an `object` keyed by data id (a number or an Array of numbers), or a `Function` `function(id, value) { return number | number[] }`.
+   *  - Give an `Array` to draw more than one marker for a bullet (e.g. a warning and an error line). All the markers share the same style: `.bb-bullet-target`.
+   * @property {object} [bullet.width] Set the thickness of the measure and the length of the target marker.
+   * @property {number} [bullet.width.ratio=0.35] Set the measure thickness as a ratio (0~1) of the bullet band.
+   * @property {object} [bullet.width.target] Set the target marker length.
+   * @property {number} [bullet.width.target.ratio=0.6] Set the target marker length as a ratio (0~1) of the bullet band.
+   * @property {Array|function} [bullet.range.colors] Set the qualitative range band colors.<br>
+   *  - Can be given as an `Array` of color strings (ordered from the smallest to the largest band) or a `Function` `function(index, length) { return color }`. When omitted, the grayscale of the theme is used: the lightness of the first (smallest) and the last band are the CSS variables `--bb-bullet-range-min` and `--bb-bullet-range-max` of `.bb-chart-bullets` (default `55%` and `90%`, the dark themes use darker ones), and the bands in between are interpolated.
+   * @property {number} [bullet.padding=4] Set the padding (in px) between each bullet band.
+   * @property {boolean} [bullet.axis.show=true] Show or hide the quantitative scale axis drawn under (beside, when rotated) each bullet.
+   * @property {number} [bullet.axis.min] Set the min value of the scale of every bullet. When not given, the scale of each bullet is calculated from its values and ranges, so bullets do not share the scale.<br>
+   *  - Set both `min` and `max` to make the bullets share the same scale.
+   *  - A value out of the scale is drawn up to the end of the axis, and a target out of the scale is not drawn.
+   *  - When the scale does not include 0, the measure is drawn from the end of the axis nearest to 0.
+   *  - When `min` is not less than `max`, both are ignored.
+   * @property {number} [bullet.axis.max] Set the max value of the scale of every bullet. See `bullet.axis.min`.
+   * @property {number} [bullet.axis.tick.count] Set the approximate number of the ticks of the axis. D3 picks round values, so the actual number can differ. When not given, it follows the length of the axis.
+   * @property {Array} [bullet.axis.tick.values] Set the values of the ticks. The values out of the scale are not drawn. It takes precedence over `bullet.axis.tick.count`.
+   * @property {function} [bullet.axis.tick.format] Set the format of the tick labels.<br>
+   *  - **Arguments:**
+   *    - `value {number}`: Tick value
+   * @property {boolean} [bullet.title.show=false] Show or hide the title of each bullet.<br>
+   * The title is drawn on the left of the bullet (under the column, when rotated), so the bullets can be told apart without the legend. A long title takes the room of the bullet.
+   * @property {object|function} [bullet.title.text] Set the text of the title. By default it is the data name (`data.names`), or the data id.<br>
+   *  - Can be given as an `object` keyed by data id, or a `Function` `function(id, value) { return string }`.
+   * @property {boolean} [bullet.label.show=true] Show or hide the measure value label.<br>
+   * The label is the data label of the measure: it is drawn when [data.labels](#.data․labels) is set, and customized by its options (`format`, `colors`, `position`, `centered`, `rotate`, `border`, `image`).
+   * @property {function} [bullet.label.format] Set a formatter for the measure value label.<br>
+   * Takes precedence over `data.labels.format`.<br>
+   * - **Arguments:**
+   *   - `value {number}`: Measure value
+   *   - `id {string}`: Data id
+   * @see [Demo](https://naver.github.io/billboard.js/demo/#Chart.BulletChart)
+   * @see [Demo: Bullet axis and negative value](https://naver.github.io/billboard.js/demo/#BulletChartOptions.BulletAxis)
+   * @see [Demo: Bullet target and color by value](https://naver.github.io/billboard.js/demo/#BulletChartOptions.BulletTarget)
+   * @see [Demo: Bullet title](https://naver.github.io/billboard.js/demo/#BulletChartOptions.BulletTitle)
+   * @example
+   *  bullet: {
+   *      // render vertically
+   *      rotated: true,
+   *
+   *      // render the measure as a dot marker
+   *      type: "dot",
+   *      marker: {
+   *          size: 6
+   *      },
+   *
+   *      // qualitative range bands (ascending)
+   *      ranges: [50, 75, 90],
+   *
+   *      // or per data id
+   *      // ranges: {data1: [50, 75, 90]},
+   *
+   *      // or as a callback
+   *      // ranges: function(id, value) { return [50, 75, 90]; },
+   *
+   *      // comparative target marker
+   *      target: 85,
+   *
+   *      // or more than one: [70, 85]
+   *      // target: [70, 85],
+   *
+   *      // measure thickness & target marker length, as a ratio of the bullet band
+   *      width: {
+   *          ratio: 0.35,
+   *          target: {
+   *              ratio: 0.6
+   *          }
+   *      },
+   *
+   *      // range band colors
+   *      range: {
+   *          colors: ["#b3b3b3", "#cccccc", "#e6e6e6"]
+   *      },
+   *
+   *      padding: 4,
+   *
+   *      // quantitative scale axis
+   *      axis: {
+   *          show: true,
+   *
+   *          // the scale of every bullet: the bullets share it
+   *          min: 0,
+   *          max: 100,
+   *
+   *          tick: {
+   *              count: 5,
+   *              // values: [0, 50, 100],
+   *              format: function(value) {
+   *                  return value + "%";
+   *              }
+   *          }
+   *      },
+   *
+   *      // title of each bullet
+   *      title: {
+   *          show: true,
+   *          text: function(id, value) {
+   *              return id.toUpperCase();
+   *          }
+   *      },
+   *
+   *      // the value label is a data label: set data.labels to show it
+   *      // data: {labels: true},
+   *      label: {
+   *          show: true,
+   *          format: function(value, id) {
+   *              return value;
+   *          }
+   *      }
+   *  }
+   */
+  bullet_rotated: false,
+  bullet_type: "bar",
+  bullet_marker_size: 0,
+  bullet_ranges: null,
+  bullet_target: null,
+  bullet_width_ratio: 0.35,
+  bullet_width_target_ratio: 0.6,
+  bullet_range_colors: null,
+  bullet_padding: 4,
+  bullet_axis_show: true,
+  bullet_axis_min: void 0,
+  bullet_axis_max: void 0,
+  bullet_axis_tick_count: void 0,
+  bullet_axis_tick_values: void 0,
+  bullet_axis_tick_format: void 0,
+  bullet_title_show: false,
+  bullet_title_text: void 0,
+  bullet_label_show: true,
+  bullet_label_format: void 0
+});
+
+;// ./src/config/resolver/shape/bullet.ts
+
+
+
+
+
+
+
+let bullet_bullet = () => (extend(ChartInternal.prototype, [shape_bullet]), Options.setOptions([Options_shape_bullet]), registerCustomType("bullet", { hooks: customTypeHooks }), (bullet_bullet = () => "bullet")());
 
 ;// ./src/ChartInternal/shape/core/candlestick.ts
 var candlestick_defProp = Object.defineProperty;
@@ -33407,7 +35911,7 @@ let candlestick_candlestick = () => (extendAxis(
 });
 
 // EXTERNAL MODULE: external {"commonjs":"d3-interpolate","commonjs2":"d3-interpolate","amd":"d3-interpolate","root":"d3"}
-var external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_ = __webpack_require__(10);
+var external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_ = __webpack_require__(11);
 ;// ./src/ChartInternal/internals/text.arc.ts
 
 
@@ -33555,7 +36059,7 @@ function redrawArcLabelLines(duration) {
     }
   });
 }
-
+;
 
 ;// ./src/ChartInternal/shape/arc.ts
 var arc_defProp = Object.defineProperty;
@@ -34515,6 +37019,7 @@ var funnel_spreadValues = (a, b) => {
 
 
 
+
 function _getSize(checkNeck = false) {
   const $$ = this;
   const { config, state: { current: { width, height } } } = $$;
@@ -34668,7 +37173,51 @@ function _getSplineClipPath() {
   const path2 = ((_a = lineGen(edge2)) == null ? void 0 : _a.replace(/^M/, "L")) || "";
   return isRotated ? `${path1}${path2}z` : `M0,0${path1.replace(/^M/, "L")}${path2}z`;
 }
+const funnel_customTypeHooks = {
+  // the label is not drawn with the color of the series
+  themeTextColor: true,
+  // funnel is drawn by svg only: canvas mode falls back to it, and warns with this
+  canvasUnsupported: "funnel chart",
+  // the data of the types that are left is transformed again after the unload
+  afterUnload($$) {
+    $$.updateFunnel($$.data.targets);
+  },
+  // the data labels are of the values, as for the type of the axis
+  labelData($$, d) {
+    return d.values.filter((v) => isNumber(v.value) || Boolean(v.value));
+  },
+  // the pre-calculated center x is in points[2]
+  // the current position is kept when there are no points (during the hide transition)
+  textX($$, points, d, textElement, labelDimension) {
+    var _a, _b;
+    if (!points) {
+      return getElementPos(textElement, "x");
+    }
+    return ((_b = (_a = points[2]) == null ? void 0 : _a[0]) != null ? _b : points[0][0]) + $$.getCenteredTextPos(d, points, textElement, "x", labelDimension) + getTextPos.call($$, d, "x");
+  },
+  // the pre-calculated center y is in points[2], and it is kept as well without points
+  textY($$, points, d, textElement, rect, labelDimension) {
+    var _a, _b;
+    if (!points) {
+      return getElementPos(textElement, "y");
+    }
+    let yPos = ((_b = (_a = points[2]) == null ? void 0 : _a[1]) != null ? _b : points[0][1]) + rect.height / 2 - 3;
+    if (!$$.config.axis_rotated) {
+      yPos += $$.getCenteredTextPos(d, points, textElement, "y", labelDimension);
+    }
+    return yPos + getTextPos.call($$, d, "y");
+  }
+};
 /* harmony default export */ var funnel = ({
+  /**
+   * Whether the data belongs to the funnel type.
+   * @param {object} d Data object
+   * @returns {boolean}
+   * @private
+   */
+  isFunnelType(d) {
+    return this.isTypeOf(d, "funnel");
+  },
   /**
    * Initialize funnel
    * @private
@@ -34711,6 +37260,10 @@ function _getSplineClipPath() {
         $$.hideTooltip();
         $$.setOverOut(false, data);
       }
+    }).on("click", (event) => {
+      const { target } = event;
+      const data = /^path$/i.test(target.tagName) ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum() : null;
+      (data == null ? void 0 : data.id) && config.data_onclick.bind($$.api)(data, target);
     });
   },
   /**
@@ -34725,7 +37278,7 @@ function _getSplineClipPath() {
       $$.initFunnel();
     }
     const classChartFunnel = $$.getChartClass("Funnel");
-    const classFunnel = $$.getClass("funnel", true);
+    const classFunnel = $$.getClass("funnel", true, true);
     const targets = _getFunnelData.call($$, t.filter($$.isFunnelType.bind($$)));
     const mainFunnelUpdate = $$.filterNullish(targets);
     const mainFunnel = funnel.selectAll(`.${$FUNNEL.chartFunnel}`).data(mainFunnelUpdate);
@@ -34837,7 +37390,10 @@ function _getSplineClipPath() {
 
 
 
-let funnel_funnel = () => (extendArc([funnel], [shape_funnel]), (funnel_funnel = () => TYPE.FUNNEL)());
+
+
+let funnel_funnel = () => (extendArc([funnel], [shape_funnel]), // the classes of the type are in the map of the classes only when its module is there
+Object.assign(config_classes, $FUNNEL), registerCustomType("funnel", { hooks: funnel_customTypeHooks }), (funnel_funnel = () => TYPE.FUNNEL)());
 
 ;// ./src/ChartInternal/shape/gauge.ts
 
@@ -35154,6 +37710,728 @@ let funnel_funnel = () => (extendArc([funnel], [shape_funnel]), (funnel_funnel =
 
 
 let gauge_gauge = () => (extendArc([gauge], [arc, shape_gauge]), (gauge_gauge = () => TYPE.GAUGE)());
+
+;// ./src/ChartInternal/shape/core/heatmap.ts
+
+
+
+const $HEATMAP = {
+  chartHeatmap: "bb-chart-heatmap",
+  heatmapRows: "bb-heatmap-rows",
+  heatmapRow: "bb-heatmap-row",
+  heatmapCell: "bb-heatmap-cell",
+  heatmapLabel: "bb-heatmap-label",
+  heatmapNames: "bb-heatmap-names",
+  heatmapAxis: "bb-heatmap-axis",
+  heatmapColorbar: "bb-heatmap-colorbar"
+};
+const AXIS_X_SIZE = 18;
+const AXIS_GAP = 6;
+const BAR_WIDTH = 12;
+const BAR_GAP = 10;
+const BAR_LABEL = 16;
+const LINE_HEIGHT = 11;
+const heatmap_own = (obj, key) => obj && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : void 0;
+const heatmap_isValue = (value) => value !== null && value !== void 0 && value !== "" && Number.isFinite(Number(value));
+function heatmap_getArea() {
+  var _a, _b;
+  const $$ = this;
+  const { config, state: { current: { width, height }, isCanvasMode, isLegendRight } } = $$;
+  const padding = $$.getCurrentPadding();
+  const legendHeight = config.legend_show && config.legend_position === "bottom" ? (isCanvasMode ? 0 : $$.getLegendHeight()) + 10 : 0;
+  const legendRight = config.legend_show && isLegendRight ? $$.getLegendWidth() + (((_a = config.padding) == null ? void 0 : _a.mode) === "fit" ? 6 : 20) : 0;
+  const surfaceHeight = isCanvasMode ? $$.getCanvasSurfaceHeight() : height;
+  const areaHeight = Math.max(0, surfaceHeight - padding.top - padding.bottom - legendHeight);
+  const domLegend = isCanvasMode && legendHeight ? ((_b = $$.getCanvasBottomLegendHeight) == null ? void 0 : _b.call($$)) || 0 : 0;
+  return {
+    left: padding.left,
+    top: padding.top,
+    width: Math.max(0, width - padding.left - padding.right - legendRight),
+    height: areaHeight,
+    // what the chart has besides the area: the paddings and the legend
+    chrome: padding.top + padding.bottom + legendHeight + domLegend
+  };
+}
+function _getTextWidth(texts) {
+  const $$ = this;
+  const { cache, state: { isCanvasMode }, $el } = $$;
+  const key = `heatmap-text-${isCanvasMode}-${texts.join("\0")}`;
+  let width = cache.get(key) || 0;
+  if (!width && isCanvasMode && $$.canvasRenderer) {
+    const { ctx } = $$.canvasRenderer;
+    ctx.save();
+    ctx.font = $$.canvasTheme.style.heatmap.axisFont;
+    width = texts.reduce((w, v) => Math.max(w, ctx.measureText(v).width), 0);
+    ctx.restore();
+  } else if (!width && !isCanvasMode && $el.heatmap) {
+    const text = $el.heatmap.append("text").attr("class", $HEATMAP.heatmapAxis).style("visibility", "hidden");
+    texts.forEach((v) => {
+      var _a, _b;
+      width = Math.max(width, ((_b = (_a = text.text(v).node()).getComputedTextLength) == null ? void 0 : _b.call(_a)) || 0);
+    });
+    text.remove();
+  }
+  if (width) {
+    cache.add(key, width);
+  } else {
+    width = texts.reduce((n, v) => Math.max(n, v.length), 0) * 6.5;
+  }
+  return Math.ceil(width);
+}
+function _getColorScale(domain) {
+  const ranges = this.config.heatmap_color_ranges;
+  if (ranges == null ? void 0 : ranges.length) {
+    return (value) => {
+      var _a;
+      return (_a = ranges.find((r) => {
+        var _a2, _b;
+        return value >= ((_a2 = r.from) != null ? _a2 : -Infinity) && value <= ((_b = r.to) != null ? _b : Infinity);
+      })) == null ? void 0 : _a.color;
+    };
+  }
+  const range = this.config.heatmap_color_range;
+  const [min, max] = domain;
+  const last = range.length - 1;
+  if (last < 1) {
+    return () => range[0];
+  }
+  return (0,external_commonjs_d3_scale_commonjs2_d3_scale_amd_d3_scale_root_d3_.scaleLinear)().domain(range.map((_, i) => min + (max - min) * i / last)).range(range).interpolate(external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateRgb).clamp(true);
+}
+function _getContrastColor(color) {
+  const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec((0,external_commonjs_d3_interpolate_commonjs2_d3_interpolate_amd_d3_interpolate_root_d3_.interpolateRgb)(color, color)(0));
+  const rgb = m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  return (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1e3 > 140 ? "#000" : "#fff";
+}
+function _getNames(names, step, size, gap = 4) {
+  const skip = Math.max(1, Math.ceil((size + gap) / (step || 1)));
+  return names.map((v, i) => [v, i]).filter(([, i]) => i % skip === 0);
+}
+const heatmap_customTypeHooks = {
+  // the legend is placed beside its own plot, not by the size of an arc
+  ownLegendLayout: true,
+  // with a cell ratio, the chart is as high as its cells need, when the height is not set
+  currentHeight($$) {
+    var _a, _b;
+    if (!($$.config.heatmap_cell_ratio > 0) || !((_b = (_a = $$.data) == null ? void 0 : _a.targets) == null ? void 0 : _b.length)) {
+      return void 0;
+    }
+    const { height } = $$.getHeatmapLayout(true);
+    return Number.isFinite(height) ? Math.ceil(height) : void 0;
+  },
+  // the name of a cell tells its row and its column ("Noon / Wed"): the tooltip has no title of the x
+  namedData: true,
+  // the names and the values are drawn by the type: there are no data labels of the values
+  labelData() {
+    return [];
+  },
+  // the swatch of the legend: the color of the mean value of the row, as the color of the cells
+  legendColor($$, data) {
+    var _a, _b;
+    const values = data.values.filter((v) => heatmap_isValue(v.value));
+    return values.length ? (_b = (_a = $$.getHeatmapScale().scale(
+      values.reduce((sum, v) => sum + Number(v.value), 0) / values.length
+    )) != null ? _a : $$.config.heatmap_color_none) != null ? _b : void 0 : void 0;
+  },
+  // the swatch of the tooltip: the color of the cell
+  tooltipColor($$, row) {
+    var _a, _b;
+    return heatmap_isValue(row.value) ? (_b = (_a = $$.getHeatmapScale().scale(Number(row.value))) != null ? _a : $$.config.heatmap_color_none) != null ? _b : void 0 : void 0;
+  },
+  // the tooltip of a cell, addressed by its row (tooltip.show({data: {id}, index: column}))
+  tooltipTarget($$, args) {
+    var _a, _b, _c, _d, _e;
+    const { cells } = $$.getHeatmapLayout();
+    const id = (_a = args.data) == null ? void 0 : _a.id;
+    const index = (_c = args.index) != null ? _c : (_b = args.data) == null ? void 0 : _b.index;
+    const x = (_e = args.x) != null ? _e : (_d = args.data) == null ? void 0 : _d.x;
+    const cell = cells.find(
+      (d) => (id === void 0 || d.id === id) && (index !== void 0 ? d.index === index : x !== void 0 ? d.x === String(x) : true) && d.value !== null
+    );
+    return {
+      data: cell ? [$$.getHeatmapCellData(cell)] : [],
+      point: cell && [(cell.x0 + cell.x1) / 2, (cell.y0 + cell.y1) / 2]
+    };
+  }
+};
+const invalid = /* @__PURE__ */ new WeakSet();
+const fitting = /* @__PURE__ */ new WeakMap();
+/* harmony default export */ var core_heatmap = ({
+  /**
+   * Fit the height of the chart (heatmap.cell.ratio) after a draw.
+   * The first height is made before the legend and the other parts are there to measure: it is fit
+   * again once they are, as the resize of the window does. At most 3 times for a width.
+   * @private
+   */
+  fitHeatmapHeight() {
+    const $$ = this;
+    const { width, height } = $$.state.current;
+    const fit = heatmap_customTypeHooks.currentHeight($$);
+    let state = fitting.get($$);
+    if (!state || state.width !== width) {
+      fitting.set($$, state = { width, count: 0 });
+    }
+    if (fit && Math.abs(fit - height) > 1 && state.count++ < 3) {
+      $$.resizeFunction();
+    }
+  },
+  /**
+   * Whether the data belongs to the heatmap type.
+   * @param {object} d Data object
+   * @returns {boolean}
+   * @private
+   */
+  isHeatmapType(d) {
+    return this.isTypeOf(d, "heatmap");
+  },
+  /**
+   * Get the layout of the cells, the names and the color bar, in chart coordinates.
+   * Shared by the SVG and the canvas renderer.
+   * @param {boolean} [fit=false] Set true to lay out the cells without the height limit, to get the height they need
+   * @returns {object} Heatmap layout
+   * @private
+   */
+  getHeatmapLayout(fit = false) {
+    const $$ = this;
+    const { config } = $$;
+    const targets = $$.data.targets.filter($$.isHeatmapType.bind($$));
+    const area = heatmap_getArea.call($$);
+    fit && (area.height = Infinity);
+    const longest = targets.reduce((a, t) => t.values.length > a.length ? t.values : a, []);
+    const columns = longest.map((v) => String(v.x));
+    const { domain, scale } = $$.getHeatmapScale();
+    const shown = targets.filter((t) => $$.isTargetToShow(t.id));
+    const rows = shown.map((t) => t.id);
+    const names = shown.map((t) => {
+      var _a;
+      return String((_a = heatmap_own(config.data_names, t.id)) != null ? _a : t.id);
+    });
+    const showX = config.heatmap_axis_x_show && columns.length > 0;
+    const showY = config.heatmap_axis_y_show && rows.length > 0;
+    const axisYWidth = showY ? _getTextWidth.call($$, names) + AXIS_GAP : 0;
+    const axisXHeight = showX ? AXIS_X_SIZE : 0;
+    const onTop = config.heatmap_axis_x_position === "top";
+    const format = config.heatmap_colorbar_format;
+    const fmt = (v) => v === void 0 ? "" : String(isFunction(format) ? format.call($$.api, v) : v);
+    const ranges = config.heatmap_color_ranges || [];
+    let barLabels = [];
+    if (config.heatmap_colorbar_show) {
+      barLabels = ranges.length ? ranges.map((r, i) => {
+        var _a;
+        return {
+          text: (_a = r.name) != null ? _a : r.from === void 0 ? `\u2264 ${fmt(r.to)}` : r.to === void 0 ? `\u2265 ${fmt(r.from)}` : `${fmt(r.from)} - ${fmt(r.to)}`,
+          pos: (i + 0.5) / ranges.length,
+          edge: false
+        };
+      }) : domain.map((v, i) => ({ text: fmt(v), pos: i, edge: true }));
+    }
+    const barPosition = config.heatmap_colorbar_position;
+    const isBarSide = barPosition !== "top" && barPosition !== "bottom";
+    const hasBar = barLabels.length > 0;
+    const barSpace = hasBar && isBarSide ? BAR_GAP + BAR_WIDTH + 4 + _getTextWidth.call($$, barLabels.map((d) => d.text)) : 0;
+    const barLine = hasBar && !isBarSide ? BAR_GAP + BAR_WIDTH + BAR_LABEL : 0;
+    const barOnTop = barPosition === "top";
+    const plot = {
+      left: area.left + axisYWidth,
+      top: area.top + (onTop ? axisXHeight : 0) + (barOnTop ? barLine : 0),
+      width: Math.max(0, area.width - axisYWidth - barSpace),
+      height: Math.max(0, area.height - axisXHeight - barLine)
+    };
+    let cw = columns.length ? plot.width / columns.length : 0;
+    let ch = rows.length ? plot.height / rows.length : 0;
+    const ratio = config.heatmap_cell_ratio;
+    if (ratio > 0 && cw && ch) {
+      cw = Math.min(cw, ch * ratio);
+      ch = cw / ratio;
+      plot.width = cw * columns.length;
+      plot.height = ch * rows.length;
+    }
+    const pad = config.heatmap_cell_padding / 2;
+    const none = config.heatmap_color_none;
+    const cells = [];
+    shown.forEach((t, row) => {
+      t.values.forEach((v, index) => {
+        var _a;
+        const hasValue = heatmap_isValue(v.value);
+        const color = hasValue ? (_a = scale(Number(v.value))) != null ? _a : none : none;
+        if (!color) {
+          return;
+        }
+        cells.push({
+          id: t.id,
+          name: names[row],
+          x: columns[index],
+          index,
+          row,
+          value: hasValue ? Number(v.value) : null,
+          color,
+          x0: plot.left + index * cw + pad,
+          y0: plot.top + row * ch + pad,
+          x1: plot.left + (index + 1) * cw - pad,
+          y1: plot.top + (row + 1) * ch - pad
+        });
+      });
+    });
+    const axisX = showX ? _getNames(columns, cw, _getTextWidth.call($$, columns)).map(([text, i]) => ({
+      text,
+      x: plot.left + (i + 0.5) * cw,
+      y: onTop ? plot.top - AXIS_GAP : plot.top + plot.height + AXIS_GAP,
+      align: "center",
+      baseline: onTop ? "bottom" : "top"
+    })) : [];
+    const axisY = showY ? _getNames(names, ch, LINE_HEIGHT, 0).map(([text, i]) => ({
+      text,
+      x: plot.left - AXIS_GAP,
+      y: plot.top + (i + 0.5) * ch,
+      align: "right",
+      baseline: "middle"
+    })) : [];
+    let colorbar = null;
+    if (hasBar) {
+      const colors = ranges.length ? ranges.map((r) => r.color) : config.heatmap_color_range;
+      const last = colors.length - 1;
+      const stops = [];
+      colors.forEach((c, i) => {
+        if (ranges.length) {
+          stops.push([i / colors.length, c], [(i + 1) / colors.length, c]);
+        } else {
+          stops.push([last ? i / last : 0, c]);
+        }
+      });
+      if (isBarSide) {
+        const x = plot.left + plot.width + BAR_GAP;
+        colorbar = {
+          horizontal: false,
+          x,
+          y: plot.top,
+          width: BAR_WIDTH,
+          height: plot.height,
+          // the max is on the top
+          stops: stops.map(([o, c]) => [1 - o, c]).reverse(),
+          labels: barLabels.map((d) => ({
+            text: d.text,
+            x: x + BAR_WIDTH + 4,
+            y: plot.top + plot.height * (1 - d.pos),
+            align: "left",
+            baseline: d.edge ? d.pos ? "top" : "bottom" : "middle"
+          }))
+        };
+      } else {
+        const y = barOnTop ? area.top + BAR_LABEL : plot.top + plot.height + (onTop ? 0 : axisXHeight) + BAR_GAP;
+        const labelY = barOnTop ? y - 4 : y + BAR_WIDTH + 4;
+        const baseline = barOnTop ? "bottom" : "top";
+        colorbar = {
+          horizontal: true,
+          x: plot.left,
+          y,
+          width: plot.width,
+          height: BAR_WIDTH,
+          stops,
+          labels: barLabels.map((d) => ({
+            text: d.text,
+            x: plot.left + plot.width * d.pos,
+            y: labelY,
+            align: d.edge ? d.pos ? "right" : "left" : "center",
+            baseline
+          }))
+        };
+      }
+    }
+    return {
+      cells,
+      rows,
+      columns,
+      plot,
+      axisX,
+      axisY,
+      colorbar,
+      domain,
+      height: plot.height + axisXHeight + barLine + area.chrome
+    };
+  },
+  /**
+   * Get the domain of the values and the color function of them.
+   * The colors of the cells do not depend on what is hidden: all the series are counted.
+   * @returns {object} Domain and color getter
+   * @private
+   */
+  getHeatmapScale() {
+    const $$ = this;
+    const { config } = $$;
+    let min = Infinity;
+    let max = -Infinity;
+    $$.data.targets.filter($$.isHeatmapType.bind($$)).forEach((t) => {
+      $$.color(t.id);
+      t.values.forEach((v) => {
+        if (heatmap_isValue(v.value)) {
+          const value = Number(v.value);
+          min = Math.min(min, value);
+          max = Math.max(max, value);
+        }
+      });
+    });
+    let low = config.heatmap_color_min;
+    let high = config.heatmap_color_max;
+    if (low > high) {
+      if (!invalid.has($$)) {
+        invalid.add($$);
+        console.error(
+          `[billboard.js] heatmap.color.min (${low}) is bigger than heatmap.color.max (${high}): both are ignored.`
+        );
+      }
+      low = high = void 0;
+    }
+    const domain = [
+      low != null ? low : min === Infinity ? 0 : min,
+      high != null ? high : max === -Infinity ? 1 : max
+    ];
+    return { domain, scale: _getColorScale.call($$, domain) };
+  },
+  /**
+   * Get the text color of a cell: heatmap.label.color, or the one to read on the cell.
+   * @param {object} cell Cell
+   * @returns {string} Color
+   * @private
+   */
+  getHeatmapLabelColor(cell) {
+    return this.config.heatmap_label_color || _getContrastColor(cell.color);
+  },
+  /**
+   * Get the label of a cell: its value, or the text of heatmap.label.format.
+   * @param {object} cell Cell
+   * @returns {string} Text, empty when it is not shown
+   * @private
+   */
+  getHeatmapLabel(cell) {
+    var _a;
+    const $$ = this;
+    const { config } = $$;
+    if (!config.heatmap_label_show || cell.value === null) {
+      return "";
+    }
+    const format = config.heatmap_label_format;
+    return String(
+      (_a = isFunction(format) ? format.call($$.api, cell.value, cell.x, cell.id) : cell.value) != null ? _a : ""
+    );
+  },
+  /**
+   * Check whether a row is defocused by focus(), defocus() or a legend hover.
+   * @param {string} id Row id
+   * @returns {boolean} Whether it is defocused
+   * @private
+   */
+  isHeatmapDefocused(id) {
+    var _a;
+    return !!((_a = this.state.defocusedTargetIds) == null ? void 0 : _a.has(id));
+  },
+  /**
+   * Get the data of a cell, for the tooltip and the events.
+   * @param {object} cell Cell
+   * @returns {object} Data
+   * @private
+   */
+  getHeatmapCellData(cell) {
+    return {
+      id: cell.id,
+      x: cell.x,
+      index: cell.index,
+      value: cell.value,
+      name: `${cell.name} / ${cell.x}`
+    };
+  },
+  /**
+   * The data labels of the values are not drawn for the heatmap (see customTypeHooks.labelData).
+   * The shared data label code asks the points of every type, so it is there.
+   * @returns {function} Point getter
+   * @private
+   */
+  generateGetHeatmapPoints() {
+    return () => void 0;
+  }
+});
+
+;// ./src/ChartInternal/shape/heatmap.ts
+var shape_heatmap_defProp = Object.defineProperty;
+var shape_heatmap_defProps = Object.defineProperties;
+var shape_heatmap_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var shape_heatmap_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var shape_heatmap_hasOwnProp = Object.prototype.hasOwnProperty;
+var shape_heatmap_propIsEnum = Object.prototype.propertyIsEnumerable;
+var shape_heatmap_defNormalProp = (obj, key, value) => key in obj ? shape_heatmap_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var shape_heatmap_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (shape_heatmap_hasOwnProp.call(b, prop))
+      shape_heatmap_defNormalProp(a, prop, b[prop]);
+  if (shape_heatmap_getOwnPropSymbols)
+    for (var prop of shape_heatmap_getOwnPropSymbols(b)) {
+      if (shape_heatmap_propIsEnum.call(b, prop))
+        shape_heatmap_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var shape_heatmap_spreadProps = (a, b) => shape_heatmap_defProps(a, shape_heatmap_getOwnPropDescs(b));
+
+
+
+const ANCHOR = { left: "start", right: "end", center: "middle" };
+const DY = { middle: ".35em", top: ".71em", bottom: "0" };
+/* harmony default export */ var shape_heatmap = (shape_heatmap_spreadProps(shape_heatmap_spreadValues({}, core_heatmap), {
+  /**
+   * Initialize heatmap
+   * @private
+   */
+  initHeatmap() {
+    const $$ = this;
+    const { $el } = $$;
+    $el.heatmap = $el.main.select(`.${$COMMON.chart}`).append("g").classed($HEATMAP.chartHeatmap, true);
+    $el.heatmap.append("defs");
+    $el.heatmap.append("g").classed($HEATMAP.heatmapRows, true);
+    $el.heatmap.append("g").classed($HEATMAP.heatmapNames, true);
+    $el.heatmap.append("g").classed($HEATMAP.heatmapColorbar, true);
+    $$.bindHeatmapEvent();
+  },
+  /**
+   * Bind events
+   * @private
+   */
+  bindHeatmapEvent() {
+    const $$ = this;
+    const { $el: { heatmap }, config, state } = $$;
+    if (!config.interaction_enabled) {
+      return;
+    }
+    const getTarget = (event) => {
+      var _a, _b;
+      const target = event.target === heatmap.node() ? (_b = (_a = state.eventReceiver.rect) == null ? void 0 : _a.node) == null ? void 0 : _b.call(_a) : event.target;
+      if (target && /^rect$/i.test(target.tagName)) {
+        const datum = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum();
+        if ((datum == null ? void 0 : datum.id) !== void 0 && datum.value !== void 0 && datum.value !== null) {
+          state.event = event;
+          return $$.getHeatmapCellData(datum);
+        }
+      }
+    };
+    const isTouch = state.inputType === "touch";
+    heatmap.on(isTouch ? "touchstart" : "mouseover mousemove", (event) => {
+      const data = getTarget(event);
+      if (data) {
+        $$.showTooltip([data], $$.$el.svg.node());
+        /^(touchstart|mouseover)$/.test(event.type) && $$.setOverOut(true, data, event.target);
+      }
+    }, isTouch ? { passive: true } : void 0).on(isTouch ? "touchend" : "mouseout", (event) => {
+      const data = getTarget(event);
+      if (config.interaction_onout) {
+        $$.hideTooltip();
+        $$.setOverOut(false, data, event.target);
+      }
+    }).on("click", (event) => {
+      const data = getTarget(event);
+      data && config.data_onclick.bind($$.api)(data, event.target);
+    });
+  },
+  /**
+   * Update targets for heatmap.
+   * The cells are made from all the series together, on redraw.
+   * @private
+   */
+  updateTargetsForHeatmap() {
+    const $$ = this;
+    !$$.$el.heatmap && $$.initHeatmap();
+  },
+  /**
+   * Draw a text of the axis or of the color bar
+   * @param {d3Selection} sel Text selection
+   * @param {boolean} withTransition Whether to transit
+   * @private
+   */
+  setHeatmapText(sel, withTransition) {
+    const $$ = this;
+    sel.each(function(d) {
+      (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this).attr("class", $HEATMAP.heatmapAxis).text(d.text).attr("dy", DY[d.baseline]).style("text-anchor", ANCHOR[d.align]);
+    });
+    $$.$T(sel, withTransition).attr("x", (d) => d.x).attr("y", (d) => d.y);
+  },
+  /**
+   * Render heatmap
+   * @param {boolean} withTransition Whether to transit
+   * @private
+   */
+  redrawHeatmap(withTransition) {
+    const $$ = this;
+    const { $el: { heatmap }, config, state } = $$;
+    const { cells, rows, axisX, axisY, colorbar } = $$.getHeatmapLayout();
+    const radius = config.heatmap_cell_radius;
+    const borderWidth = config.heatmap_cell_border_width;
+    const byRow = new Map(rows.map((id) => [id, []]));
+    cells.forEach((d) => {
+      var _a;
+      return (_a = byRow.get(d.id)) == null ? void 0 : _a.push(d);
+    });
+    const row = heatmap.select(`.${$HEATMAP.heatmapRows}`).selectAll(`.${$HEATMAP.heatmapRow}`).data(rows, (d) => d);
+    row.exit().remove();
+    const rowMerge = row.enter().append("g").merge(row).attr("class", (id) => $HEATMAP.heatmapRow + $$.classTarget(id));
+    rowMerge.each(function(id) {
+      const g = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this);
+      const rowCells = byRow.get(id);
+      const cell = g.selectAll(`.${$HEATMAP.heatmapCell}`).data(rowCells, (d) => d.index);
+      cell.exit().remove();
+      const cellMerge = cell.enter().append("rect").style("opacity", "0").merge(cell).attr(
+        "class",
+        (d) => `${$SHAPE.shape} ${$SHAPE.shape}-${d.index} ${$HEATMAP.heatmapCell}`
+      ).style("fill", (d) => d.color).style("stroke", borderWidth ? config.heatmap_cell_border_color : null).style("stroke-width", borderWidth ? `${borderWidth}px` : null).attr("rx", radius || null);
+      $$.$T(cellMerge, withTransition).attr("x", (d) => d.x0).attr("y", (d) => d.y0).attr("width", (d) => Math.max(0, d.x1 - d.x0)).attr("height", (d) => Math.max(0, d.y1 - d.y0)).style("opacity", null);
+      const label = g.selectAll(`.${$HEATMAP.heatmapLabel}`).data(
+        config.heatmap_label_show ? rowCells.filter((d) => d.value !== null) : [],
+        (d) => d.index
+      );
+      label.exit().remove();
+      label.enter().append("text").merge(label).attr("class", $HEATMAP.heatmapLabel).attr("x", (d) => (d.x0 + d.x1) / 2).attr("y", (d) => (d.y0 + d.y1) / 2).attr("dy", ".35em").style("text-anchor", "middle").style("fill", (d) => $$.getHeatmapLabelColor(d)).text((d) => $$.getHeatmapLabel(d));
+    });
+    const axis = heatmap.select(`.${$HEATMAP.heatmapNames}`).selectAll("text").data(axisX.concat(axisY), (d) => `${d.align}${d.text}`);
+    axis.exit().remove();
+    $$.setHeatmapText(axis.enter().append("text").merge(axis), withTransition);
+    const bar = heatmap.select(`.${$HEATMAP.heatmapColorbar}`);
+    const gradientId = `${state.datetimeId}-heatmap-colorbar`;
+    bar.selectAll("*").remove();
+    heatmap.select("defs").selectAll("*").remove();
+    if (colorbar) {
+      heatmap.select("defs").append("linearGradient").attr("id", gradientId).attr("x1", 0).attr("x2", colorbar.horizontal ? 1 : 0).attr("y1", 0).attr(
+        "y2",
+        colorbar.horizontal ? 0 : 1
+      ).selectAll("stop").data(colorbar.stops).enter().append("stop").attr("offset", (d) => d[0]).attr("stop-color", (d) => d[1]);
+      bar.append("rect").attr("x", colorbar.x).attr("y", colorbar.y).attr("width", colorbar.width).attr("height", colorbar.height).style("fill", `url(#${gradientId})`);
+      $$.setHeatmapText(bar.selectAll("text").data(colorbar.labels).enter().append("text"));
+    }
+    $$.fitHeatmapHeight();
+    heatmap.selectAll(`.${$HEATMAP.heatmapRow}`).classed($FOCUS.defocused, (id) => $$.isHeatmapDefocused(id));
+  }
+}));
+
+;// ./src/config/Options/shape/heatmap.ts
+/* harmony default export */ var Options_shape_heatmap = ({
+  /**
+   * Set heatmap options.<br>
+   * The data is a matrix: `data.x` names the columns, a data series is a row, and its values are the cells.
+   * The cells are colored by their value: the colors of `heatmap.color.range` are spread from the min to the max value.
+   * - **NOTE:** `data.colors` doesn't color the cells (the legend shows the color of the rows).
+   * - **NOTE:** The first series is the top row. A `null` value is a cell of `heatmap.color.none`.
+   * - **NOTE:** With `heatmap.cell.ratio`, the chart height is set automatically from its width, so the cells keep the ratio and no space is left under them.
+   *  It follows the width on resize. Set `size.height` to fix the height: the cells are then the biggest of the ratio that fit in it.
+   * - **NOTE:** `.hide(id)` removes the row: the other cells keep their colors. The names that don't fit are skipped.
+   *
+   * The interactions:
+   * - [data.onover](#.data․onover), [data.onout](#.data․onout) and [data.onclick](#.data․onclick) are called with the data of a cell `{id, x, index, value, name}`,
+   *  where `id` is the row, `x` the name of the column, `index` the index of the column and `name` is "row / column".
+   * - `.focus(id)` and the legend hover dim the other rows.
+   * @name heatmap
+   * @memberof Options
+   * @type {object}
+   * @property {object} heatmap Heatmap object
+   * @property {Array} [heatmap.color.range=["#f6efa6","#d88273","#bf444c"]] The colors from the min to the max value (two or more).
+   * @property {Array} [heatmap.color.ranges] The colors by the ranges of the values, instead of a color range spread on the values: `[{from, to, color, name}]`.
+   *  The first range that has the value (`from` <= value <= `to`) is used. Without `from` or `to`, the range has no lower or upper limit.
+   *  A value in no range is of `heatmap.color.none`. The color bar has a band for each range, with its `name` (or `from - to`).
+   * @property {number} [heatmap.color.min] The value of the first color. When it isn't set, the min value of the data is used.
+   * @property {number} [heatmap.color.max] The value of the last color. When it isn't set, the max value of the data is used.
+   * @property {string} [heatmap.color.none="#ebedf0"] The color of a cell without a value. Set `null` to draw nothing there.
+   * @property {number} [heatmap.cell.ratio] The ratio of the width to the height of the cells: `1` makes them squares, `2` twice as wide as high.
+   *  The chart is as high as the cells need, from its width, so no space is left (and follows the width on resize).
+   *  When `size.height` is set, the cells are the biggest of the ratio that fit in it, and the space left is empty. When the ratio isn't set, the cells fill the chart.
+   * @property {number} [heatmap.cell.padding=0] The gap between the cells in pixels.
+   * @property {number} [heatmap.cell.radius=0] The radius of the corners of the cells in pixels.
+   * @property {number} [heatmap.cell.border.width=0] The width of the border of the cells in pixels.
+   * @property {string} [heatmap.cell.border.color="#fff"] The color of the border of the cells.
+   * @property {boolean} [heatmap.label.show=false] Show the values in the cells.
+   * @property {function} [heatmap.label.format] Set the formatter of the values in the cells.
+   *  - **NOTE:** The arguments are the value, the name of the column and the id of the row.
+   * @property {string} [heatmap.label.color] The color of the values. When it isn't set, black or white is used to read on the cell.
+   * @property {boolean} [heatmap.axis.x.show=true] Show the names of the columns.
+   * @property {string} [heatmap.axis.x.position="bottom"] The position of the names of the columns: "bottom" or "top".
+   * @property {boolean} [heatmap.axis.y.show=true] Show the names of the rows.
+   * @property {boolean} [heatmap.colorbar.show=true] Show the color bar, with the min and the max value, at the right of the cells.
+   * @property {string} [heatmap.colorbar.position="right"] The position of the color bar: "right" (vertical), "bottom" or "top" (horizontal, the min value at the left).
+   * @property {function} [heatmap.colorbar.format] Set the formatter of the values of the color bar.
+   * @see [Demo](https://naver.github.io/billboard.js/demo/#Chart.HeatmapChart)
+   * @example
+   *  data: {
+   *      x: "x",
+   *      columns: [
+   *          // the columns
+   *          ["x", "Mon", "Tue", "Wed"],
+   *          // the rows
+   *          ["Morning", 3, 8, 5],
+   *          ["Evening", 9, null, 1]
+   *      ],
+   *      type: "heatmap"  // for ESM, import {heatmap} from "billboard.js" and do type: heatmap()
+   *  },
+   *  heatmap: {
+   *      color: {
+   *          range: ["#ffffcc", "#41b6c4", "#0c2c84"],
+   *          min: 0,
+   *          max: 10,
+   *          none: "#eee",
+   *          // or by the ranges of the values
+   *          ranges: [
+   *              {to: 0, color: "#ebedf0", name: "none"},
+   *              {from: 1, to: 9, color: "#9be9a8"},
+   *              {from: 10, color: "#216e39", name: "10+"}
+   *          ]
+   *      },
+   *      cell: {
+   *          ratio: 1,
+   *          padding: 2,
+   *          radius: 3,
+   *          border: {
+   *              width: 1,
+   *              color: "#fff"
+   *          }
+   *      },
+   *      label: {
+   *          show: true,
+   *          format: function(value, x, id) {
+   *              return value + "%";
+   *          }
+   *      },
+   *      axis: {
+   *          x: {
+   *              position: "top"
+   *          }
+   *      },
+   *      colorbar: {
+   *          show: true,
+   *          position: "bottom"
+   *      }
+   *  }
+   */
+  heatmap_color_range: ["#f6efa6", "#d88273", "#bf444c"],
+  heatmap_color_ranges: void 0,
+  heatmap_color_min: void 0,
+  heatmap_color_max: void 0,
+  heatmap_color_none: "#ebedf0",
+  heatmap_cell_ratio: void 0,
+  heatmap_cell_padding: 0,
+  heatmap_cell_radius: 0,
+  heatmap_cell_border_width: 0,
+  heatmap_cell_border_color: "#fff",
+  heatmap_label_show: false,
+  heatmap_label_format: void 0,
+  heatmap_label_color: void 0,
+  heatmap_axis_x_show: true,
+  heatmap_axis_x_position: "bottom",
+  heatmap_axis_y_show: true,
+  heatmap_colorbar_show: true,
+  heatmap_colorbar_position: "right",
+  heatmap_colorbar_format: void 0
+});
+
+;// ./src/config/resolver/shape/heatmap.ts
+
+
+
+
+
+
+
+let heatmap_heatmap = () => (extend(ChartInternal.prototype, [shape_heatmap]), Options.setOptions([Options_shape_heatmap]), registerCustomType("heatmap", { hooks: heatmap_customTypeHooks }), (heatmap_heatmap = () => "heatmap")());
 
 ;// ./src/config/resolver/shape/line.ts
 
@@ -35624,6 +38902,11 @@ const cacheKeyTextWidth = KEY.radarTextWidth;
       $el.radar.axes = $el.radar.append("g").attr("class", $AXIS.axis);
       $el.radar.shapes = $el.radar.append("g").attr("class", $SHAPE.shapes);
       current.dataMax = config.radar_axis_max || $$.getMinMaxData().max[0].value;
+      config.interaction_enabled && $el.radar.shapes.on("click", (event) => {
+        const { target } = event;
+        const data = /^circle$/i.test(target.tagName) ? (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum() : null;
+        (data == null ? void 0 : data.id) && config.data_onclick.bind($$.api)(data, target);
+      });
       if (config.radar_axis_text_show) {
         config.interaction_enabled && $$.bindRadarEvent();
         $$.updateRadarLevel();
@@ -35832,7 +39115,17 @@ const cacheKeyTextWidth = KEY.radarTextWidth;
       const index = $$.getDataIndexFromEvent(event);
       $$.selectRectForSingle(svg.node(), index);
       isMouse ? $$.setOverOut(true, index) : $$.callOverOutForTouch(index);
-    }, isMouse ? void 0 : { passive: true }).on("mouseout", isMouse ? hide : null);
+    }, isMouse ? void 0 : { passive: true }).on("mouseout", isMouse ? hide : null).on("click", (event) => {
+      const index = $$.getDataIndexFromEvent(event);
+      if (isUndefined(index)) {
+        return;
+      }
+      const target = /tspan/i.test(event.target.tagName) ? event.target.parentNode : event.target;
+      $$.filterTargetsToShow($$.data.targets).forEach((t) => {
+        const data = $$.getValueOnIndex(t.values, index);
+        data && config.data_onclick.bind($$.api)(data, target);
+      });
+    });
     if (!isMouse) {
       svg.on("touchstart", hide, { passive: true });
     }
@@ -35950,6 +39243,795 @@ let radar_radar = () => (extendArc(
   [common_point, shape_radar, { axis_x_categories: options.optAxis.axis_x_categories }]
 ), (radar_radar = () => TYPE.RADAR)());
 
+;// ./src/ChartInternal/shape/core/sankey.ts
+var sankey_pow = Math.pow;
+
+const $SANKEY = {
+  chartSankey: "bb-chart-sankey",
+  sankeyLinks: "bb-sankey-links",
+  sankeyLink: "bb-sankey-link",
+  sankeyNodes: "bb-sankey-nodes",
+  sankeyNode: "bb-sankey-node",
+  sankeyLabel: "bb-sankey-label"
+};
+const ALIGN = {
+  left: (node) => node.depth,
+  right: (node, n) => n - 1 - node.height,
+  justify: (node, n) => node.sourceLinks.length ? node.depth : n - 1,
+  center: (node) => node.targetLinks.length ? node.depth : node.sourceLinks.length ? Math.min(...node.sourceLinks.map((l) => l.target.depth)) - 1 : 0
+};
+const sankey_own = (obj, key) => obj && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : void 0;
+const sum = (list) => list.reduce((acc, l) => acc + l.value, 0);
+const byBreadth = (a, b) => a.y0 - b.y0;
+const bySourceBreadth = (a, b) => byBreadth(a.source, b.source) || a.index - b.index;
+const byTargetBreadth = (a, b) => byBreadth(a.target, b.target) || a.index - b.index;
+const _isLinkValue = (value) => value > 0 && Number.isFinite(value);
+function _getGraph() {
+  const $$ = this;
+  const { config } = $$;
+  const targets = $$.data.targets.filter($$.isSankeyType.bind($$));
+  const nodeMap = /* @__PURE__ */ new Map();
+  const nodes = [];
+  const links = [];
+  targets.forEach((t) => $$.color(t.id));
+  targets.forEach(
+    (t) => t.values.forEach((v) => _isLinkValue(Number(v.value)) && $$.color(String(v.x)))
+  );
+  const getNode = (id) => {
+    var _a;
+    let node = nodeMap.get(id);
+    if (!node) {
+      node = {
+        id,
+        name: String((_a = sankey_own(config.data_names, id)) != null ? _a : id),
+        index: nodes.length,
+        value: 0,
+        color: $$.color(id),
+        sourceLinks: [],
+        targetLinks: [],
+        depth: 0,
+        height: 0,
+        layer: 0,
+        x0: 0,
+        x1: 0,
+        y0: 0,
+        y1: 0
+      };
+      nodeMap.set(id, node);
+      nodes.push(node);
+    }
+    return node;
+  };
+  targets.filter((t) => $$.isTargetToShow(t.id)).forEach((t) => {
+    t.values.forEach((v) => {
+      const value = Number(v.value);
+      if (!_isLinkValue(value) || !$$.isTargetToShow(String(v.x))) {
+        return;
+      }
+      const source = getNode(t.id);
+      const target = getNode(String(v.x));
+      const link = { source, target, value, index: links.length, width: 0, y0: 0, y1: 0 };
+      source.sourceLinks.push(link);
+      target.targetLinks.push(link);
+      links.push(link);
+    });
+  });
+  nodes.forEach((node) => {
+    node.value = Math.max(sum(node.sourceLinks), sum(node.targetLinks));
+  });
+  return { nodes, links };
+}
+function _setDepth(nodes, key) {
+  const linksKey = key === "depth" ? "sourceLinks" : "targetLinks";
+  const nodeKey = key === "depth" ? "target" : "source";
+  let current = new Set(nodes);
+  let x = 0;
+  while (current.size) {
+    const next = /* @__PURE__ */ new Set();
+    current.forEach((node) => {
+      node[key] = x;
+      node[linksKey].forEach((link) => next.add(link[nodeKey]));
+    });
+    if (++x > nodes.length) {
+      return false;
+    }
+    current = next;
+  }
+  return true;
+}
+function _getNodeSort() {
+  var _a;
+  const $$ = this;
+  const sort = $$.config.sankey_node_sort;
+  const byIndex = (a, b) => a.index - b.index;
+  if (isFunction(sort)) {
+    return (a, b) => sort.call($$.api, $$.getSankeyNodeData(a), $$.getSankeyNodeData(b)) || byIndex(a, b);
+  }
+  return (_a = sankey_own({
+    data: byIndex,
+    asc: (a, b) => a.value - b.value || byIndex(a, b),
+    desc: (a, b) => b.value - a.value || byIndex(a, b)
+  }, sort)) != null ? _a : null;
+}
+function _layout(nodes, links, area) {
+  var _a;
+  const $$ = this;
+  const { config } = $$;
+  const x0 = area.left;
+  const y0 = area.top;
+  const x1 = x0 + area.width;
+  const y1 = y0 + area.height;
+  const dx = config.sankey_node_width;
+  const align = (_a = ALIGN[config.sankey_node_align]) != null ? _a : ALIGN.justify;
+  const sort = _getNodeSort.call($$);
+  const n = Math.max(...nodes.map((d) => d.depth)) + 1;
+  const kx = n > 1 ? (x1 - x0 - dx) / (n - 1) : 0;
+  const columns = Array.from({ length: n }, () => []);
+  nodes.forEach((node) => {
+    const i = Math.max(0, Math.min(n - 1, Math.floor(align(node, n))));
+    node.layer = i;
+    node.x0 = x0 + i * kx;
+    node.x1 = node.x0 + dx;
+    columns[i].push(node);
+  });
+  sort && columns.forEach((column) => column.sort(sort));
+  const maxLength = Math.max(...columns.map((c) => c.length));
+  const py = Math.min(
+    config.sankey_node_padding,
+    maxLength > 1 ? (y1 - y0) / (maxLength - 1) : Infinity
+  );
+  const reorderLinks = (node) => {
+    node.sourceLinks.sort(byTargetBreadth);
+    node.targetLinks.sort(bySourceBreadth);
+  };
+  const reorderNodeLinks = (node) => {
+    node.targetLinks.forEach((l) => l.source.sourceLinks.sort(byTargetBreadth));
+    node.sourceLinks.forEach((l) => l.target.targetLinks.sort(bySourceBreadth));
+  };
+  const ky = Math.min(...columns.map(
+    (c) => (y1 - y0 - (c.length - 1) * py) / c.reduce((acc, d) => acc + d.value, 0)
+  ));
+  columns.forEach((column) => {
+    let y = y0;
+    column.forEach((node) => {
+      node.y0 = y;
+      node.y1 = y + node.value * ky;
+      y = node.y1 + py;
+      node.sourceLinks.forEach((link) => {
+        link.width = link.value * ky;
+      });
+    });
+    const offset = (y1 - y + py) / (column.length + 1);
+    column.forEach((node, i) => {
+      node.y0 += offset * (i + 1);
+      node.y1 += offset * (i + 1);
+    });
+    column.forEach(reorderLinks);
+  });
+  const move = (node, dy) => {
+    node.y0 += dy;
+    node.y1 += dy;
+  };
+  const toBottom = (column, y, i, alpha) => {
+    for (; i < column.length; i++) {
+      const node = column[i];
+      const dy = (y - node.y0) * alpha;
+      dy > 1e-6 && move(node, dy);
+      y = node.y1 + py;
+    }
+  };
+  const toTop = (column, y, i, alpha) => {
+    for (; i >= 0; i--) {
+      const node = column[i];
+      const dy = (node.y1 - y) * alpha;
+      dy > 1e-6 && move(node, -dy);
+      y = node.y0 - py;
+    }
+  };
+  const resolveCollisions = (column, alpha) => {
+    const i = column.length >> 1;
+    const subject = column[i];
+    toTop(column, subject.y0 - py, i - 1, alpha);
+    toBottom(column, subject.y1 + py, i + 1, alpha);
+    toTop(column, y1, column.length - 1, alpha);
+    toBottom(column, y0, 0, alpha);
+  };
+  const targetTop = (source, target) => {
+    let y = source.y0 - (source.sourceLinks.length - 1) * py / 2;
+    for (const { target: node, width } of source.sourceLinks) {
+      if (node === target) {
+        break;
+      }
+      y += width + py;
+    }
+    for (const { source: node, width } of target.targetLinks) {
+      if (node === source) {
+        break;
+      }
+      y -= width;
+    }
+    return y;
+  };
+  const sourceTop = (source, target) => {
+    let y = target.y0 - (target.targetLinks.length - 1) * py / 2;
+    for (const { source: node, width } of target.targetLinks) {
+      if (node === source) {
+        break;
+      }
+      y += width + py;
+    }
+    for (const { target: node, width } of source.sourceLinks) {
+      if (node === target) {
+        break;
+      }
+      y -= width;
+    }
+    return y;
+  };
+  const relax = (column, toRight, alpha, beta) => {
+    column.forEach((node) => {
+      let y = 0;
+      let w = 0;
+      (toRight ? node.targetLinks : node.sourceLinks).forEach((link) => {
+        const v = link.value * (link.target.layer - link.source.layer);
+        y += (toRight ? targetTop(link.source, node) : sourceTop(node, link.target)) * v;
+        w += v;
+      });
+      if (w > 0) {
+        move(node, (y / w - node.y0) * alpha);
+        reorderNodeLinks(node);
+      }
+    });
+    sort || column.sort(byBreadth);
+    resolveCollisions(column, beta);
+  };
+  const iterations = config.sankey_iterations;
+  for (let i = 0; i < iterations; i++) {
+    const alpha = sankey_pow(0.99, i);
+    const beta = Math.max(1 - alpha, (i + 1) / iterations);
+    for (let c = columns.length - 2; c >= 0; c--) {
+      relax(columns[c], false, alpha, beta);
+    }
+    for (let c = 1; c < columns.length; c++) {
+      relax(columns[c], true, alpha, beta);
+    }
+  }
+  nodes.forEach((node) => {
+    let ys = node.y0;
+    let yt = node.y0;
+    node.sourceLinks.forEach((link) => {
+      link.y0 = ys + link.width / 2;
+      ys += link.width;
+    });
+    node.targetLinks.forEach((link) => {
+      link.y1 = yt + link.width / 2;
+      yt += link.width;
+    });
+  });
+}
+function sankey_getArea() {
+  var _a;
+  const $$ = this;
+  const { config, state: { current: { width, height }, isCanvasMode, isLegendRight } } = $$;
+  const padding = $$.getCurrentPadding();
+  const legendHeight = config.legend_show && config.legend_position === "bottom" ? (isCanvasMode ? 0 : $$.getLegendHeight()) + 10 : 0;
+  const legendRight = config.legend_show && isLegendRight ? $$.getLegendWidth() + (((_a = config.padding) == null ? void 0 : _a.mode) === "fit" ? 0 : 20) : 0;
+  const surfaceHeight = isCanvasMode ? $$.getCanvasSurfaceHeight() : height;
+  return {
+    left: padding.left,
+    top: padding.top,
+    width: Math.max(0, width - padding.left - padding.right - legendRight),
+    height: Math.max(0, surfaceHeight - padding.top - padding.bottom - legendHeight)
+  };
+}
+function _transpose(area) {
+  return { left: area.top, top: area.left, width: area.height, height: area.width };
+}
+function _transposeNode(node) {
+  const { x0, x1, y0, y1 } = node;
+  Object.assign(node, { x0: y0, x1: y1, y0: x0, y1: x1 });
+}
+function _getLinkPointAt(points, width, f) {
+  const [[fs, c0], [fm], , [ft, c1]] = points;
+  const bf = (t2) => sankey_pow(1 - t2, 3) * fs + 3 * (1 - t2) * t2 * fm + sankey_pow(t2, 3) * ft;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 20; i++) {
+    const mid = (lo + hi) / 2;
+    bf(mid) < f === fs < ft ? lo = mid : hi = mid;
+  }
+  const t = (lo + hi) / 2;
+  const df = 3 * sankey_pow(1 - t, 2) * (fm - fs) + 3 * sankey_pow(t, 2) * (ft - fm);
+  const dc = 6 * t * (1 - t) * (c1 - c0);
+  const slope = df ? dc / df : 0;
+  return {
+    c: c0 + (c1 - c0) * (3 * sankey_pow(t, 2) - 2 * sankey_pow(t, 3)),
+    half: width / 2 * Math.sqrt(1 + slope * slope)
+  };
+}
+const sankey_customTypeHooks = {
+  // the data of the nodes and the links have their names (data.names applied, "A → B")
+  namedData: true,
+  // svg: the links and the target only nodes are not of the target classes focus() finds
+  afterFocus($$) {
+    var _a;
+    (_a = $$.updateSankeyFocus) == null ? void 0 : _a.call($$);
+  },
+  // the names of the nodes are drawn by the type: there are no data labels of the values
+  labelData() {
+    return [];
+  },
+  // the tooltip of a node, addressed by its id (tooltip.show({data: {id}})) or by its index
+  tooltipTarget($$, args) {
+    var _a;
+    const { nodes } = $$.getSankeyLayout();
+    const node = ((_a = args.data) == null ? void 0 : _a.id) ? nodes.find((d) => d.id === args.data.id) : nodes[args.index];
+    const data = node ? [$$.getSankeyNodeData(node)] : [];
+    const point = node && ($$.config.sankey_rotated ? [(node.x0 + node.x1) / 2, node.y1] : [node.x1, (node.y0 + node.y1) / 2]);
+    return { data, point };
+  }
+};
+/* harmony default export */ var core_sankey = ({
+  /**
+   * Whether the data belongs to the sankey type.
+   * @param {object} d Data object
+   * @returns {boolean}
+   * @private
+   */
+  isSankeyType(d) {
+    return this.isTypeOf(d, "sankey");
+  },
+  /**
+   * Get the layout of the nodes and the links, in chart coordinates.
+   * Shared by the SVG and the canvas renderer.
+   * @returns {object} Sankey layout
+   * @private
+   */
+  getSankeyLayout() {
+    const $$ = this;
+    const area = sankey_getArea.call($$);
+    const { nodes, links } = _getGraph.call($$);
+    if (nodes.length) {
+      if (_setDepth(nodes, "depth") && _setDepth(nodes, "height")) {
+        const rotated = $$.config.sankey_rotated;
+        _layout.call($$, nodes, links, rotated ? _transpose(area) : area);
+        rotated && nodes.forEach(_transposeNode);
+      } else {
+        console.error(
+          "[billboard.js] The links of the sankey chart make a cycle: it can't be drawn."
+        );
+        return { nodes: [], links: [], area };
+      }
+    }
+    return { nodes, links, area };
+  },
+  /**
+   * Get the points of a link: the same curve as d3-shape linkHorizontal (linkVertical when rotated).
+   * @param {object} link Link
+   * @param {boolean} [flow=false] Whether to get them as [along the flow, across it], for any rotation
+   * @returns {Array} Start, control 1, control 2 and end point
+   * @private
+   */
+  getSankeyLinkPoints(link, flow = false) {
+    const rotated = this.config.sankey_rotated;
+    const fs = rotated ? link.source.y1 : link.source.x1;
+    const ft = rotated ? link.target.y0 : link.target.x0;
+    const fm = (fs + ft) / 2;
+    const points = [[fs, link.y0], [fm, link.y0], [fm, link.y1], [
+      ft,
+      link.y1
+    ]];
+    return rotated && !flow ? points.map(([f, c]) => [c, f]) : points;
+  },
+  /**
+   * Get the SVG path of a link.
+   * @param {object} link Link
+   * @returns {string} Path
+   * @private
+   */
+  getSankeyLinkPath(link) {
+    const [p0, p1, p2, p3] = this.getSankeyLinkPoints(link);
+    return `M${p0}C${p1},${p2},${p3}`;
+  },
+  /**
+   * Whether the point is on the link.
+   * @param {object} link Link
+   * @param {number} x X coordinate
+   * @param {number} y Y coordinate
+   * @returns {boolean}
+   * @private
+   */
+  isSankeyLinkHit(link, x, y) {
+    const points = this.getSankeyLinkPoints(link, true);
+    const [f, c] = this.config.sankey_rotated ? [y, x] : [x, y];
+    if (f < points[0][0] || f > points[3][0]) {
+      return false;
+    }
+    const point = _getLinkPointAt(points, Math.max(1, link.width), f);
+    return Math.abs(c - point.c) <= point.half;
+  },
+  /**
+   * Get the label of a node: its name, or the text of sankey.label.format.
+   * @param {object} node Node
+   * @returns {object|null} Text, position and alignment, null when it is not shown
+   * @private
+   */
+  getSankeyLabel(node) {
+    var _a;
+    const $$ = this;
+    const { config } = $$;
+    if (!config.sankey_label_show) {
+      return null;
+    }
+    const format = config.sankey_label_format;
+    const text = String(
+      (_a = isFunction(format) ? format.call($$.api, node.name, node.value, node.id) : node.name) != null ? _a : ""
+    );
+    const area = sankey_getArea.call($$);
+    if (config.sankey_rotated) {
+      const isEnd2 = node.y0 > area.top + area.height / 2;
+      return {
+        text,
+        x: (node.x0 + node.x1) / 2,
+        y: isEnd2 ? node.y0 - 6 : node.y1 + 6,
+        align: "center",
+        baseline: isEnd2 ? "bottom" : "top"
+      };
+    }
+    const isEnd = node.x0 > area.left + area.width / 2;
+    return {
+      text,
+      x: isEnd ? node.x0 - 6 : node.x1 + 6,
+      y: (node.y0 + node.y1) / 2,
+      align: isEnd ? "right" : "left",
+      baseline: "middle"
+    };
+  },
+  /**
+   * Get the colors a link is painted with, by the sankey.link.color option.
+   * @param {object} link Link
+   * @returns {Array} The color at the source end and the color at the target end
+   * @private
+   */
+  getSankeyLinkColors(link) {
+    const { source: { color: source }, target: { color: target } } = link;
+    return {
+      source: [source, source],
+      target: [target, target],
+      gradient: [source, target]
+    }[this.config.sankey_link_color] || [source, source];
+  },
+  /**
+   * Check whether a node or a link is defocused by focus(), defocus() or a legend hover.
+   * A link follows its source series. A target only node has no series, so it is defocused
+   * when all the links coming to it are, unless it is focused itself.
+   * @param {object} d Node or link
+   * @returns {boolean} Whether it is defocused
+   * @private
+   */
+  isSankeyDefocused(d) {
+    var _a;
+    const $$ = this;
+    const ids = $$.state.defocusedTargetIds;
+    if (!(ids == null ? void 0 : ids.size)) {
+      return false;
+    }
+    if ("source" in d) {
+      return ids.has(d.source.id);
+    }
+    return ids.has(d.id) || !((_a = $$.state.focusedTargetIds) == null ? void 0 : _a.has(d.id)) && d.targetLinks.length > 0 && !$$.data.targets.some((t) => t.id === d.id) && d.targetLinks.every((link) => ids.has(link.source.id));
+  },
+  /**
+   * Get the data of a node, for the tooltip and the events.
+   * @param {object} node Node
+   * @returns {object} Data
+   * @private
+   */
+  getSankeyNodeData(node) {
+    return { id: node.id, index: node.index, value: node.value, name: node.name };
+  },
+  /**
+   * Get the data of a link, for the tooltip and the events.
+   * It is of the series of the source: the name tells the source and the target.
+   * @param {object} link Link
+   * @returns {object} Data
+   * @private
+   */
+  getSankeyLinkData(link) {
+    const { source, target, value, index } = link;
+    return {
+      id: source.id,
+      x: target.id,
+      index,
+      value,
+      name: `${source.name} \u2192 ${target.name}`,
+      source: source.id,
+      target: target.id
+    };
+  },
+  /**
+   * The data labels of the values are not drawn for the sankey (see customTypeHooks.labelData).
+   * The shared data label code asks the points of every type, so it is there.
+   * @returns {function} Point getter
+   * @private
+   */
+  generateGetSankeyPoints() {
+    return () => void 0;
+  }
+});
+
+;// ./src/ChartInternal/shape/sankey.ts
+var sankey_defProp = Object.defineProperty;
+var sankey_defProps = Object.defineProperties;
+var sankey_getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var sankey_getOwnPropSymbols = Object.getOwnPropertySymbols;
+var sankey_hasOwnProp = Object.prototype.hasOwnProperty;
+var sankey_propIsEnum = Object.prototype.propertyIsEnumerable;
+var sankey_defNormalProp = (obj, key, value) => key in obj ? sankey_defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var sankey_spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (sankey_hasOwnProp.call(b, prop))
+      sankey_defNormalProp(a, prop, b[prop]);
+  if (sankey_getOwnPropSymbols)
+    for (var prop of sankey_getOwnPropSymbols(b)) {
+      if (sankey_propIsEnum.call(b, prop))
+        sankey_defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var sankey_spreadProps = (a, b) => sankey_defProps(a, sankey_getOwnPropDescs(b));
+
+
+
+/* harmony default export */ var shape_sankey = (sankey_spreadProps(sankey_spreadValues({}, core_sankey), {
+  /**
+   * Initialize sankey
+   * @private
+   */
+  initSankey() {
+    const $$ = this;
+    const { $el } = $$;
+    $el.sankey = $el.main.select(`.${$COMMON.chart}`).append("g").classed($SANKEY.chartSankey, true);
+    $el.sankey.append("defs");
+    $el.sankey.append("g").classed($SANKEY.sankeyLinks, true);
+    $el.sankey.append("g").classed($SANKEY.sankeyNodes, true);
+    $$.bindSankeyEvent();
+  },
+  /**
+   * Bind events
+   * @private
+   */
+  bindSankeyEvent() {
+    const $$ = this;
+    const { $el: { sankey }, config, state } = $$;
+    if (!config.interaction_enabled) {
+      return;
+    }
+    const getTarget = (event) => {
+      var _a, _b;
+      const target = event.target === sankey.node() ? (_b = (_a = state.eventReceiver.rect) == null ? void 0 : _a.node) == null ? void 0 : _b.call(_a) : event.target;
+      if (target && /^(rect|path)$/i.test(target.tagName)) {
+        const datum = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum();
+        if (datum == null ? void 0 : datum.sourceLinks) {
+          state.event = event;
+          return $$.getSankeyNodeData(datum);
+        } else if (datum == null ? void 0 : datum.source) {
+          state.event = event;
+          return $$.getSankeyLinkData(datum);
+        }
+      }
+    };
+    const isTouch = state.inputType === "touch";
+    sankey.on(isTouch ? "touchstart" : "mouseover mousemove", (event) => {
+      const data = getTarget(event);
+      if (data) {
+        $$.showTooltip([data], $$.$el.svg.node());
+        /^(touchstart|mouseover)$/.test(event.type) && $$.setOverOut(true, data, event.target);
+      }
+    }, isTouch ? { passive: true } : void 0).on(isTouch ? "touchend" : "mouseout", (event) => {
+      const data = getTarget(event);
+      if (config.interaction_onout) {
+        $$.hideTooltip();
+        $$.setOverOut(false, data, event.target);
+      }
+    }).on("click", (event) => {
+      const data = getTarget(event);
+      data && config.data_onclick.bind($$.api)(data, event.target);
+    });
+  },
+  /**
+   * Update targets for sankey.
+   * The nodes and the links are made from all the series together, on redraw.
+   * @private
+   */
+  updateTargetsForSankey() {
+    const $$ = this;
+    !$$.$el.sankey && $$.initSankey();
+  },
+  /**
+   * Set the defocused class of the links and the nodes, from the focus state.
+   * @private
+   */
+  updateSankeyFocus() {
+    var _a;
+    const $$ = this;
+    const isDefocused = (d) => $$.isSankeyDefocused(d);
+    (_a = $$.$el.sankey) == null ? void 0 : _a.selectAll(`.${$SANKEY.sankeyLink}, .${$SANKEY.sankeyNode}`).classed($FOCUS.defocused, isDefocused);
+  },
+  /**
+   * Render sankey
+   * @param {boolean} withTransition Whether to transit
+   * @private
+   */
+  redrawSankey(withTransition) {
+    var _a;
+    const $$ = this;
+    const { $el: { sankey }, config, state } = $$;
+    const { nodes, links } = $$.getSankeyLayout();
+    const rotated = config.sankey_rotated;
+    const borderWidth = config.sankey_node_border_width;
+    const linkKey = (d) => `${d.source.id}\0${d.target.id}\0${d.index}`;
+    const nodeKey = (d) => d.id;
+    const gradientId = (d) => `${state.datetimeId}-sankey-link-${d.index}`;
+    sankey.style("--bb-sankey-link-opacity", (_a = config.sankey_link_opacity) != null ? _a : null);
+    const link = sankey.select(`.${$SANKEY.sankeyLinks}`).selectAll(`.${$SANKEY.sankeyLink}`).data(links, linkKey);
+    link.exit().remove();
+    const linkMerge = link.enter().append("path").style("opacity", "0").merge(link).attr("class", (d) => $$.generateClass($SANKEY.sankeyLink, d.source.id)).style("stroke", (d) => {
+      const [start, end] = $$.getSankeyLinkColors(d);
+      return start === end ? start : `url(#${gradientId(d)})`;
+    });
+    const gradient = sankey.select("defs").selectAll("linearGradient").data(links.filter((d) => {
+      const [start, end] = $$.getSankeyLinkColors(d);
+      return start !== end;
+    }));
+    gradient.exit().remove();
+    gradient.enter().append("linearGradient").attr("gradientUnits", "userSpaceOnUse").call((g) => {
+      g.append("stop").attr("offset", "0");
+      g.append("stop").attr("offset", "1");
+    }).merge(gradient).attr("id", (d) => gradientId(d)).each(function(d) {
+      const [[start], , , [end]] = $$.getSankeyLinkPoints(d, true);
+      const [along, across] = rotated ? ["y", "x"] : ["x", "y"];
+      const colors = $$.getSankeyLinkColors(d);
+      (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this).attr(`${along}1`, start).attr(`${along}2`, end).attr(`${across}1`, 0).attr(`${across}2`, 0).selectAll("stop").attr("stop-color", (_, j) => colors[j]);
+    });
+    $$.$T(linkMerge, withTransition).attr("d", (d) => $$.getSankeyLinkPath(d)).style("stroke-width", (d) => `${Math.max(1, d.width)}px`).style("opacity", null);
+    const node = sankey.select(`.${$SANKEY.sankeyNodes}`).selectAll(`.${$SANKEY.sankeyNode}`).data(nodes, nodeKey);
+    node.exit().remove();
+    const nodeEnter = node.enter().append("g");
+    nodeEnter.append("rect").attr("class", $SHAPE.shape);
+    nodeEnter.append("text").attr("class", $SANKEY.sankeyLabel);
+    const nodeMerge = nodeEnter.merge(node).attr("class", (d) => $SANKEY.sankeyNode + $$.classTarget(d.id));
+    nodeMerge.select("rect").datum((d) => d).style("fill", (d) => d.color).style("stroke", borderWidth ? config.sankey_node_border_color : null).style("stroke-width", borderWidth ? `${borderWidth}px` : null).call((sel) => {
+      $$.$T(sel, withTransition).attr("x", (d) => d.x0).attr("y", (d) => d.y0).attr("width", (d) => Math.max(1, d.x1 - d.x0)).attr("height", (d) => Math.max(1, d.y1 - d.y0));
+    });
+    nodeMerge.select("text").datum((d) => d).each(function(d) {
+      const label = $$.getSankeyLabel(d);
+      const text = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(this);
+      if (label) {
+        text.text(label.text).attr("dy", { middle: ".35em", top: ".71em", bottom: "0" }[label.baseline]).style(
+          "text-anchor",
+          { left: "start", right: "end", center: "middle" }[label.align]
+        );
+        $$.$T(text, withTransition).attr("x", label.x).attr("y", label.y);
+      } else {
+        text.text(null);
+      }
+    });
+    $$.updateSankeyFocus();
+  }
+}));
+
+;// ./src/config/Options/shape/sankey.ts
+/* harmony default export */ var Options_shape_sankey = ({
+  /**
+   * Set sankey options.<br>
+   * A data series is a source node: its values are the links to the nodes named by `data.x`.
+   * A node can be a source and a target at once, which makes a flow of many steps.
+   * - **NOTE:** The links can't make a cycle (A → B → A). When they do, an error is logged and nothing is drawn.
+   * - **NOTE:** `data.x` is required. Without it, the target nodes are named by their indexes.
+   * - **NOTE:** The legend shows the source nodes only. A node that is only a target can't be toggled from the legend.
+   * - **NOTE:** When the plot is narrower than the number of the steps of the flow times `sankey.node.width` (for example 60px for 3 steps with the default width, along the height when rotated), the nodes overlap. The links are still drawn, but on canvas the hover, the click and the tooltip of a link don't work.
+   *
+   * The interactions:
+   * - [data.onover](#.data․onover), [data.onout](#.data․onout) and [data.onclick](#.data․onclick) are called with the data of a node `{id, index, value, name}`,
+   *  or of a link `{id, x, index, value, name, source, target}`, where `id` is the source node, `x` the target node and `name` is "source → target".
+   * - `.hide(id)` removes the node and all the links of it, the incoming links included.
+   * - `.focus(id)` and the legend hover dim the other nodes and their links.
+   *  A node that is only a target is dimmed when all the links coming to it are, unless it is the focused one.
+   * @name sankey
+   * @memberof Options
+   * @type {object}
+   * @property {object} sankey Sankey object
+   * @property {boolean} [sankey.rotated=false] Make the flow go down instead of to the right.
+   *  The nodes of a step are then in a row, and the steps go from the top to the bottom.
+   * @property {number} [sankey.node.width=20] The thickness of the nodes along the flow in pixels: the height of the nodes when rotated.
+   * @property {number} [sankey.node.padding=10] The space between the nodes of a step in pixels.
+   * @property {string} [sankey.node.align="justify"] How the nodes are placed in the columns.
+   *  - **justify**: as `left`, and the nodes without outgoing links go to the last column
+   *  - **left**: by the number of the links from the sources
+   *  - **right**: by the number of the links to the last nodes
+   *  - **center**: as `left`, and the nodes without incoming links go next to their targets
+   * @property {string} [sankey.link.color="source"] The color of the links.
+   *  - **source**: the color of the source node
+   *  - **target**: the color of the target node
+   *  - **gradient**: a gradient from the color of the source node to the color of the target node
+   * @property {number} [sankey.link.opacity] The opacity of the links, from 0 to 1.
+   *  When it isn't set, the opacity is of the stylesheet (0.4 by the default themes). In SVG, a hovered link is 0.3 more opaque.
+   * @property {string|function} [sankey.node.sort="auto"] The order of the nodes in a step.
+   *  - **auto**: the layout orders them, to have less crossing links
+   *  - **data**: the order the nodes appear in the data: a series, then the nodes of its links, then the next series
+   *  - **asc**, **desc**: by the value of the nodes
+   *  - **function(a, b)**: a comparator of the data of two nodes `{id, index, value, name}`, as for `Array.sort()`
+   *  - **NOTE:** A set order (other than "auto") is kept: the layout moves the nodes, but doesn't change their order.
+   * @property {number} [sankey.node.border.width=0] The width of the border of the nodes in pixels.
+   * @property {string} [sankey.node.border.color="#000"] The color of the border of the nodes.
+   * @property {number} [sankey.iterations=6] The number of the passes to place the nodes vertically.
+   * @property {boolean} [sankey.label.show=true] Show the names of the nodes.
+   * @property {function} [sankey.label.format] Set the formatter of the node names.
+   *  - **NOTE:** The arguments are the name, the value and the id of the node.
+   * @see [Demo](https://naver.github.io/billboard.js/demo/#Chart.SankeyChart)
+   * @example
+   *  data: {
+   *      x: "x",
+   *      columns: [
+   *          // the target nodes
+   *          ["x", "B", "C", "D"],
+   *          // the links of the source node A: A → B 5, A → C 3
+   *          ["A", 5, 3, 0],
+   *          // B is a target and a source
+   *          ["B", 0, 2, 4]
+   *      ],
+   *      type: "sankey"  // for ESM, import {sankey} from "billboard.js" and do type: sankey()
+   *  },
+   *  sankey: {
+   *      node: {
+   *          width: 20,
+   *          padding: 15,
+   *          align: "left",
+   *          sort: "desc",
+   *          border: {
+   *              width: 1,
+   *              color: "#fff"
+   *          }
+   *      },
+   *      rotated: true,
+   *      link: {
+   *          color: "gradient",
+   *          opacity: 0.6
+   *      },
+   *      iterations: 10,
+   *      label: {
+   *          show: true,
+   *          format: function(name, value, id) {
+   *              return name + " (" + value + ")";
+   *          }
+   *      }
+   *  }
+   */
+  sankey_rotated: false,
+  sankey_node_width: 20,
+  sankey_node_padding: 10,
+  sankey_node_align: "justify",
+  sankey_node_sort: "auto",
+  sankey_node_border_width: 0,
+  sankey_node_border_color: "#000",
+  sankey_link_color: "source",
+  sankey_link_opacity: void 0,
+  sankey_iterations: 6,
+  sankey_label_show: true,
+  sankey_label_format: void 0
+});
+
+;// ./src/config/resolver/shape/sankey.ts
+
+
+
+
+
+
+
+let sankey_sankey = () => (extend(ChartInternal.prototype, [shape_sankey]), Options.setOptions([Options_shape_sankey]), registerCustomType("sankey", { hooks: sankey_customTypeHooks }), (sankey_sankey = () => "sankey")());
+
 ;// ./src/config/Options/shape/scatter.ts
 /* harmony default export */ var scatter = ({
   /**
@@ -35993,7 +40075,7 @@ let scatter_scatter = () => (extendAxis(
 ), (scatter_scatter = () => TYPE.SCATTER)());
 
 // EXTERNAL MODULE: external {"commonjs":"d3-hierarchy","commonjs2":"d3-hierarchy","amd":"d3-hierarchy","root":"d3"}
-var external_commonjs_d3_hierarchy_commonjs2_d3_hierarchy_amd_d3_hierarchy_root_d3_ = __webpack_require__(11);
+var external_commonjs_d3_hierarchy_commonjs2_d3_hierarchy_amd_d3_hierarchy_root_d3_ = __webpack_require__(12);
 ;// ./src/ChartInternal/shape/core/treemap.ts
 
 function convertDataToTreemapData(data) {
@@ -36010,7 +40092,7 @@ function convertDataToTreemapData(data) {
     };
   });
 }
-/* harmony default export */ var treemap = ({
+/* harmony default export */ var core_treemap = ({
   /**
    * Initialize treemap layout generator.
    * @private
@@ -36113,7 +40195,7 @@ function position(group, root) {
     return `translate(${rect.x},${rect.y})`;
   }).select("rect").attr("width", (d) => getTreemapNodeRect($$, d, root).w).attr("height", (d) => getTreemapNodeRect($$, d, root).h);
 }
-/* harmony default export */ var shape_treemap = (treemap_spreadProps(treemap_spreadValues({}, treemap), {
+/* harmony default export */ var shape_treemap = (treemap_spreadProps(treemap_spreadValues({}, core_treemap), {
   initTreemap() {
     const $$ = this;
     const {
@@ -36161,6 +40243,11 @@ function position(group, root) {
           $$.hideTooltip();
           $$.setOverOut(false, data);
         }
+      }).on("click", (event) => {
+        var _a;
+        const { target } = event;
+        const data = /^rect$/i.test(target.tagName) ? (_a = (0,external_commonjs_d3_selection_commonjs2_d3_selection_amd_d3_selection_root_d3_.select)(target).datum()) == null ? void 0 : _a.data : null;
+        data && config.data_onclick.bind($$.api)(data, target);
       });
     }
   },
@@ -36349,6 +40436,10 @@ let treemap_treemap = () => (extendAxis([shape_treemap], [Options_shape_treemap]
 
 
 
+
+
+
+
 ;// ./src/core.ts
 
 
@@ -36361,7 +40452,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5",
+  version: "4.2.0",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
@@ -36565,14 +40656,38 @@ const bb = {
 
 
 
-Object.keys(shape_namespaceObject).forEach((v) => shape_namespaceObject[v]());
-Object.keys(interaction_namespaceObject).forEach((v) => interaction_namespaceObject[v]());
+
+
+
+
+
+
+
+
+
+
+
+
+
+Object.keys(resolver_shape_namespaceObject).forEach((v) => resolver_shape_namespaceObject[v]());
+Object.keys(resolver_interaction_namespaceObject).forEach((v) => resolver_interaction_namespaceObject[v]());
 exportApi();
 flow_flow();
-grid_grid();
+extend(ChartInternal.prototype, flow);
+resolver_grid_grid();
+registerCanvasFeature("grid", grid);
+extend(ChartInternal.prototype, subchart);
+registerCanvasFeature("subchart", subchartDraw);
+extend(ChartInternal.prototype, selection);
+registerCanvasFeature("selection", selectionDraw);
 regions_regions();
 category_category();
 canvas();
+registerAxisType("boxplot", { canvas: boxplot });
+registerCustomType("bullet", { canvas: bullet });
+registerCustomType("heatmap", { canvas: heatmap });
+registerCustomType("sankey", { canvas: sankey });
+registerCanvasType("treemap", treemap);
 
 
 }();

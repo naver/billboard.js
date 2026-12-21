@@ -5,17 +5,17 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isArray, isUndefined, isValue } from "../../module/util/type-checks.js";
-import { getRandom } from "../../module/util/object.js";
-import { getPointer } from "../../module/util/dom.js";
 import { $LINE } from "../../config/classes.js";
+import { getPointer } from "../../module/util/dom.js";
+import { getRandom } from "../../module/util/object.js";
+import { isArray, isUndefined, isValue } from "../../module/util/type-checks.js";
 import { getScale } from "../internals/scale.js";
-import { initShapeElement, updateTargetsForShape } from "./shape.js";
-import { generateDrawLinePath } from "./core/path.js";
 import { getDataRegionStyle, normalizeDataRegions } from "./core/dataRegion.js";
-//#region src/ChartInternal/shape/line.ts
+import { generateDrawLinePath } from "./core/path.js";
+import { initShapeElement, updateTargetsForShape } from "./shape.js";
+// src/ChartInternal/shape/line.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -218,5 +218,4 @@ var line_default = {
 		return linePoint === true || isArray(linePoint) && linePoint.indexOf(d.id) !== -1;
 	}
 };
-//#endregion
 export { line_default as default };

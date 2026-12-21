@@ -5,13 +5,13 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { document as doc, window as win } from "../browser.js";
-import { isString } from "./type-checks.js";
-import { mergeObj, toArray } from "./object.js";
 import { pointer } from "d3-selection";
-//#region src/module/util/dom.ts
+import { document as doc, window as win } from "../browser.js";
+import { mergeObj, toArray } from "./object.js";
+import { isString } from "./type-checks.js";
+// src/module/util/dom.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -357,5 +357,4 @@ const emulateEvent = {
 		}));
 	}
 };
-//#endregion
 export { addCssRules, convertInputType, emulateEvent, getBBox, getBoundingRect, getCssRules, getElementPos, getPathBox, getPointer, getRectSegList, getScrollPosition, getTransformCTM, getTranslation, hasStyle, hasViewBox, isTabVisible, scheduleRAFUpdate, setTextValue };

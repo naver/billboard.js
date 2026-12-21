@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/interaction/interaction.ts
+// src/config/Options/interaction/interaction.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -60,5 +60,4 @@ var interaction_default = {
 	interaction_inputType_touch: {},
 	interaction_onout: true
 };
-//#endregion
 export { interaction_default as default };

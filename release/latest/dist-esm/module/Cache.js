@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isString } from "./util/type-checks.js";
-//#region src/module/Cache.ts
+// src/module/Cache.ts
 /**
 * Constant for cache key
 * - NOTE: Prefixed with '$', will be resetted when .load() is called
@@ -125,5 +125,4 @@ var Cache = class {
 		};
 	}
 };
-//#endregion
 export { KEY, Cache as default };

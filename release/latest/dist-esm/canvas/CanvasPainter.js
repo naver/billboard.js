@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { getFontSize } from "./util.js";
-//#region src/canvas/CanvasPainter.ts
+// src/canvas/CanvasPainter.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -402,5 +402,4 @@ var CanvasPainter = class {
 		return lineWidth % 2 ? Math.round(value) + .5 : Math.round(value);
 	}
 };
-//#endregion
 export { CanvasPainter as default };

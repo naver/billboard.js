@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { window as win } from "../module/browser.js";
 import { isNumber } from "../module/util/type-checks.js";
-//#region src/canvas/color.ts
+// src/canvas/color.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -53,5 +53,4 @@ function parseCanvasColor(color) {
 	colorParserContext.fillStyle = color;
 	return parsedOnBlack === colorParserContext.fillStyle ? parsedOnBlack : null;
 }
-//#endregion
 export { parseCanvasColor, withOpacity };

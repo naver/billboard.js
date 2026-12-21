@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/module/dsv.ts
+// src/module/dsv.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -121,5 +121,4 @@ const csvParse = csv.parse;
 const csvParseRows = csv.parseRows;
 const tsvParse = tsv.parse;
 const tsvParseRows = tsv.parseRows;
-//#endregion
 export { csvParse, csvParseRows, tsvParse, tsvParseRows };

@@ -5,32 +5,40 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { API_MODULE_NEEDED, TYPE, TYPE_METHOD_NEEDED } from "../config/const.js";
+import { API_MODULE_NEEDED, TYPE_METHOD_NEEDED } from "../config/const.js";
 import { window as win } from "./browser.js";
-import { isEmpty } from "./util/type-checks.js";
 import { camelize } from "./util/object.js";
-//#region src/module/error.ts
+import { isEmpty } from "./util/type-checks.js";
+// src/module/error.ts
 const MODULE_IMPORT_DOC = "https://github.com/naver/billboard.js/blob/master/MODULE_IMPORTS.md";
 /**
 * Check chart type module imports.
+* The module of a type is there when the method it provides is: it is the same for the types
+* built in and for the types of their own module.
 * @param {ChartInternal} ctx Context
 * @private
 */
 function checkModuleImport(ctx) {
 	const $$ = ctx;
 	const { config } = $$;
-	let type = "";
-	if (isEmpty(config.data_type || config.data_types) && !$$[TYPE_METHOD_NEEDED.LINE]) type = "line";
-	else for (const x in TYPE_METHOD_NEEDED) {
-		const t = TYPE[x];
-		if ($$.hasType(t) && !$$[TYPE_METHOD_NEEDED[x]]) {
-			type = t;
-			break;
-		}
-	}
+	const given = (isEmpty(config.data_types) ? [config.data_type] : Object.values(config.data_types)).filter((type) => !isEmpty(type));
+	const type = (given.length ? given : ["line"]).find((name) => TYPE_METHOD_NEEDED[name] && !$$[TYPE_METHOD_NEEDED[name]]);
 	type && logError(`Please, make sure if %c${camelize(type)}`, "module has been imported and specified correctly.", MODULE_IMPORT_DOC);
+}
+/**
+* Get a method of a chart type module, for the part of the chart that is drawn by the mode.
+* It is not there when only a part of the module was imported: the types of "billboard.js/canvas"
+* have no part for the svg mode, for example.
+* @param {ChartInternal} ctx Context
+* @param {string} name Method name
+* @returns {function} Method
+* @private
+*/
+function getTypeMethod(ctx, name) {
+	if (!ctx[name]) logError(`Please, make sure if the module of %c${name}`, `is imported for render.mode='${ctx.config.render_mode}'. The modules of "billboard.js/canvas" draw only with render.mode='canvas'.`, MODULE_IMPORT_DOC);
+	return ctx[name];
 }
 /**
 * Check optional API module import (e.g. export, flow).
@@ -58,7 +66,6 @@ function logError(head, tail, info) {
 		console.error(`❌ ${prefix} ${head}`, "background:red;color:white;display:block;font-size:15px", ...tailMsg);
 		info && console.info("%cℹ️", "font-size:15px", info);
 	}
-	throw Error(`${prefix} ${head.replace(/\%c([a-z-]+)/i, "'$1' ")} ${tail ?? ""}`);
+	throw Error(`${prefix} ${head.replace(/\%c([a-z-]+)/i, "'$1'")}${tail ? ` ${tail}` : ""}`);
 }
-//#endregion
-export { checkApiModuleImport, checkModuleImport, logError };
+export { checkApiModuleImport, checkModuleImport, getTypeMethod, logError };

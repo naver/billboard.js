@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isArray, isEmpty, isFunction, isNumber, isObjectType, isString, isValue, notEmpty } from "../../module/util/type-checks.js";
-import { capitalize, mergeObj, parseDate, sortValue } from "../../module/util/object.js";
-import { getBoundingRect } from "../../module/util/dom.js";
 import { $AXIS, $COMMON } from "../../config/classes.js";
 import { KEY } from "../../module/Cache.js";
+import { capitalize, mergeObj, parseDate, sortValue } from "../../module/util/object.js";
+import { getBoundingRect } from "../../module/util/dom.js";
+import { isArray, isEmpty, isFunction, isNumber, isObjectType, isString, isValue, notEmpty } from "../../module/util/type-checks.js";
 import { getScale } from "../internals/scale.js";
 import AxisRenderer from "./AxisRenderer.js";
-//#region src/ChartInternal/Axis/Axis.ts
+// src/ChartInternal/Axis/Axis.ts
 /**
 * Get the corresponding main axis id for subchart axis ids.
 * @param {string} id Axis id
@@ -1120,5 +1120,4 @@ var Axis = class {
 		});
 	}
 };
-//#endregion
 export { Axis_default as default };

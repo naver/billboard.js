@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isArray, isFunction, isObject, isObjectType, isValue } from "../../module/util/type-checks.js";
-//#region src/ChartInternal/internals/format.ts
+// src/ChartInternal/internals/format.ts
 /**
 * Get formatted
 * @param {object} $$ Context
@@ -71,8 +71,7 @@ var format_default = {
 			if (dataLabels.format[targetId]) format = dataLabels.format[targetId] === true ? defaultFormat : dataLabels.format[targetId];
 			else format = () => "";
 		}
-		return format.bind($$.api);
+		return $$.state.customType && $$.customTypeHooks?.labelFormat?.($$, targetId) || format.bind($$.api);
 	}
 };
-//#endregion
 export { format_default as default };

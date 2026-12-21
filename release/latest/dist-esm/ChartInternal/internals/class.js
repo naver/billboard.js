@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import classes_default from "../../config/classes.js";
-//#region src/ChartInternal/internals/class.ts
+// src/ChartInternal/internals/class.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -29,12 +29,13 @@ var class_default = {
 	* Get class string
 	* @param {string} type Shape type
 	* @param {boolean} withShape Get with shape prefix
+	* @param {boolean} useId Use the id of the data as the key of the class, as the types of the group
 	* @returns {string} Class string
 	* @private
 	*/
-	getClass(type, withShape) {
+	getClass(type, withShape, useId) {
 		const isPlural = /s$/.test(type);
-		const useIdKey = /^(area|arc|line|funnel|treemap)s?$/.test(type);
+		const useIdKey = useId ?? /^(area|arc|line|treemap)s?$/.test(type);
 		const key = isPlural ? "id" : "index";
 		return (d) => {
 			const data = d.data || d;
@@ -95,5 +96,4 @@ var class_default = {
 		return ids?.length ? ids.map((id) => this.selectorLegend(id)) : null;
 	}
 };
-//#endregion
 export { class_default as default };

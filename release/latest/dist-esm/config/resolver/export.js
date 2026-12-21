@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import Chart from "../../Chart/Chart.js";
 import export_default from "../../Chart/api/export.js";
-//#region src/config/resolver/export.ts
+import Chart from "../../Chart/Chart.js";
+// src/config/resolver/export.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -33,5 +33,4 @@ let exportApi = () => {
 	Chart.prototype.export = export_default.export;
 	return (exportApi = () => ({}))();
 };
-//#endregion
 export { exportApi };

@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/classes.ts
+// src/config/classes.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -201,7 +201,6 @@ var classes_default = {
 	...$LINE,
 	...$EVENT,
 	...$FOCUS,
-	...$FUNNEL,
 	...$GRID,
 	...$LEVEL,
 	...$RADAR,
@@ -214,5 +213,4 @@ var classes_default = {
 	...$TREEMAP,
 	...$ZOOM
 };
-//#endregion
 export { $ARC, $AREA, $AXIS, $BAR, $CANDLESTICK, $CIRCLE, $COLOR, $COMMON, $DRAG, $EVENT, $FOCUS, $FUNNEL, $GAUGE, $GRID, $LEGEND, $LEVEL, $LINE, $RADAR, $REGION, $SELECT, $SHAPE, $SUBCHART, $TEXT, $TOOLTIP, $TREEMAP, $ZOOM, classes_default as default };

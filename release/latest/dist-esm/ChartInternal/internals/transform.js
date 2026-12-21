@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { asHalfPixel } from "../../module/util/type-checks.js";
 import { $ARC, $AXIS } from "../../config/classes.js";
-//#region src/ChartInternal/internals/transform.ts
+import { asHalfPixel } from "../../module/util/type-checks.js";
+// src/ChartInternal/internals/transform.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -78,12 +78,11 @@ var transform_default = {
 	},
 	transformAll(withTransition, transitions) {
 		const $$ = this;
-		const { config, state: { hasAxis, hasFunnel, hasTreemap, isCanvasMode }, $el } = $$;
+		const { config, state: { customType, hasAxis, hasTreemap, isCanvasMode }, $el } = $$;
 		if (isCanvasMode) return;
-		!hasFunnel && !hasTreemap && $$.transformMain(withTransition, transitions);
+		!customType && !hasTreemap && $$.transformMain(withTransition, transitions);
 		hasAxis && config.subchart_show && $$.transformContext(withTransition, transitions);
 		$el.legend && $$.transformLegend(withTransition);
 	}
 };
-//#endregion
 export { transform_default as default };

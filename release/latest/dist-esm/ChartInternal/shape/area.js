@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { getRandom } from "../../module/util/object.js";
-import { $AREA, $CIRCLE, $LINE } from "../../config/classes.js";
-import { getShapeColorWithGradient } from "./shape.js";
-import { generateDrawAreaPath } from "./core/path.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/shape/area.ts
+import { $AREA, $CIRCLE, $LINE } from "../../config/classes.js";
+import { getRandom } from "../../module/util/object.js";
+import { generateDrawAreaPath } from "./core/path.js";
+import { getShapeColorWithGradient } from "./shape.js";
+// src/ChartInternal/shape/area.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -80,5 +80,4 @@ var area_default = {
 		return generateDrawAreaPath($$, areaIndices, isSub);
 	}
 };
-//#endregion
 export { area_default as default };

@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isNumber } from "../../../module/util/type-checks.js";
-//#region src/ChartInternal/shape/core/barRadius.ts
+// src/ChartInternal/shape/core/barRadius.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -217,5 +217,4 @@ function getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet, isStackin
 		pos
 	};
 }
-//#endregion
 export { getBarPathInterpolator, getBarRadiusInfo, getBarRadiusResolver, getStackingBarRadiusSet };

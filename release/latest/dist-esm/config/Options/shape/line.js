@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/line.ts
+// src/config/Options/shape/line.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -65,5 +65,4 @@ var line_default = {
 	line_classes: void 0,
 	line_point: true
 };
-//#endregion
 export { line_default as default };

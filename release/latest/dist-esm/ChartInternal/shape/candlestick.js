@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isObject } from "../../module/util/type-checks.js";
-import { getRandom } from "../../module/util/object.js";
-import { $CANDLESTICK } from "../../config/classes.js";
-import { initShapeElement, updateTargetsForShape } from "./shape.js";
-import candlestick_default$1 from "./core/candlestick.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/shape/candlestick.ts
+import { $CANDLESTICK } from "../../config/classes.js";
+import { getRandom } from "../../module/util/object.js";
+import { isObject } from "../../module/util/type-checks.js";
+import candlestick_default$1 from "./core/candlestick.js";
+import { initShapeElement, updateTargetsForShape } from "./shape.js";
+// src/ChartInternal/shape/candlestick.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -116,5 +116,4 @@ var candlestick_default = {
 		}).style("opacity", null)];
 	}
 };
-//#endregion
 export { candlestick_default as default };

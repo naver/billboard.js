@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { getPathBox, scheduleRAFUpdate } from "../../module/util/dom.js";
-import { $BAR, $CIRCLE, $COMMON, $DRAG, $SELECT, $SHAPE } from "../../config/classes.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/interactions/drag.ts
+import { $BAR, $CIRCLE, $COMMON, $DRAG, $SELECT, $SHAPE } from "../../config/classes.js";
+import { getPathBox, scheduleRAFUpdate } from "../../module/util/dom.js";
+// src/ChartInternal/interactions/drag.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -93,5 +93,4 @@ var drag_default = {
 		$$.setDragStatus(false);
 	}
 };
-//#endregion
 export { drag_default as default };

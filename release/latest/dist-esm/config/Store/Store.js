@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import Element from "./Element.js";
 import State from "./State.js";
-//#region src/config/Store/Store.ts
+// src/config/Store/Store.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -34,5 +34,4 @@ var Store = class {
 		return this[name];
 	}
 };
-//#endregion
 export { Store as default };

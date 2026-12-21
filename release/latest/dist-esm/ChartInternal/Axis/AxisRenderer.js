@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $COMMON } from "../../config/classes.js";
 import { isArray, isFunction, isNumber, isString } from "../../module/util/type-checks.js";
 import { toArray } from "../../module/util/object.js";
-import { $COMMON } from "../../config/classes.js";
 import AxisRendererHelper from "./AxisRendererHelper.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/Axis/AxisRenderer.ts
+// src/ChartInternal/Axis/AxisRenderer.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -136,13 +136,14 @@ var AxisRenderer = class {
 				return isTopBottom ? `M${range[0]},${outerTickSized}V0H${range[1]}V${outerTickSized}` : `M${outerTickSized},${range[0]}H0V${range[1]}H${outerTickSized}`;
 			});
 			if (tickShow.tick || tickShow.text) {
+				const domainNode = g.select(".domain").node();
 				const ticks = config.tickValues || helper.generateTicks(scale1, isLeftRight || params.config.axis_rotated);
 				ctx.generatedTicks = ticks;
 				let tick = g.selectAll(".tick");
 				if (ctx.canReuseTickNodesOnResize(tick, ticks, isLeftRight || params.config.axis_rotated, tickShow)) tickTransform(tick, scale1);
 				else {
 					tick = tick.data(ticks, scale1);
-					const tickEnter = tick.enter().insert("g", ".domain").attr("class", "tick");
+					const tickEnter = tick.enter().insert("g", () => domainNode).attr("class", "tick");
 					const tickExit = tick.exit().remove();
 					tick = tickEnter.merge(tick);
 					tickShow.tick && tickEnter.append("line");
@@ -177,7 +178,9 @@ var AxisRenderer = class {
 							}));
 						});
 						tspan.exit().remove();
-						tspan = tspan.enter().append("tspan").merge(tspan).text((d) => d.splitted);
+						tspan = tspan.enter().append("tspan").merge(tspan).each(function(d) {
+							this.textContent !== d.splitted && (this.textContent = d.splitted);
+						});
 						tspan.attr("x", isTopBottom ? 0 : tickLength * sign).attr("dx", (() => {
 							let dx = 0;
 							if (/(top|bottom)/.test(orient) && rotate) dx = 8 * Math.sin(Math.PI * (rotate / 180)) * (orient === "top" ? -1 : 1);
@@ -394,7 +397,7 @@ var AxisRenderer = class {
 				if (intervalByValue && intervalByValue < interval) interval = intervalByValue;
 			}
 		}
-		return interval === Infinity ? 0 : interval;
+		return interval === 1e400 ? 0 : interval;
 	}
 	ticks(...args) {
 		const { config } = this;
@@ -422,5 +425,4 @@ var AxisRenderer = class {
 		return this;
 	}
 };
-//#endregion
 export { AxisRenderer as default };

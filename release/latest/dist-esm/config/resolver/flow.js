@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { extend } from "../../module/util/object.js";
-import ChartInternal from "../../ChartInternal/ChartInternal.js";
-import Chart from "../../Chart/Chart.js";
 import flow_default from "../../Chart/api/flow.js";
+import Chart from "../../Chart/Chart.js";
+import ChartInternal from "../../ChartInternal/ChartInternal.js";
 import flow_default$1 from "../../ChartInternal/interactions/flow.js";
-//#region src/config/resolver/flow.ts
+import { extend } from "../../module/util/object.js";
+// src/config/resolver/flow.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -38,5 +38,4 @@ let flow = () => {
 	Chart.prototype.flow = flow_default.flow;
 	return (flow = () => ({}))();
 };
-//#endregion
 export { flow };

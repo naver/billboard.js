@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { csvParse, csvParseRows, tsvParse, tsvParseRows } from "../../module/dsv.js";
-//#region src/ChartInternal/data/convert.helper.ts
+// src/ChartInternal/data/convert.helper.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -162,5 +162,4 @@ function tsv(tsv) {
 		parse: tsvParse
 	}, tsv);
 }
-//#endregion
 export { columns, csv, json, rows, tsv, url };

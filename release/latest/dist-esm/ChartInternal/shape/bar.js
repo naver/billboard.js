@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isNumber } from "../../module/util/type-checks.js";
-import { getRandom } from "../../module/util/object.js";
-import { $BAR, $COMMON } from "../../config/classes.js";
-import { getShapeColorWithGradient, updateTargetsForShape } from "./shape.js";
-import { getBarPathInterpolator, getBarRadiusInfo, getBarRadiusResolver, getStackingBarRadiusSet } from "./core/barRadius.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/shape/bar.ts
+import { $BAR, $COMMON } from "../../config/classes.js";
+import { getRandom } from "../../module/util/object.js";
+import { isNumber } from "../../module/util/type-checks.js";
+import { getBarPathInterpolator, getBarRadiusInfo, getBarRadiusResolver, getStackingBarRadiusSet } from "./core/barRadius.js";
+import { getShapeColorWithGradient, updateTargetsForShape } from "./shape.js";
+// src/ChartInternal/shape/bar.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -236,5 +236,4 @@ var bar_default = {
 		node.attr("d", `M${path.join("")}z`);
 	}
 };
-//#endregion
 export { bar_default as default };

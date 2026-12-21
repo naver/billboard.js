@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { document as doc, window as win } from "../module/browser.js";
 import { $CANVAS } from "./classes.js";
-//#region src/canvas/CanvasEngine.ts
+// src/canvas/CanvasEngine.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -155,5 +155,4 @@ var CanvasEngine = class {
 		this.frameValid = false;
 	}
 };
-//#endregion
 export { CanvasEngine as default };

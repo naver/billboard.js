@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { getCandlestickGeometry, getRenderRect } from "../ChartInternal/shape/core/geometry.js";
 import { isFiniteCanvasCoordinate } from "./util.js";
-//#region src/canvas/geometry.ts
+// src/canvas/geometry.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -50,5 +50,4 @@ function getCanvasCandlestickGeometry($$, getPoints, d, index) {
 		wickEnd
 	} : null;
 }
-//#endregion
 export { getCanvasBarGeometry, getCanvasCandlestickGeometry };

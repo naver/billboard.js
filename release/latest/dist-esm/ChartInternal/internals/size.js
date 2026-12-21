@@ -5,15 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { document as doc } from "../../module/browser.js";
-import { ceil10, isEmpty, isNumber, isString, isUndefined } from "../../module/util/type-checks.js";
-import { capitalize } from "../../module/util/object.js";
-import { getBoundingRect } from "../../module/util/dom.js";
 import { $AXIS, $SUBCHART } from "../../config/classes.js";
+import { document as doc } from "../../module/browser.js";
 import { KEY } from "../../module/Cache.js";
-//#region src/ChartInternal/internals/size.ts
+import { capitalize } from "../../module/util/object.js";
+import { ceil10, isEmpty, isNumber, isString, isUndefined } from "../../module/util/type-checks.js";
+import { getBoundingRect } from "../../module/util/dom.js";
+// src/ChartInternal/internals/size.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -36,7 +36,7 @@ var size_default = {
 	getCurrentHeight() {
 		const $$ = this;
 		const { config, state, $el } = $$;
-		let h = config.size_height;
+		let h = config.size_height || $$.customTypeHooks?.currentHeight?.($$);
 		if (!h) {
 			const chartNode = state.isCanvasMode ? $el.chart?.node() : null;
 			const minHeight = chartNode?.style.minHeight;
@@ -259,7 +259,7 @@ var size_default = {
 		const $$ = this;
 		const { config, state, $el: { legend } } = $$;
 		const isRotated = config.axis_rotated;
-		const isNonAxis = $$.hasArcType() || state.hasFunnel || state.hasTreemap;
+		const isNonAxis = $$.hasArcType() || state.customType || state.hasTreemap;
 		const isFitPadding = config.padding?.mode === "fit";
 		!isInit && $$.setContainerSize();
 		const legendWidth = legend ? $$.getLegendWidth() : 0;
@@ -335,8 +335,7 @@ var size_default = {
 			if (hasGauge && !config.gauge_fullCircle) state.arcHeight += state.height - $$.getPaddingBottomForGauge();
 			$$.updateRadius?.();
 		}
-		if (state.isLegendRight && isNonAxis) state.margin3.left = state.arcWidth / 2 + state.radiusExpanded * 1.1;
+		if (state.isLegendRight && isNonAxis && !$$.customTypeHooks?.ownLegendLayout) state.margin3.left = state.arcWidth / 2 + state.radiusExpanded * 1.1;
 	}
 };
-//#endregion
 export { size_default as default };

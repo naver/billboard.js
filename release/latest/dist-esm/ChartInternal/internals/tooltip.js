@@ -5,20 +5,21 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import { select } from "d3-selection";
+import { $ARC, $TOOLTIP } from "../../config/classes.js";
 import { document as doc } from "../../module/browser.js";
-import { isEmpty, isFunction, isObject, isString, isUndefined, isValue } from "../../module/util/type-checks.js";
-import { sanitize } from "../../module/sanitize.js";
 import { callFn, parseDate, tplProcess } from "../../module/util/object.js";
 import { getBoundingRect, getPointer, getTransformCTM, hasViewBox } from "../../module/util/dom.js";
-import { $ARC, $TOOLTIP } from "../../config/classes.js";
-import { select } from "d3-selection";
-//#region src/ChartInternal/internals/tooltip.ts
+import { isEmpty, isFunction, isObject, isString, isUndefined, isValue } from "../../module/util/type-checks.js";
+import { sanitize } from "../../module/sanitize.js";
+// src/ChartInternal/internals/tooltip.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
 */
+const TOOLTIP_GAP = 15;
 const RE_WHITESPACE = /(\r?\n|\t)/g;
 const RE_TOOLTIP_TPL = /{{(.*)}}/;
 /**
@@ -100,7 +101,8 @@ var tooltip_default = {
 		};
 		const order = config.tooltip_order;
 		const getRowValue = (row) => $$.axis && $$.isBubbleZType(row) ? $$.getBubbleZData(row.value, "z") : $$.getBaseValue(row);
-		const getBgColor = $$.levelColor ? (row) => $$.levelColor(row.value) : (row) => color(row);
+		const getBaseColor = $$.levelColor ? (row) => $$.levelColor(row.value) : (row) => color(row);
+		const getBgColor = (row) => $$.customTypeHooks?.tooltipColor?.($$, row) ?? getBaseColor(row);
 		const contents = config.tooltip_contents;
 		const tplStr = contents.template;
 		const targetIds = $$.mapToTargetIds();
@@ -174,7 +176,8 @@ var tooltip_default = {
 					["Close", close],
 					...volume ? [["Volume", volume]] : []
 				]);
-			} else if ($$.isBarRangeType(row)) {
+			} else if ($$.getAxisTypeHooks(row)?.tooltipRows) value = getRangeValueHtml($$.getAxisTypeHooks(row).tooltipRows($$, row, valueFormat, param));
+			else if ($$.isBarRangeType(row)) {
 				const { value: rangeValue, id, index } = row;
 				value = `${valueFormat(rangeValue, void 0, id, index)}`;
 			} else value = valueFormat(getRowValue(row), ...param);
@@ -262,7 +265,7 @@ var tooltip_default = {
 		const $$ = this;
 		const { $el: { eventRect, svg }, config, state } = $$;
 		const isRotated = config.axis_rotated;
-		const hasArcType = $$.hasArcType() || state.hasFunnel || state.hasTreemap;
+		const hasArcType = $$.hasArcType() || state.customType || state.hasTreemap;
 		const target = (hasArcType ? svg : eventRect)?.node() ?? state.event.target;
 		let { x, y } = currPos;
 		if (state.hasAxis) {
@@ -272,19 +275,20 @@ var tooltip_default = {
 		const ctm = getTransformCTM(target, x, y, false);
 		const rect = getBoundingRect(target);
 		const size = getTransformCTM(target, 20, 0, false).x;
+		const gap = getTransformCTM(target, TOOLTIP_GAP, 0, false).x;
 		let top = ctm.y;
 		let left = ctm.x + tWidth / 2 + size;
 		if (hasArcType) {
-			if (state.hasFunnel || state.hasTreemap || state.hasRadar) {
+			if (state.customType || state.hasTreemap || state.hasRadar) {
 				left -= tWidth / 2 + size;
-				top += tHeight;
+				top += gap;
 			} else {
 				top += rect.height / 2;
 				left += rect.width / 2 - (tWidth - size);
 			}
 		}
 		if (left + tWidth > rect.width) left = rect.width - tWidth - size;
-		if (top + tHeight > rect.height) top -= tHeight * 2;
+		if (top + tHeight > rect.height) top -= hasArcType && (state.customType || state.hasTreemap || state.hasRadar) ? tHeight + gap * 2 : tHeight * 2;
 		return {
 			top,
 			left
@@ -301,7 +305,7 @@ var tooltip_default = {
 	getTooltipPosition(tWidth, tHeight, currPos) {
 		const $$ = this;
 		const { config, scale, state } = $$;
-		const { width, height, current, hasFunnel, hasRadar, hasTreemap, isLegendRight, inputType } = state;
+		const { width, height, current, customType, hasRadar, hasTreemap, isLegendRight, inputType } = state;
 		const hasGauge = $$.hasType("gauge") && !config.gauge_fullCircle;
 		const isRotated = config.axis_rotated;
 		const hasArcType = $$.hasArcType();
@@ -317,9 +321,9 @@ var tooltip_default = {
 				let titlePadding = $$.getTitlePadding?.() ?? 0;
 				if (titlePadding && hasGauge && config.arc_rangeText_values?.length) titlePadding += 10;
 				x += (width - (isLegendRight ? $$.getLegendWidth() : 0)) / 2;
-				y += (hasGauge ? height : height / 2 + tHeight) + titlePadding;
+				y += (hasGauge ? height : height / 2) + titlePadding + TOOLTIP_GAP;
 			}
-		} else if (hasFunnel || hasTreemap) y += tHeight;
+		} else if (customType || hasTreemap) y += TOOLTIP_GAP;
 		else {
 			const padding = {
 				top: $$.getCurrentPaddingByDirection("top", true),
@@ -334,11 +338,8 @@ var tooltip_default = {
 				y += padding.top - 5;
 			}
 		}
-		if (x + tWidth + 15 > chartRight) x -= tWidth + (hasFunnel || hasTreemap || hasArcType ? 0 : isRotated ? 40 : 38);
-		if (y + tHeight > current.height) {
-			const gap = hasTreemap ? tHeight + 10 : 30;
-			y -= hasGauge ? tHeight * 1.5 : tHeight + gap;
-		}
+		if (x + tWidth + 15 > chartRight) x -= tWidth + (customType || hasTreemap || hasArcType ? 0 : isRotated ? 40 : 38);
+		if (y + tHeight > current.height) y -= hasGauge ? tHeight * 1.5 + TOOLTIP_GAP : tHeight + 30;
 		const pos = {
 			top: y,
 			left: x
@@ -487,5 +488,4 @@ var tooltip_default = {
 		}
 	}
 };
-//#endregion
 export { tooltip_default as default };

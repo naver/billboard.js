@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { TYPE } from "../../const.js";
 import area_default from "../../../ChartInternal/shape/area.js";
+import { TYPE } from "../../const.js";
 import area_default$1 from "../../Options/shape/area.js";
 import spline_default from "../../Options/shape/spline.js";
 import { extendLine } from "./axis.helpers.js";
-//#region src/config/resolver/shape/area.ts
+// src/config/resolver/shape/area.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -23,5 +23,4 @@ let areaStepRange = () => (extendLine(area_default, [area_default$1]), (areaStep
 let areaSpline = () => (extendLine(area_default, [area_default$1, spline_default]), (areaSpline = () => TYPE.AREA_SPLINE)());
 let areaSplineRange = () => (extendLine(area_default, [area_default$1, spline_default]), (areaSplineRange = () => TYPE.AREA_SPLINE_RANGE)());
 let areaStep = () => (extendLine(area_default, [area_default$1]), (areaStep = () => TYPE.AREA_STEP)());
-//#endregion
 export { area, areaLineRange, areaSpline, areaSplineRange, areaStep, areaStepRange };

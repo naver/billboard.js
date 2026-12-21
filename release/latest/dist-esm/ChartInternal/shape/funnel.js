@@ -5,13 +5,15 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isObject } from "../../module/util/type-checks.js";
-import { $COMMON, $FUNNEL } from "../../config/classes.js";
 import { select } from "d3-selection";
 import { curveLinear, line } from "d3-shape";
-//#region src/ChartInternal/shape/funnel.ts
+import { $COMMON, $FUNNEL } from "../../config/classes.js";
+import { getElementPos } from "../../module/util/dom.js";
+import { isNumber, isObject } from "../../module/util/type-checks.js";
+import { getTextPos } from "../internals/text.util.js";
+// src/ChartInternal/shape/funnel.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -221,7 +223,41 @@ function _getSplineClipPath() {
 	const path2 = lineGen(edge2)?.replace(/^M/, "L") || "";
 	return isRotated ? `${path1}${path2}z` : `M0,0${path1.replace(/^M/, "L")}${path2}z`;
 }
+/**
+* How the funnel differs from the other types for the shared code.
+* It asks these through `getCustomTypeHooks()` (they are registered with the type name).
+* @private
+*/
+const customTypeHooks = {
+	themeTextColor: true,
+	canvasUnsupported: "funnel chart",
+	afterUnload($$) {
+		$$.updateFunnel($$.data.targets);
+	},
+	labelData($$, d) {
+		return d.values.filter((v) => isNumber(v.value) || Boolean(v.value));
+	},
+	textX($$, points, d, textElement, labelDimension) {
+		if (!points) return getElementPos(textElement, "x");
+		return (points[2]?.[0] ?? points[0][0]) + $$.getCenteredTextPos(d, points, textElement, "x", labelDimension) + getTextPos.call($$, d, "x");
+	},
+	textY($$, points, d, textElement, rect, labelDimension) {
+		if (!points) return getElementPos(textElement, "y");
+		let yPos = (points[2]?.[1] ?? points[0][1]) + rect.height / 2 - 3;
+		if (!$$.config.axis_rotated) yPos += $$.getCenteredTextPos(d, points, textElement, "y", labelDimension);
+		return yPos + getTextPos.call($$, d, "y");
+	}
+};
 var funnel_default = {
+	/**
+	* Whether the data belongs to the funnel type.
+	* @param {object} d Data object
+	* @returns {boolean}
+	* @private
+	*/
+	isFunnelType(d) {
+		return this.isTypeOf(d, "funnel");
+	},
 	/**
 	* Initialize funnel
 	* @private
@@ -261,6 +297,10 @@ var funnel_default = {
 				$$.hideTooltip();
 				$$.setOverOut(false, data);
 			}
+		}).on("click", (event) => {
+			const { target } = event;
+			const data = /^path$/i.test(target.tagName) ? select(target).datum() : null;
+			data?.id && config.data_onclick.bind($$.api)(data, target);
 		});
 	},
 	/**
@@ -273,7 +313,7 @@ var funnel_default = {
 		const { $el: { funnel } } = $$;
 		if (!funnel) $$.initFunnel();
 		const classChartFunnel = $$.getChartClass("Funnel");
-		const classFunnel = $$.getClass("funnel", true);
+		const classFunnel = $$.getClass("funnel", true, true);
 		const targets = _getFunnelData.call($$, t.filter($$.isFunnelType.bind($$)));
 		const mainFunnelUpdate = $$.filterNullish(targets);
 		const mainFunnel = funnel.selectAll(`.${$FUNNEL.chartFunnel}`).data(mainFunnelUpdate);
@@ -343,5 +383,4 @@ var funnel_default = {
 		funnel.selectAll("g").style("opacity", null);
 	}
 };
-//#endregion
-export { funnel_default as default };
+export { customTypeHooks, funnel_default as default };

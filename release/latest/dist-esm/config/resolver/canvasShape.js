@@ -5,23 +5,25 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { TYPE } from "../const.js";
-import area_default from "../Options/shape/area.js";
-import spline_default from "../Options/shape/spline.js";
-import point_default from "../Options/common/point.js";
-import line_default from "../Options/shape/line.js";
-import { extendAxisModules } from "./axis.core.js";
-import bar_default from "../Options/shape/bar.js";
+import treemap_default from "../../canvas/treemap.js";
 import bubble_default from "../../ChartInternal/shape/core/bubble.js";
-import bubble_default$1 from "../Options/shape/bubble.js";
 import candlestick_default from "../../ChartInternal/shape/core/candlestick.js";
+import treemap_default$1 from "../../ChartInternal/shape/core/treemap.js";
+import { TYPE } from "../const.js";
+import point_default from "../Options/common/point.js";
+import area_default from "../Options/shape/area.js";
+import bar_default from "../Options/shape/bar.js";
+import bubble_default$1 from "../Options/shape/bubble.js";
 import candlestick_default$1 from "../Options/shape/candlestick.js";
+import line_default from "../Options/shape/line.js";
 import scatter_default from "../Options/shape/scatter.js";
-import treemap_default from "../../ChartInternal/shape/core/treemap.js";
-import treemap_default$1 from "../Options/shape/treemap.js";
-//#region src/config/resolver/canvasShape.ts
+import spline_default from "../Options/shape/spline.js";
+import treemap_default$2 from "../Options/shape/treemap.js";
+import { extendAxisModules } from "./axis.core.js";
+import { registerCanvasType } from "./canvasType.js";
+// src/config/resolver/canvasShape.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -207,6 +209,5 @@ let candlestick = () => (extendCanvasAxisShape([canvasCandlestickModule, candles
 * Register modules and options required for canvas treemap charts.
 * @returns {string} Treemap chart type
 */
-let treemap = () => (extendCanvasAxisShape([canvasTreemapModule, treemap_default], [treemap_default$1]), (treemap = () => TYPE.TREEMAP)());
-//#endregion
+let treemap = () => (extendCanvasAxisShape([canvasTreemapModule, treemap_default$1], [treemap_default$2]), registerCanvasType("treemap", treemap_default), (treemap = () => TYPE.TREEMAP)());
 export { area, areaLineRange, areaSpline, areaSplineRange, areaStep, areaStepRange, bar, bubble, candlestick, line, scatter, spline, step, treemap };

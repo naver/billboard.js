@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { extend } from "../../module/util/object.js";
 import { checkApiModuleImport } from "../../module/error.js";
+import { extend } from "../../module/util/object.js";
 import Chart from "../Chart.js";
-//#region src/Chart/api/stubs.ts
+// src/Chart/api/stubs.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -51,4 +51,3 @@ extend(Chart.prototype, [{
 		checkApiModuleImport("categories");
 	}
 }]);
-//#endregion

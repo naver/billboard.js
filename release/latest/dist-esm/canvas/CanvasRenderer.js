@@ -5,23 +5,23 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { SUBCHART_BRUSH_HANDLE_PATH, TYPE } from "../config/const.js";
+import { isContinuousGridFocusEnabled } from "../ChartInternal/internals/subchart.util.js";
+import { getBarRadiusInfo, getBarRadiusResolver, getStackingBarRadiusSet } from "../ChartInternal/shape/core/barRadius.js";
+import { getLineRegionSegments } from "../ChartInternal/shape/core/dataRegion.js";
+import { getRenderDataPoint, getRenderPoint, getRenderRect, getShapePoint } from "../ChartInternal/shape/core/geometry.js";
+import { generateDrawAreaPath, generateDrawLinePath } from "../ChartInternal/shape/core/path.js";
+import { TYPE } from "../config/const.js";
 import { window as win } from "../module/browser.js";
 import { asHalfPixel, isFunction, isNumber, isObject, isString } from "../module/util/type-checks.js";
-import { generateDrawAreaPath, generateDrawLinePath } from "../ChartInternal/shape/core/path.js";
-import { getLineRegionSegments } from "../ChartInternal/shape/core/dataRegion.js";
-import { getBarRadiusInfo, getBarRadiusResolver, getStackingBarRadiusSet } from "../ChartInternal/shape/core/barRadius.js";
-import { getRenderDataPoint, getRenderPoint, getShapePoint, getTreemapLabelText, getTreemapNodeRect } from "../ChartInternal/shape/core/geometry.js";
-import { isContinuousGridFocusEnabled } from "../ChartInternal/internals/subchart.util.js";
-import { createCanvasPointOccupancyGrid, getCanvasShapeIndices, getCanvasTargetVisibleRange, getFontSize, hasCanvasDrawableValue, isCanvasAreaType, isCanvasBarType, isCanvasBubbleType, isCanvasCandlestickType, isCanvasLineType, isCanvasPointType, isCanvasScatterType, isCanvasTargetSupported, isCanvasTreemapType, isFiniteCanvasCoordinate, markCanvasPointOccupancy } from "./util.js";
 import CanvasPainter from "./CanvasPainter.js";
 import { withOpacity } from "./color.js";
 import { getCanvasBarGeometry, getCanvasCandlestickGeometry } from "./geometry.js";
 import { drawLabelDecorations, getExpandedFocusMatcher, getLabelColor, getLabelDecorationBox, getLabelImageOption, getLabelImagePosition, getLabelImageUrl, getLabelPosition, getLabelText, getPointLabelAnchor, getRotatedLabelPosition } from "./labels.js";
 import { drawPointPattern } from "./pointPattern.js";
-//#region src/canvas/CanvasRenderer.ts
+import { createCanvasPointOccupancyGrid, getCanvasShapeIndices, getCanvasTargetVisibleRange, hasCanvasDrawableValue, isCanvasAreaType, isCanvasBarType, isCanvasBubbleType, isCanvasCandlestickType, isCanvasLineType, isCanvasPointType, isCanvasScatterType, isCanvasTargetSupported, isFiniteCanvasCoordinate, markCanvasPointOccupancy } from "./util.js";
+// src/canvas/CanvasRenderer.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -34,7 +34,6 @@ const RENDERER_GROUPED_TYPE_FILTERS = [
 ];
 const MAX_BATCHED_CIRCLE_POINTS = 1e3;
 const canvasFocusLookupCache = /* @__PURE__ */ new WeakMap();
-const subchartBrushHandlePathCache = /* @__PURE__ */ new Map();
 /**
 * Apply a CSS matrix transform to a canvas context.
 * @param {CanvasRenderingContext2D} ctx Canvas context
@@ -88,7 +87,7 @@ function getPreservedAspectRatioRect(image, width, height) {
 */
 function getBackgroundImageOffset($$) {
 	const { state } = $$;
-	return state.hasFunnel || state.hasTreemap ? {
+	return state.customType || state.hasTreemap ? {
 		x: 0,
 		y: 0
 	} : {
@@ -161,23 +160,6 @@ function getFocusedCanvasDatum(focusData, d) {
 	return "index" in d ? lookup.get(`${d.id}:${d.index}`) || null : lookup.get(`${d.id}:*`) || null;
 }
 /**
-* Get cached Path2D for a subchart brush handle.
-* @param {string} axis Brush axis
-* @param {string} type Brush handle side
-* @returns {Path2D|null}
-* @private
-*/
-function getSubchartBrushHandlePath(axis, type) {
-	const Path2DCtor = win.Path2D;
-	if (!Path2DCtor) return null;
-	const key = `${axis}:${type}`;
-	const cached = subchartBrushHandlePathCache.get(key);
-	if (cached) return cached;
-	const path = new Path2DCtor(SUBCHART_BRUSH_HANDLE_PATH[axis][type]);
-	subchartBrushHandlePathCache.set(key, path);
-	return path;
-}
-/**
 * Resolve color.onover for a focused data row.
 * @param {object} $$ ChartInternal instance
 * @param {object} d Focused data row
@@ -247,10 +229,10 @@ function getCanvasAreaBounds($$, target, indices, isSub = false) {
 	const getPoints = $$.generateGetAreaPoints?.(indices, isSub);
 	if (!getPoints) return null;
 	const range = getCanvasTargetVisibleRange($$, target);
-	let minX = Infinity;
-	let minY = Infinity;
-	let maxX = -Infinity;
-	let maxY = -Infinity;
+	let minX = 1e400;
+	let minY = 1e400;
+	let maxX = -1e400;
+	let maxY = -1e400;
 	for (let i = range.start; i < range.end; i++) {
 		const d = target.values[i];
 		if (!hasCanvasDrawableValue($$, d)) continue;
@@ -828,8 +810,13 @@ var CanvasRenderer = class {
 	* @private
 	*/
 	draw($$, shape, focusData) {
-		if ($$.state.hasTreemap) {
-			this.drawTreemaps($$);
+		const exclusive = $$.getCanvasTypeParts?.().find((part) => part.exclusive);
+		if (exclusive) {
+			exclusive.draw?.call($$, this, shape, focusData);
+			return;
+		}
+		if ($$.state.customType) {
+			$$.getCustomTypeParts()?.canvas?.draw?.call($$, this);
 			return;
 		}
 		const { margin, width, height } = $$.state;
@@ -842,9 +829,10 @@ var CanvasRenderer = class {
 		const drawContent = () => {
 			if (!$$.config.bar_front) this.drawBars($$, shape, focusData);
 			this.drawCandlesticks($$, shape, focusData);
+			$$.getAxisTypeParts?.().forEach((part) => part.canvas?.draw?.call($$, this, shape));
 			drawLineLayers();
 			if ($$.config.bar_front) this.drawBars($$, shape, focusData);
-			this.drawSelections($$, shape);
+			$$.getCanvasFeature?.("selection")?.draw.call($$, this, shape);
 			this.drawLabels($$, shape);
 		};
 		$$.config.clipPath === false ? drawContent() : this.painter.clipRect({
@@ -853,190 +841,6 @@ var CanvasRenderer = class {
 			w: width,
 			h: height
 		}, drawContent);
-	}
-	/**
-	* Draw the canvas subchart overview and brush selection.
-	* @param {object} $$ ChartInternal instance
-	* @param {object} _shape Cached main shape object
-	* @private
-	*/
-	drawSubchart($$, _shape) {
-		const { config, state } = $$;
-		if (!config.subchart_show || !state.hasAxis || state.width2 <= 0 || state.height2 <= 0) return;
-		const { ctx, painter, theme: { style } } = this;
-		const { margin2, width2, height2 } = state;
-		const rect = {
-			x: margin2.left,
-			y: margin2.top,
-			w: width2,
-			h: height2
-		};
-		$$.withSubchartTypeContext(() => {
-			const targets = $$.filterTargetsToShow().filter(isCanvasRenderableTarget.bind(null, $$));
-			const shape = $$.getDrawShape();
-			$$.updateSubchartYDomain?.(targets);
-			painter.withState(() => {
-				painter.clipRect(rect, () => {
-					painter.withTranslation(rect.x, rect.y, () => {
-						const areaTargets = targets.filter(isCanvasAreaType.bind(null, $$));
-						const areaIndices = getCanvasShapeIndices($$, shape, TYPE.AREA, isCanvasAreaType.bind(null, $$));
-						for (const target of areaTargets) {
-							if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) continue;
-							ctx.globalAlpha = style.shape.areaOpacity * getCanvasTargetFocusOpacity($$, target);
-							ctx.fillStyle = $$.color(target.id);
-							drawCanvasArea($$, target, areaIndices, painter, true);
-						}
-						ctx.globalAlpha = 1;
-						const barTargets = targets.filter(isCanvasBarType.bind(null, $$));
-						const barIndices = getCanvasShapeIndices($$, shape, TYPE.BAR, isCanvasBarType.bind(null, $$));
-						const getBarPoints = $$.generateGetBarPoints?.(barIndices, true);
-						if (getBarPoints) {
-							for (const target of barTargets) {
-								ctx.globalAlpha = style.shape.barOpacity * getCanvasTargetFocusOpacity($$, target);
-								ctx.fillStyle = $$.color(target.id);
-								target.values.forEach((d, i) => {
-									if (!hasCanvasDrawableValue($$, d)) return;
-									const geometry = getCanvasBarGeometry($$, getBarPoints, d, i);
-									const fill = $$.getSubchartCandlestickBarColor?.(d, true) || ctx.fillStyle;
-									geometry && painter.fillRect(geometry.rect, { fill });
-								});
-							}
-							ctx.globalAlpha = 1;
-						}
-						const candlestickTargets = targets.filter(isCanvasCandlestickType.bind(null, $$));
-						const candlestickIndices = getCanvasShapeIndices($$, shape, TYPE.CANDLESTICK, isCanvasCandlestickType.bind(null, $$));
-						const getCandlestickPoints = $$.generateGetCandlestickPoints?.(candlestickIndices, true);
-						if (getCandlestickPoints) {
-							ctx.lineWidth = style.shape.candlestickLineWidth;
-							for (const target of candlestickTargets) {
-								const targetOpacity = getCanvasTargetFocusOpacity($$, target);
-								ctx.globalAlpha = targetOpacity;
-								target.values.forEach((d, i) => {
-									const value = $$.getCandlestickData?.(d);
-									const geometry = value && getCanvasCandlestickGeometry($$, getCandlestickPoints, d, i);
-									if (!geometry) return;
-									const color = getCandlestickColor($$, { id: target.id }, value);
-									ctx.strokeStyle = color;
-									ctx.fillStyle = color;
-									painter.strokePath(() => {
-										painter.traceLine(geometry.wickStart[0], geometry.wickStart[1], geometry.wickEnd[0], geometry.wickEnd[1]);
-									});
-									painter.fillRect(geometry.body, { fill: ctx.fillStyle });
-								});
-							}
-						}
-						const lineTargets = targets.filter(isCanvasLineType.bind(null, $$));
-						const lineIndices = getCanvasShapeIndices($$, shape, TYPE.LINE, isCanvasLineType.bind(null, $$));
-						ctx.globalAlpha = 1;
-						for (const target of lineTargets) {
-							if (!target.values.some(hasCanvasDrawableValue.bind(null, $$))) continue;
-							ctx.globalAlpha = getCanvasTargetFocusOpacity($$, target);
-							ctx.lineWidth = isCanvasTargetFocused($$, target) ? style.shape.lineFocusedWidth : style.shape.lineWidth;
-							ctx.strokeStyle = $$.color(target.id);
-							drawCanvasLine($$, target, lineIndices, painter, true);
-						}
-						ctx.globalAlpha = 1;
-						if (config.point_show && !$$.isPointFocusOnly?.()) {
-							const cy = $$.updateCircleY?.(true);
-							const cx = $$.subxx?.bind($$);
-							if (cx && cy) {
-								for (const target of targets) {
-									if (!isCanvasScatterType($$, target) && !isCanvasBubbleType($$, target)) continue;
-									const color = $$.color(target.id);
-									const pointFill = style.shape.pointFillColor || color;
-									const pointStroke = style.shape.pointStrokeColor || color;
-									const pointLineWidth = pointStroke ? style.shape.pointLineWidth ?? 1 : 0;
-									const pointStyle = pointStroke && pointLineWidth > 0 ? {
-										fill: pointFill,
-										stroke: pointStroke,
-										lineWidth: pointLineWidth
-									} : { fill: pointFill };
-									ctx.globalAlpha = getPointOpacity($$, target) * getCanvasTargetFocusOpacity($$, target);
-									target.values.forEach((d, i) => {
-										if (!hasCanvasDrawableValue($$, d)) return;
-										const x = config.axis_rotated ? cy(d, i) : cx(d);
-										const y = config.axis_rotated ? cx(d) : cy(d, i);
-										const r = Math.min(getTargetPointRadius($$, target, d), 3);
-										if (isFiniteCanvasCoordinate(x, y)) drawPointPattern(painter, "circle", x, y, r, pointStyle);
-									});
-								}
-								ctx.globalAlpha = 1;
-							}
-						}
-					});
-				});
-				this.drawSubchartBrush($$);
-			});
-		});
-	}
-	/**
-	* Draw current subchart brush selection.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawSubchartBrush($$) {
-		const { config, scale, state } = $$;
-		const domain = state.domain;
-		if (!config.subchart_show || config.subchart_brush_enabled === false || !domain?.length || !scale.subX) return;
-		const { margin2, width2, height2 } = state;
-		const p0 = scale.subX(domain[0]);
-		const p1 = scale.subX(domain[1]);
-		const axisLength = config.axis_rotated ? height2 : width2;
-		const extent = $$.axis?.getExtent?.();
-		const extentValues = Array.isArray(extent) && extent.length >= 2 && extent.every(Number.isFinite) ? extent.slice(0, 2) : [0, axisLength];
-		const extentStart = Math.max(0, Math.min(axisLength, Math.min(...extentValues)));
-		const extentEnd = Math.max(0, Math.min(axisLength, Math.max(...extentValues)));
-		const start = Math.max(extentStart, Math.min(extentEnd, Math.min(p0, p1)));
-		const end = Math.max(extentStart, Math.min(extentEnd, Math.max(p0, p1)));
-		const size = end - start;
-		if (size <= 0) return;
-		const rect = config.axis_rotated ? {
-			x: margin2.left,
-			y: margin2.top + start,
-			w: width2,
-			h: size
-		} : {
-			x: margin2.left + start,
-			y: margin2.top,
-			w: size,
-			h: height2
-		};
-		this.painter.fillRect(rect, {
-			fill: this.theme.style.subchartBrush.fill,
-			alpha: this.theme.style.subchartBrush.opacity
-		});
-		if (config.subchart_showHandle) {
-			this.drawSubchartBrushHandle($$, start, "start");
-			this.drawSubchartBrushHandle($$, end, "end");
-		}
-	}
-	/**
-	* Draw a visible subchart brush resize handle.
-	* @param {object} $$ ChartInternal instance
-	* @param {number} coord Brush handle coordinate
-	* @param {string} type Brush handle side
-	* @private
-	*/
-	drawSubchartBrushHandle($$, coord, type) {
-		const { config, state: { margin2, width2, height2 } } = $$;
-		const { ctx, painter, theme: { style } } = this;
-		const isRotated = config.axis_rotated;
-		const fill = style.subchartBrush.handleFill;
-		const stroke = style.subchartBrush.handleStroke;
-		const x = isRotated ? margin2.left + width2 / 2 : margin2.left + coord;
-		const y = isRotated ? margin2.top + coord : margin2.top + height2 / 2;
-		const path = getSubchartBrushHandlePath(isRotated ? "y" : "x", type);
-		if (!path) return;
-		painter.withState(() => {
-			ctx.translate(x, y);
-			ctx.fillStyle = fill;
-			ctx.strokeStyle = stroke;
-			ctx.lineWidth = style.subchartBrush.handleLineWidth;
-			ctx.globalAlpha = style.subchartBrush.handleOpacity;
-			ctx.fill(path);
-			ctx.globalAlpha = 1;
-			ctx.stroke(path);
-		});
 	}
 	/**
 	* Draw bar shapes on canvas.
@@ -1147,7 +951,18 @@ var CanvasRenderer = class {
 	* @private
 	*/
 	hasExpandedShapeFocus($$, selectedData) {
-		return !!selectedData?.some((d) => d && (isCanvasBarType($$, d) || isCanvasCandlestickType($$, d)));
+		const isBar = isCanvasBarType.bind(null, $$);
+		let getPoints;
+		return !!selectedData?.some((d) => {
+			if (!d) return false;
+			if (isCanvasCandlestickType($$, d)) return true;
+			if (!isBar(d)) return false;
+			getPoints = getPoints || $$.generateGetBarPoints(getCanvasShapeIndices($$, $$.state.canvasShape || { indices: {} }, TYPE.BAR, isBar), false);
+			const points = getPoints?.(d, d.index);
+			if (!points) return true;
+			const rect = getRenderRect($$, points, 0);
+			return ($$.config.axis_rotated ? rect.h : rect.w) >= 1;
+		});
 	}
 	/**
 	* Draw line strokes on canvas.
@@ -1301,85 +1116,6 @@ var CanvasRenderer = class {
 		});
 	}
 	/**
-	* Draw selected canvas shapes.
-	* @param {object} $$ ChartInternal instance
-	* @param {object} shape Cached draw shape object
-	* @private
-	*/
-	drawSelections($$, shape) {
-		const selectedData = $$.getCanvasSelectedData?.();
-		if (!$$.config.data_selection_enabled || !selectedData?.length || $$.state.hasTreemap) return;
-		const { ctx, painter, theme: { style } } = this;
-		const { margin } = $$.state;
-		const isBar = isCanvasBarType.bind(null, $$);
-		const isCandlestick = isCanvasCandlestickType.bind(null, $$);
-		const barPoints = selectedData.some(isBar) ? $$.generateGetBarPoints(getCanvasShapeIndices($$, shape, TYPE.BAR, isBar), false) : null;
-		const candlestickPoints = selectedData.some(isCandlestick) ? $$.generateGetCandlestickPoints?.(getCanvasShapeIndices($$, shape, TYPE.CANDLESTICK, isCandlestick), false) : null;
-		const getRadius = barPoints ? getBarRadiusResolver($$) : null;
-		const stackingRadiusSet = getRadius ? getStackingBarRadiusSet($$) : /* @__PURE__ */ new Set();
-		painter.withTranslation(margin.left, margin.top, () => {
-			selectedData.forEach((d) => {
-				const color = $$.color(d.id);
-				if (isBar(d) && barPoints) {
-					const geometry = getCanvasBarGeometry($$, barPoints, d, d.index);
-					if (!geometry) return;
-					const { points, rect } = geometry;
-					const corners = getRadius ? getBarRadiusInfo($$, d, points, getRadius, stackingRadiusSet).corners : 0;
-					getRadius ? painter.fillRoundRect(rect, corners, {
-						fill: "#fff",
-						alpha: .3
-					}) : painter.fillRect(rect, {
-						fill: "#fff",
-						alpha: .3
-					});
-					getRadius ? painter.strokeRoundRect(rect, corners, {
-						stroke: color,
-						lineWidth: 2
-					}) : painter.strokeRect(rect, {
-						stroke: color,
-						lineWidth: 2
-					});
-				} else if (isCandlestick(d) && candlestickPoints) {
-					if (!$$.getCandlestickData?.(d)) return;
-					const geometry = getCanvasCandlestickGeometry($$, candlestickPoints, d, d.index);
-					if (!geometry) return;
-					const { body, wickStart, wickEnd } = geometry;
-					painter.strokePath(() => {
-						painter.traceLine(wickStart[0], wickStart[1], wickEnd[0], wickEnd[1]);
-					}, {
-						stroke: color,
-						lineWidth: 3
-					});
-					painter.fillRect(body, {
-						fill: "#fff",
-						alpha: .3
-					});
-					painter.strokeRect(body, {
-						stroke: color,
-						lineWidth: 2
-					});
-				} else if (isCanvasPointType($$, d)) {
-					const pointType = getPointType($$, { id: d.id });
-					const { x, y } = getRenderDataPoint($$, d);
-					const r = $$.pointR?.(d) ?? 2.5;
-					const selectR = $$.pointSelectR?.(d) ?? r * 2;
-					if (!isFiniteCanvasCoordinate(x, y)) return;
-					drawPointPattern(painter, "circle", x, y, selectR, {
-						fill: style.selectedPoint.fill,
-						lineWidth: style.selectedPoint.lineWidth,
-						stroke: style.selectedPoint.stroke || color
-					});
-					if (!$$.isPointFocusOnly?.()) drawPointPattern(painter, pointType, x, y, r, {
-						fill: style.shape.pointFillColor || color,
-						stroke: style.shape.pointStrokeColor || color,
-						lineWidth: style.shape.pointLineWidth ?? 1
-					});
-				}
-			});
-			ctx.globalAlpha = 1;
-		});
-	}
-	/**
 	* Draw data labels on canvas.
 	* @param {object} $$ ChartInternal instance
 	* @param {object} shape Cached draw shape object
@@ -1502,123 +1238,18 @@ var CanvasRenderer = class {
 		});
 	}
 	/**
-	* Draw data selection drag area.
-	* @param {object} $$ ChartInternal instance
-	* @param {object} rect Selection rectangle
-	* @private
-	*/
-	drawSelectionDragArea($$, rect) {
-		const { margin, width, height } = $$.state;
-		const plot = {
-			x: margin.left,
-			y: margin.top,
-			w: width,
-			h: height
-		};
-		const x = Math.max(plot.x, rect.x);
-		const y = Math.max(plot.y, rect.y);
-		const right = Math.min(plot.x + plot.w, rect.x + rect.w);
-		const bottom = Math.min(plot.y + plot.h, rect.y + rect.h);
-		if (right <= x || bottom <= y) return;
-		this.painter.fillRect({
-			x,
-			y,
-			w: right - x,
-			h: bottom - y
-		}, {
-			fill: this.theme.style.zoomBrush.fill,
-			alpha: this.theme.style.zoomBrush.opacity
-		});
-	}
-	/**
-	* Draw treemap tiles and labels on canvas.
-	* @param {object} $$ ChartInternal instance
-	* @private
-	*/
-	drawTreemaps($$) {
-		const { ctx, painter, theme: { style } } = this;
-		const { config } = $$;
-		const root = $$.getTreemapRoot?.($$.data.targets);
-		const nodes = root?.children || [];
-		painter.withState(() => {
-			ctx.lineWidth = style.treemap.lineWidth;
-			ctx.strokeStyle = style.treemap.stroke;
-			for (const node of nodes) {
-				const { data } = node;
-				if (!isCanvasTreemapType($$, data)) continue;
-				const { x, y, w, h } = getTreemapNodeRect($$, node, root, true);
-				if (!isFiniteCanvasCoordinate(x, y) || !isFiniteCanvasCoordinate(x + w, y + h) || w <= 0 || h <= 0) continue;
-				const rect = {
-					x,
-					y,
-					w,
-					h
-				};
-				ctx.fillStyle = $$.color(data.name);
-				painter.fillRect(rect);
-				painter.strokeRect(rect);
-				if (!config.treemap_label_show || (data.ratio || 0) < (config.treemap_label_threshold || 0)) continue;
-				const label = getTreemapLabelText($$, data, w, h);
-				if (!label) continue;
-				const lines = label.split("\n");
-				const isCentered = !!config.data_labels.centered;
-				ctx.font = style.label.font;
-				const lineHeight = getFontSize(ctx.font);
-				const metrics = ctx.measureText(lines[0] ?? "");
-				const fontBoundingHeight = (metrics.fontBoundingBoxAscent || 0) + (metrics.fontBoundingBoxDescent || 0) || (metrics.actualBoundingBoxAscent || 0) + (metrics.actualBoundingBoxDescent || 0);
-				const textHeight = Math.max(lineHeight, fontBoundingHeight) + (lines.length - 1) * lineHeight;
-				const blockY = isCentered ? y + h / 2 : y + textHeight + 5;
-				let textX = isCentered ? x + w / 2 : x + 5;
-				let textY = blockY - (lines.length - 1) * lineHeight / (isCentered ? 2 : 1);
-				ctx.textAlign = isCentered ? "center" : "left";
-				ctx.textBaseline = isCentered ? "middle" : "alphabetic";
-				({x: textX, y: textY} = this.drawLabelImage($$, data, label, textX, textY));
-				ctx.fillStyle = getLabelColor($$, data, style.label.color);
-				drawLabelDecorations($$, painter, data, label, textX, isCentered ? textY + (lines.length - 1) * lineHeight / 2 : blockY);
-				lines.forEach((line, i) => {
-					painter.text(line, textX, textY + i * lineHeight, { maxWidth: Math.max(0, w - 8) });
-				});
-			}
-		});
-	}
-	/**
-	* Draw synchronized focus grid on the canvas subchart.
-	* @param {object} $$ ChartInternal instance
-	* @param {Array} selectedData Focused data rows
-	* @private
-	*/
-	drawSubchartFocus($$, selectedData) {
-		const { config, scale, state } = $$;
-		const focus = selectedData?.find((d) => d && hasCanvasDrawableValue($$, d));
-		if (!focus || !config.subchart_show || config.subchart_grid_focus_continuous || config.subchart_brush_enabled !== false || config.grid_focus_show === false || config.subchart_grid_focus === false || !config.tooltip_show || config.axis_tooltip || !scale.subX || state.width2 <= 0 || state.height2 <= 0) return;
-		const { margin2, width2, height2 } = state;
-		const pos = scale.subX(focus.x);
-		if (!Number.isFinite(pos)) return;
-		const { painter, theme: { style } } = this;
-		const lineWidth = style.axis.lineWidth;
-		const x = painter.crisp(margin2.left + pos, lineWidth);
-		const y = painter.crisp(margin2.top + pos, lineWidth);
-		painter.strokePath(() => {
-			config.axis_rotated ? painter.traceLine(margin2.left, y, margin2.left + width2, y) : painter.traceLine(x, margin2.top, x, margin2.top + height2);
-		}, {
-			lineDash: style.focusGrid.dashArray,
-			lineWidth: style.focusGrid.lineWidth,
-			stroke: style.focusGrid.lineColor
-		});
-	}
-	/**
 	* Draw focus grid and focused points on canvas.
 	* @param {object} $$ ChartInternal instance
 	* @param {Array} selectedData Focused data rows
 	* @private
 	*/
 	drawFocus($$, selectedData) {
-		if (!selectedData?.length) return;
+		if (!selectedData?.length || $$.state.customType) return;
 		const { painter } = this;
 		const { style } = this.theme;
 		const { margin } = $$.state;
 		const focus = selectedData.find((d) => d && hasCanvasDrawableValue($$, d));
-		$$.config.subchart_grid_focus !== false && !isContinuousGridFocusEnabled($$) && this.drawSubchartFocus($$, selectedData);
+		$$.config.subchart_grid_focus !== false && !isContinuousGridFocusEnabled($$) && $$.getCanvasFeature?.("subchart")?.drawFocus.call($$, this, selectedData);
 		painter.withTranslation(margin.left, margin.top, () => {
 			if ($$.config.tooltip_show && $$.config.grid_focus_show !== false && !$$.config.axis_tooltip && focus) {
 				const { x, y } = getRenderDataPoint($$, focus);
@@ -1680,5 +1311,4 @@ var CanvasRenderer = class {
 		});
 	}
 };
-//#endregion
-export { CanvasRenderer as default };
+export { CanvasRenderer as default, drawCanvasArea, drawCanvasLine, getCandlestickColor, getCanvasTargetFocusOpacity, getPointOpacity, getPointType, getTargetPointRadius, isCanvasRenderableTarget, isCanvasTargetFocused };

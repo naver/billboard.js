@@ -5,11 +5,11 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { extend, parseDate } from "../../module/util/object.js";
 import { $COMMON } from "../../config/classes.js";
-//#region src/Chart/api/subchart.ts
+import { extend, parseDate } from "../../module/util/object.js";
+// src/Chart/api/subchart.ts
 /**
 * Select subchart by giving x domain range.
 * - **ℹ️ NOTE:**
@@ -36,7 +36,7 @@ const subchart = function(domainValue) {
 			domain = domainValue;
 			if (Array.isArray(domain)) {
 				domain = axis.isTimeSeries() ? domain.map((x) => parseDate.bind($$)(x)) : domain;
-				domain = $$.setCanvasSubchartDomain(domain) || state.domain;
+				domain = $$.setCanvasSubchartDomain?.(domain) || state.domain;
 			} else domain = state.domain ?? x.orgDomain();
 		}
 		return domain;
@@ -163,5 +163,4 @@ extend(subchart, {
 	}
 });
 var subchart_default = { subchart };
-//#endregion
 export { subchart_default as default };

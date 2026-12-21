@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { isFunction } from "../../module/util/type-checks.js";
-import { $ARC, $COMMON, $GAUGE } from "../../config/classes.js";
 import { select } from "d3-selection";
-//#region src/ChartInternal/shape/gauge.ts
+import { $ARC, $COMMON, $GAUGE } from "../../config/classes.js";
+import { isFunction } from "../../module/util/type-checks.js";
+// src/ChartInternal/shape/gauge.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -77,5 +77,4 @@ var gauge_default = {
 		return this.getGaugeLabelHeight() * 2;
 	}
 };
-//#endregion
 export { gauge_default as default };

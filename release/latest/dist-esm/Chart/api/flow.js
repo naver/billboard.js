@@ -5,12 +5,12 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isDefined, isValue } from "../../module/util/type-checks.js";
-import { parseDate } from "../../module/util/object.js";
 import { isTabVisible } from "../../module/util/dom.js";
-//#region src/Chart/api/flow.ts
+import { parseDate } from "../../module/util/object.js";
+// src/Chart/api/flow.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -210,5 +210,4 @@ flow(args) {
 		});
 	}
 } };
-//#endregion
 export { flow_default as default };

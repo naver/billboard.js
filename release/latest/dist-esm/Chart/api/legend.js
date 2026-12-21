@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 var legend_default = { legend: {
 	/**
@@ -58,5 +58,4 @@ var legend_default = { legend: {
 		$$.updateAndRedraw({ withLegend: true });
 	}
 } };
-//#endregion
 export { legend_default as default };

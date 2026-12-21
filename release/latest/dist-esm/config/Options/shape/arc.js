@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/shape/arc.ts
+// src/config/Options/shape/arc.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -157,5 +157,4 @@ var arc_default = {
 	arc_rangeText_format: void 0,
 	arc_rangeText_position: void 0
 };
-//#endregion
 export { arc_default as default };

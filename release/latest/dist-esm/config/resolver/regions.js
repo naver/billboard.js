@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { extend } from "../../module/util/object.js";
-import ChartInternal from "../../ChartInternal/ChartInternal.js";
-import Chart from "../../Chart/Chart.js";
 import regions_default from "../../Chart/api/regions.js";
+import Chart from "../../Chart/Chart.js";
+import ChartInternal from "../../ChartInternal/ChartInternal.js";
 import region_default from "../../ChartInternal/internals/region.js";
-//#region src/config/resolver/regions.ts
+import { extend } from "../../module/util/object.js";
+// src/config/resolver/regions.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -39,5 +39,4 @@ let regions = () => {
 	Chart.prototype.regions = regions_default.regions;
 	return (regions = () => ({}))();
 };
-//#endregion
 export { regions };

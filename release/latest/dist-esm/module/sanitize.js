@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/module/sanitize.ts
+// src/module/sanitize.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -350,5 +350,4 @@ function sanitize(str) {
 		return match.replace(/</g, "&lt;");
 	});
 }
-//#endregion
 export { sanitize };

@@ -5,16 +5,16 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-import { window as win } from "../../module/browser.js";
-import { diffDomain, isFunction } from "../../module/util/type-checks.js";
-import { callFn } from "../../module/util/object.js";
-import { getPointer, scheduleRAFUpdate } from "../../module/util/dom.js";
-import { $COMMON, $ZOOM } from "../../config/classes.js";
 import { drag } from "d3-drag";
 import { zoom, zoomIdentity, zoomTransform } from "d3-zoom";
-//#region src/ChartInternal/interactions/zoom.ts
+import { $COMMON, $ZOOM } from "../../config/classes.js";
+import { window as win } from "../../module/browser.js";
+import { callFn } from "../../module/util/object.js";
+import { diffDomain, isFunction } from "../../module/util/type-checks.js";
+import { getPointer, scheduleRAFUpdate } from "../../module/util/dom.js";
+// src/ChartInternal/interactions/zoom.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -341,5 +341,4 @@ var zoom_default = {
 		return node ? toPlotZoomTransform($$, zoomTransform(node)) : { k: 1 };
 	}
 };
-//#endregion
 export { zoom_default as default };

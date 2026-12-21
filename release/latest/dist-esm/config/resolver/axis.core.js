@@ -5,14 +5,14 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
+import Chart from "../../Chart/Chart.js";
+import ChartInternal from "../../ChartInternal/ChartInternal.js";
 import { extend } from "../../module/util/object.js";
 import Options from "../Options/Options.js";
-import ChartInternal from "../../ChartInternal/ChartInternal.js";
-import Chart from "../../Chart/Chart.js";
 import { api, internal, options } from "./axis.js";
-//#region src/config/resolver/axis.core.ts
+// src/config/resolver/axis.core.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -37,5 +37,4 @@ function extendAxisModules(module = [], option = []) {
 	extend(Chart.prototype, api);
 	Options.setOptions(getValues(options).concat(option));
 }
-//#endregion
 export { extendAxisModules };

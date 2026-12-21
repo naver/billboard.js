@@ -5,9 +5,9 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
-//#region src/config/Options/axis/y.ts
+// src/config/Options/axis/y.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -532,5 +532,4 @@ var y_default = {
 	*/
 	axis_y_axes: []
 };
-//#endregion
 export { y_default as default };

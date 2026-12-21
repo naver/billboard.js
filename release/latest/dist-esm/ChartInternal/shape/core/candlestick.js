@@ -5,10 +5,10 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.1.5
+ * @version 4.2.0
 */
 import { isArray, isNumber, isObject } from "../../../module/util/type-checks.js";
-//#region src/ChartInternal/shape/core/candlestick.ts
+// src/ChartInternal/shape/core/candlestick.ts
 /**
 * Copyright (c) 2017 ~ present NAVER Corp.
 * billboard.js project is licensed under the MIT license
@@ -99,5 +99,4 @@ var candlestick_default = {
 		return d || null;
 	}
 };
-//#endregion
 export { candlestick_default as default };
