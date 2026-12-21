@@ -981,23 +981,24 @@ describe("SHAPE BULLET", () => {
 	});
 
 	describe("bullet hide with the transition", () => {
-		it("should hide the row group after the fade, not be interrupted by the row move", () =>
-			new Promise<void>(done => {
-				chart = util.generate({
-					data: {columns: [["data1", 30], ["data2", 45]], type: "bullet"},
-					transition: {duration: 100}
-				});
+		it("should hide the row group after the fade, not be interrupted by the row move", async () => {
+			chart = util.generate({
+				data: {columns: [["data1", 30], ["data2", 45]], type: "bullet"},
+				transition: {duration: 100}
+			});
 
-				chart.hide("data1");
+			chart.hide("data1");
 
-				setTimeout(() => {
-					const row = chart.$.svg.select(`.${$BULLET.chartBullet}.bb-target-data1`).node();
+			const row = chart.$.svg.select(`.${$BULLET.chartBullet}.bb-target-data1`).node();
 
-					expect(row.style.display).to.be.equal("none");
-					expect(+row.style.opacity).to.be.equal(0);
-					done();
-				}, 500);
-			}));
+			// wait for the fade to end: poll instead of a fixed delay
+			for (let i = 0; i < 50 && row.style.display !== "none"; i++) {
+				await new Promise(resolve => setTimeout(resolve, 20));
+			}
+
+			expect(row.style.display).to.be.equal("none");
+			expect(+row.style.opacity).to.be.equal(0);
+		});
 	});
 
 	describe("bullet with the right legend", () => {

@@ -140,6 +140,8 @@ export default {
 
 			// clear timers && pending transition
 			svg?.selectAll("*").interrupt();
+			// the bullet row move is a named transition: interrupt() doesn't cancel it
+			svg?.selectAll("*").interrupt("move");
 			state.canvasFlowFrame !== null &&
 				window.cancelAnimationFrame?.(state.canvasFlowFrame);
 			state.canvasFlowFrame = null;
