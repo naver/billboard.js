@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { $LEVEL } from "../../config/classes.js";
 import { getRange } from "../../module/util/object.js";

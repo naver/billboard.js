@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { window as win } from "../../module/browser.js";
 import { isDefined, isEmpty, notEmpty } from "../../module/util/type-checks.js";
@@ -105,6 +105,7 @@ var chart_default = {
 			$$.charts.length === 0 && cleanupWorkers();
 			$$.unbindAllEvents();
 			svg?.selectAll("*").interrupt();
+			svg?.selectAll("*").interrupt("move");
 			state.canvasFlowFrame !== null && win.cancelAnimationFrame?.(state.canvasFlowFrame);
 			state.canvasFlowFrame = null;
 			state.canvasFlowFinish = null;

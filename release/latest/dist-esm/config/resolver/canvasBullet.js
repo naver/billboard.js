@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import bullet_default from "../../canvas/bullet.js";
 import bullet_default$1, { customTypeHooks } from "../../ChartInternal/shape/core/bullet.js";

@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import boxplot_default from "../../../ChartInternal/shape/boxplot.js";
 import boxplot_default$1, { $BOXPLOT } from "../../../ChartInternal/shape/core/boxplot.js";

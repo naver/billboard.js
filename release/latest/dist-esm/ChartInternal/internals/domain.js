@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { TYPE, TYPE_BY_CATEGORY } from "../../config/const.js";
 import { KEY } from "../../module/Cache.js";

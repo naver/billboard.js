@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { getMainCoordFromSubchartCoord } from "../ChartInternal/internals/subchart.util.js";
 import { SUBCHART_BRUSH_HANDLE_PATH, TYPE } from "../config/const.js";

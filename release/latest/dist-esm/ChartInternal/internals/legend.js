@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { namespaces, select } from "d3-selection";
 import { $FOCUS, $GAUGE, $LEGEND } from "../../config/classes.js";

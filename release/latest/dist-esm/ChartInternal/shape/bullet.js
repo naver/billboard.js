@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0
+ * @version 4.2.1
 */
 import { axisBottom, axisLeft } from "d3-axis";
 import { local, select } from "d3-selection";
@@ -42,10 +42,11 @@ function _upsert(g, tag, cls, before) {
 * @param {boolean} withTransition Whether to transit
 * @param {object} attrs Attributes
 * @param {string|null} fill Fill color, null to remove it
+* @param {string} name Transition name: a named transition does not interrupt the unnamed one
 * @private
 */
-function _move($$, el, isNew, withTransition, attrs, fill) {
-	const target = isNew ? el : $$.$T(el, withTransition);
+function _move($$, el, isNew, withTransition, attrs, fill, name) {
+	const target = isNew ? el : $$.$T(el, withTransition, name);
 	Object.keys(attrs).forEach((key) => target.attr(key, attrs[key]));
 	fill !== void 0 && target.style("fill", fill);
 }
@@ -64,7 +65,7 @@ function _drawRow(g, d, layout, withTransition) {
 		target: `.${$BULLET.bulletTarget}`,
 		axis: `.${$BULLET.bulletAxis}`
 	};
-	_move($$, g, g.attr("transform") === null, withTransition, { transform: `translate(${offset.x}, ${offset.y})` });
+	_move($$, g, g.attr("transform") === null, withTransition, { transform: `translate(${offset.x}, ${offset.y})` }, void 0, "move");
 	const rangeSel = g.selectAll(`.${$BULLET.bulletRange}`).data(ranges);
 	const rangeAttrs = ({ x, y, width, height }) => ({
 		x,
