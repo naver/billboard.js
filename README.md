@@ -43,7 +43,7 @@ If you have any questions, check out the previous posts or create a new one at:
 - [Issue with 'question' label](https://github.com/naver/billboard.js/issues?utf8=%E2%9C%93&q=label%3Aquestion)
 
 ## Supported chart types
-<img src="https://naver.github.io/billboard.js/img/chart-types.png?v=15" width=800>
+<img src="https://naver.github.io/billboard.js/img/chart-types.png?v=16" width=800>
 
 > [!NOTE]
 > v4 adds an opt-in canvas rendering mode for high-density axis charts. See the
