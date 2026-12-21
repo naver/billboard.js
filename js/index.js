@@ -555,7 +555,11 @@
         ["polar", "PolarChart", parts],
         ["radar", "RadarChart", [["x", "A", "B", "C", "D", "E"], ["a", 330, 350, 200, 380, 150], ["b", 130, 100, 300, 200, 250]]],
         ["funnel", "FunnelChart", parts],
-        ["treemap", "TreemapChart", [["a", 1300], ["b", 500], ["c", 400], ["d", 300], ["e", 200]]]
+        ["treemap", "TreemapChart", [["a", 1300], ["b", 500], ["c", 400], ["d", 300], ["e", 200]]],
+        ["bullet", "BulletChart", [["a", 275], ["b", 55], ["c", 180]]],
+        ["boxplot", "BoxplotChart", [["a", [12, 25, 33, 41, 58], [15, 28, 37, 45, 60], [10, 22, 30, 39, 52]], ["b", [20, 31, 40, 52, 70], [18, 30, 42, 55, 68], [25, 35, 46, 58, 74]]]],
+        ["heatmap", "HeatmapChart", [["x", "Mon", "Tue", "Wed", "Thu", "Fri"], ["9am", 12, 25, 30, 28, 20], ["12pm", 45, 60, 72, 65, 50], ["3pm", 38, 55, 68, 70, 48]]],
+        ["sankey", "SankeyChart", [["x", "Organic", "Paid", "Sign up", "Leave"], ["Visit", 420, 260, 0, 0], ["Organic", 0, 0, 180, 240], ["Paid", 0, 0, 150, 110]]]
     ];
     var PALETTE = {a: C1, b: C2, c: C3, d: "#9aa7b4", e: "#f5b851", x: C1};
     function drawGallery() {
@@ -572,7 +576,7 @@
                 openViewer(t);
             });
             var data = {type: t[0], columns: t[2], colors: PALETTE, labels: false};
-            if (t[0] === "radar") data.x = "x";
+            if (/^(radar|heatmap|sankey)$/.test(t[0])) data.x = "x";
             bb.generate({
                 bindto: g,
                 data: data,
@@ -603,7 +607,7 @@
             "bb.generate({",
             "  bindto: \"#chart\",",
             "  data: {"
-        ].concat(t[0] === "radar" ? ["    x: \"x\","] : [], [
+        ].concat(/^(radar|heatmap|sankey)$/.test(t[0]) ? ["    x: \"x\","] : [], [
             "    type: \"" + t[0] + "\",",
             "    columns: [",
             cols.join(",\n"),
@@ -618,7 +622,7 @@
         setCode($("viewerCode"), optionCode(t));
         viewer.showModal();
         var holder = $("viewerChart"), data = {type: t[0], columns: t[2], colors: PALETTE};
-        if (t[0] === "radar") data.x = "x";
+        if (/^(radar|heatmap|sankey)$/.test(t[0])) data.x = "x";
         viewerChart = bb.generate({
             bindto: holder,
             data: data,
