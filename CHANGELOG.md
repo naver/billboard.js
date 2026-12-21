@@ -1,3 +1,36 @@
+# [4.2.0](https://github.com/naver/billboard.js/compare/4.1.5...4.2.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **axis:** split long tick text iteratively ([2a94649](https://github.com/naver/billboard.js/commit/2a94649837f5ca394ac871f8604c5fa1bfe4749c)), closes [#4276](https://github.com/naver/billboard.js/issues/4276)
+* **boxplot:** parse the value again when the data is loaded again ([e3aa4cb](https://github.com/naver/billboard.js/commit/e3aa4cb1c91c75dd496be1e1428ab149a27a6750)), closes [#4321](https://github.com/naver/billboard.js/issues/4321)
+* **bullet,heatmap,sankey:** fix the issues found in the review of the new chart types ([f8575cc](https://github.com/naver/billboard.js/commit/f8575cc9f739135ffaab6f33933c75efa6011f0b))
+* **chart:** interrupt pending transitions on destroy ([6dc5aae](https://github.com/naver/billboard.js/commit/6dc5aae20b5e8a22ee8e4dcfe41faf1a7a1f0ba9)), closes [#3615](https://github.com/naver/billboard.js/issues/3615) [#4329](https://github.com/naver/billboard.js/issues/4329)
+* **flow:** keep the focus and tooltip on data flows ([271a663](https://github.com/naver/billboard.js/commit/271a6636c0e3388bd624be1a6364611294f2bca7)), closes [#4291](https://github.com/naver/billboard.js/issues/4291)
+* **flow:** keep x increasing on consecutive flows of non-timeseries axis ([de7623e](https://github.com/naver/billboard.js/commit/de7623e093b376cb85b9f562cc5b7b5072e93a9c)), closes [#4282](https://github.com/naver/billboard.js/issues/4282)
+* **flow:** slide shapes and x axis by the flow transition only ([541f7ff](https://github.com/naver/billboard.js/commit/541f7ffc99ebdaca465ebc986eaf11d2543ae067)), closes [#4285](https://github.com/naver/billboard.js/issues/4285)
+* **flow:** stop the flow when the chart is destroyed ([a6ade0f](https://github.com/naver/billboard.js/commit/a6ade0f86834a2f271883753050537926b79a7db)), closes [#4286](https://github.com/naver/billboard.js/issues/4286)
+* **legend:** Handle series with blank IDs ([a96c8b5](https://github.com/naver/billboard.js/commit/a96c8b56cd9de01842c6efd736d5324f3c7266ba)), closes [#2807](https://github.com/naver/billboard.js/issues/2807) [#4330](https://github.com/naver/billboard.js/issues/4330)
+* **stanford:** fix the default color scale rendered in black ([aacec77](https://github.com/naver/billboard.js/commit/aacec7700ac0abeb6a322cbaf46b3f89fe89b347)), closes [#4091](https://github.com/naver/billboard.js/issues/4091) [#4310](https://github.com/naver/billboard.js/issues/4310)
+* **subchart:** volume bars, shape width on the shown range and category zoom domain ([36926cc](https://github.com/naver/billboard.js/commit/36926cc8878307f8fb307e649d991c072b03e8b6)), closes [#4293](https://github.com/naver/billboard.js/issues/4293) [#4293](https://github.com/naver/billboard.js/issues/4293)
+* **tooltip:** show the values of candlestick and area-range one per line ([08bff4b](https://github.com/naver/billboard.js/commit/08bff4bec68d1ea191fa263d98b622a45bc31022)), closes [#4295](https://github.com/naver/billboard.js/issues/4295)
+
+
+### Features
+
+* **boxplot:** add the boxplot chart type for svg and canvas ([93c7eb2](https://github.com/naver/billboard.js/commit/93c7eb2ebbbd73bd076bb11a26ed10b6555163ed)), closes [#4312](https://github.com/naver/billboard.js/issues/4312)
+* **boxplot:** take the pre-computed values with the 95th percentile, and hide the max ([4e0f84b](https://github.com/naver/billboard.js/commit/4e0f84b3438041f95e6b7e4737358e9cfb4746b1)), closes [#4319](https://github.com/naver/billboard.js/issues/4319) [#4320](https://github.com/naver/billboard.js/issues/4320)
+* **bullet:** add bullet chart type ([cfb84c7](https://github.com/naver/billboard.js/commit/cfb84c7bb4219b41bf80c8214348b329f208de57)), closes [#4268](https://github.com/naver/billboard.js/issues/4268)
+* **data:** call data.onclick on funnel, treemap and radar ([87c6982](https://github.com/naver/billboard.js/commit/87c6982a2f559eb1d917bdf00b59bf0c48e7611b)), closes [#4269](https://github.com/naver/billboard.js/issues/4269)
+* **heatmap:** add the heatmap chart type for svg and canvas ([6b93c64](https://github.com/naver/billboard.js/commit/6b93c64c59f2834a66a3a806fed57ed04c9cc622)), closes [#4308](https://github.com/naver/billboard.js/issues/4308)
+* **sankey:** add the sankey chart type for svg and canvas ([f65602e](https://github.com/naver/billboard.js/commit/f65602e6eeb69decbe8612b214832e0a8523b05b)), closes [#4298](https://github.com/naver/billboard.js/issues/4298)
+
+
+### Performance Improvements
+
+* **render:** remove quadratic costs on dense data and document tuning ([#4300](https://github.com/naver/billboard.js/issues/4300)) ([6c44794](https://github.com/naver/billboard.js/commit/6c44794913908e67d36b9a3e4d4b83b217fdc39f))
+
 ## [4.1.5](https://github.com/naver/billboard.js/compare/4.1.4...4.1.5) (2026-11-18)
 
 
