@@ -40,10 +40,12 @@ function _upsert(g, tag: string, cls: string, before: string | null): [any, bool
  * @param {boolean} withTransition Whether to transit
  * @param {object} attrs Attributes
  * @param {string|null} fill Fill color, null to remove it
+ * @param {string} name Transition name: a named transition does not interrupt the unnamed one
  * @private
  */
-function _move($$, el, isNew: boolean, withTransition: boolean | undefined, attrs, fill?: string) {
-	const target = isNew ? el : $$.$T(el, withTransition);
+function _move($$, el, isNew: boolean, withTransition: boolean | undefined, attrs, fill?: string,
+	name?: string) {
+	const target = isNew ? el : $$.$T(el, withTransition, name);
 
 	Object.keys(attrs).forEach(key => target.attr(key, attrs[key]));
 	// null removes the color that was given before: the stylesheet draws it again
@@ -67,9 +69,10 @@ function _drawRow(g, d: IBulletData, layout: IBulletLayout, withTransition?: boo
 		axis: `.${$BULLET.bulletAxis}`
 	};
 
+	// the row group also fades on hide: moving it in the unnamed transition would interrupt that fade
 	_move($$, g, g.attr("transform") === null, withTransition, {
 		transform: `translate(${offset.x}, ${offset.y})`
-	});
+	}, undefined, "move");
 
 	const rangeSel = g.selectAll(`.${$BULLET.bulletRange}`)
 		.data(ranges);
