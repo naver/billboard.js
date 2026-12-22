@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261218004147
+ * @version 4.2.0-nightly-20261222004145
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -26782,7 +26782,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.1.5-nightly-20261218004147");
+__publicField(Plugin, "version", "4.2.0-nightly-20261222004145");
 
 ;// ./src/Plugin/sparkline/Options.ts
 class Options {

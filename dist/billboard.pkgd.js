@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.1.5-nightly-20261218004147
+ * @version 4.2.0-nightly-20261222004145
  *
  * All-in-one packaged file for ease use of 'billboard.js' with dependant d3.js modules & polyfills.
  * - @types/d3-selection ^3.0.14
@@ -57803,6 +57803,7 @@ function loadConfig(config) {
       $$.charts.length === 0 && cleanupWorkers();
       $$.unbindAllEvents();
       svg == null ? void 0 : svg.selectAll("*").interrupt();
+      svg == null ? void 0 : svg.selectAll("*").interrupt("move");
       state.canvasFlowFrame !== null && ((_c = (_b = win).cancelAnimationFrame) == null ? void 0 : _c.call(_b, state.canvasFlowFrame));
       state.canvasFlowFrame = null;
       state.canvasFlowFinish = null;
@@ -70764,8 +70765,8 @@ function _upsert(g, tag, cls, before) {
   const isNew = el.empty();
   return [isNew ? g.insert(tag, before).classed(cls, true) : el, isNew];
 }
-function _move($$, el, isNew, withTransition, attrs, fill) {
-  const target = isNew ? el : $$.$T(el, withTransition);
+function _move($$, el, isNew, withTransition, attrs, fill, name) {
+  const target = isNew ? el : $$.$T(el, withTransition, name);
   Object.keys(attrs).forEach((key) => target.attr(key, attrs[key]));
   fill !== void 0 && target.style("fill", fill);
 }
@@ -70782,7 +70783,7 @@ function _drawRow(g, d, layout, withTransition) {
   };
   _move($$, g, g.attr("transform") === null, withTransition, {
     transform: `translate(${offset.x}, ${offset.y})`
-  });
+  }, void 0, "move");
   const rangeSel = g.selectAll(`.${$BULLET.bulletRange}`).data(ranges);
   const rangeAttrs = ({ x, y, width, height }) => ({ x, y, width, height });
   const rangeTheme = (el, { fill, t }) => el.style("--bb-t", fill ? null : t);
@@ -77651,7 +77652,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.1.5-nightly-20261218004147",
+  version: "4.2.0-nightly-20261222004145",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:
