@@ -134,6 +134,8 @@ export default {
 	 */
 	convertData(args, callback: Function): void {
 		const {config} = this;
+		// url and worker results come later: the chart can be destroyed in the meantime
+		const done = res => this.config && callback(res);
 		const useWorker = d => {
 			if (!d?.length || isEmpty(d[0])) {
 				return false;
@@ -166,17 +168,16 @@ export default {
 		}
 
 		if (data.url && callback) {
-			url(data.url, data.mimeType, data.headers, _getDataKeyForJson(data.keys, config),
-				callback);
+			url(data.url, data.mimeType, data.headers, _getDataKeyForJson(data.keys, config), done);
 		} else if (data.json) {
-			runWorker(useWorker(data.json), "json", json, callback, workerOptions)(
+			runWorker(useWorker(data.json), "json", json, done, workerOptions)(
 				data.json,
 				_getDataKeyForJson(data.keys, config)
 			);
 		} else if (data.rows) {
-			runWorker(useWorker(data.rows), "rows", rows, callback, workerOptions)(data.rows);
+			runWorker(useWorker(data.rows), "rows", rows, done, workerOptions)(data.rows);
 		} else if (data.columns) {
-			runWorker(useWorker(data.columns), "columns", columns, callback, workerOptions)(
+			runWorker(useWorker(data.columns), "columns", columns, done, workerOptions)(
 				data.columns
 			);
 		} else if (args.bindto) {

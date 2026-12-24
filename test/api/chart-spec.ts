@@ -3,7 +3,8 @@
  * billboard.js project is licensed under the MIT license
  */
 /* eslint-disable */
-import {beforeEach, beforeAll, describe, expect, it} from "vitest";
+import {afterEach, beforeAll, beforeEach, describe, expect, it} from "vitest";
+import sinon from "sinon";
 import {select as d3Select} from "d3-selection";
 import {active as d3Active} from "d3-transition";
 import util from "../assets/util";
@@ -178,6 +179,160 @@ describe("API chart", () => {
 			});
 
 			chart.destroy();
+		});
+
+		describe("before asynchronous work is done", () => {
+			const url = "/test/assets/data/test.json";
+			const errors: string[] = [];
+			const onError = e => {
+				errors.push(e.message ?? e.reason?.message);
+				e.preventDefault();
+			};
+			const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+			// resolves once the response has been handled, however long it takes to arrive
+			const waitResponse = (request: () => void) => {
+				const send = sinon.spy(XMLHttpRequest.prototype, "send");
+
+				request();
+				send.restore();
+
+				return new Promise(resolve => {
+					send.firstCall.thisValue.addEventListener("loadend", resolve);
+				});
+			};
+
+			beforeEach(() => {
+				errors.length = 0;
+				window.addEventListener("error", onError);
+				window.addEventListener("unhandledrejection", onError);
+			});
+
+			afterEach(() => {
+				window.removeEventListener("error", onError);
+				window.removeEventListener("unhandledrejection", onError);
+			});
+
+			it("shouldn't throw when the 'data.url' response arrives", async () => {
+				await waitResponse(() => {
+					chart = util.generate({data: {url, mimeType: "json"}});
+					chart.destroy();
+				});
+
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't throw when the '.load({url})' response arrives", async () => {
+				await waitResponse(() => {
+					chart.load({url, mimeType: "json"});
+					chart.destroy();
+				});
+
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't throw when the hidden element is shown", async () => {
+				chart.destroy();
+
+				const el = <HTMLDivElement>document.getElementById("chart");
+
+				el.style.display = "none";
+				chart = util.generate({
+					data: {columns: [["data1", 10, 20]]}
+				});
+				chart.destroy();
+				el.style.display = "block";
+
+				await wait(100);
+
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't throw when a visible lazy chart is destroyed", async () => {
+				chart.destroy();
+
+				chart = util.generate({
+					data: {columns: [["data1", 10, 20]]},
+					render: {lazy: true}
+				});
+				chart.destroy();
+
+				await wait(100);
+
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't throw when the worker result arrives", async () => {
+				const columns = [["data1", 10, 20]];
+				const boost = {useWorker: true};
+
+				// the chart of beforeEach() stays: the shared worker is terminated with the last one
+				[
+					{columns},
+					{rows: [["data1"], [10], [20]]},
+					{json: [{data1: 10}, {data1: 20}], keys: {value: ["data1"]}}
+				].forEach(data => util.generate({data, boost}).destroy());
+
+				// the worker answers in order: once this chart is rendered, the results
+				// for the destroyed ones have arrived
+				await new Promise(resolve => {
+					chart = util.generate({data: {columns}, boost, onafterinit: resolve});
+				});
+				await wait(100);
+
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't initialize the destroyed chart when the response arrives", async () => {
+				const oninit = sinon.spy();
+				const onafterinit = sinon.spy();
+				let destroyed;
+
+				await waitResponse(() => {
+					destroyed = util.generate({data: {url, mimeType: "json"}, oninit, onafterinit});
+					destroyed.destroy();
+				});
+
+				expect(oninit.called).to.be.false;
+				expect(onafterinit.called).to.be.false;
+				expect(bb.instance.indexOf(destroyed)).to.be.equal(-1);
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't draw the destroyed chart into a chart created on the same element", async () => {
+				let renewed;
+
+				chart.destroy();
+
+				await waitResponse(() => {
+					util.generate({data: {url, mimeType: "json"}}).destroy();
+					renewed = util.generate({data: {columns: [["renewed", 10, 20]]}});
+				});
+
+				chart = renewed;
+
+				expect(chart.data().map(v => v.id)).to.be.deep.equal(["renewed"]);
+				expect(document.querySelectorAll("#chart svg").length).to.be.equal(1);
+				expect(errors).to.be.deep.equal([]);
+			});
+
+			it("shouldn't throw when the '.flow()' worker result arrives", async () => {
+				const columns = [["data1", 10, 20]];
+				const boost = {useWorker: true};
+				const flowing = await new Promise<any>(resolve => {
+					const c = util.generate({data: {columns}, boost, onafterinit: () => resolve(c)});
+				});
+
+				flowing.flow({columns: [["data1", 30]]});
+				flowing.destroy();
+
+				// the worker answers in order: once this conversion is done, the flow result has arrived
+				await new Promise(resolve => {
+					chart = util.generate({data: {columns}, boost, onafterinit: resolve});
+				});
+				await wait(100);
+
+				expect(errors).to.be.deep.equal([]);
+			});
 		});
 	});
 
