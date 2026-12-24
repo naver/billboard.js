@@ -267,6 +267,12 @@ describe("PLUGIN: TABLE-VIEW", () => {
 			expect(document.querySelector(".bb-tableview")).to.be.null;
 			expect(document.querySelector(`#${defaultStyle.id}`)).to.be.null;
 		});
+
+		it("shouldn't throw when chart is destroyed before it's rendered", () => {
+			chart = util.generate({...args, plugins: [new TableView()], render: {lazy: true}});
+
+			expect(() => chart.destroy()).to.not.throw();
+		});
 	});
 
 	describe("nullString option", () => {

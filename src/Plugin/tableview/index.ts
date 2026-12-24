@@ -238,7 +238,8 @@ export default class TableView extends Plugin {
 	}
 
 	$willDestroy(): void {
-		this.element.parentNode?.removeChild(this.element);
+		// the table is created on '$init': it can be destroyed before that
+		this.element?.parentNode?.removeChild(this.element);
 
 		// remove default css style when left one chart instance
 		if (this.$$.charts.length === 1) {
