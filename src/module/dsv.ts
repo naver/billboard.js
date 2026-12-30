@@ -70,7 +70,9 @@ function dsv(delimiter: string) {
 					}
 				}
 
-				if ((end = pos++) >= len) {
+				end = pos++;
+
+				if (pos >= len) {
 					eof = true;
 				} else if ((c = text.charCodeAt(pos++)) === NEWLINE) {
 					eol = true;
