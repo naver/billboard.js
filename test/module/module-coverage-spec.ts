@@ -87,6 +87,9 @@ describe("MODULE coverage helpers", () => {
 			]);
 			expect(columnsSeen[0]).to.be.deep.equal(["name", "value"]);
 
+			expect(csvParseRows("a,b\n\"1\",\"2\"")).to.be.deep.equal([["a", "b"], ["1", "2"]]);
+			expect(csvParseRows("\"a\"")).to.be.deep.equal([["a"]]);
+			expect(csvParseRows("a,b\n\"1\",\"2\"\n")).to.be.deep.equal([["a", "b"], ["1", "2"]]);
 			expect(tsvParseRows("a\tb\r\nc\td")).to.be.deep.equal([["a", "b"], ["c", "d"]]);
 			expect(tsvParse("name\tvalue\nfoo\t2")).to.be.deep.equal([{name: "foo", value: "2"}]);
 		});
