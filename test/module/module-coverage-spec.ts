@@ -74,6 +74,22 @@ describe("MODULE coverage helpers", () => {
 			))).to.be.deep.equal(["1:2", "3:4"]);
 		});
 
+		it("doesn't append an empty field after a quoted field at EOF", () => {
+			expect(csvParseRows("a,b\n\"1\",\"2\"")).to.be.deep.equal([["a", "b"], ["1", "2"]]);
+			expect(csvParseRows("a,b\n\"1\",\"2\"\n")).to.be.deep.equal([["a", "b"], ["1", "2"]]);
+			expect(csvParseRows("a,b\r\n\"1\",\"2\"\r\n")).to.be.deep.equal([["a", "b"], ["1", "2"]]);
+			expect(csvParseRows("\"a\"")).to.be.deep.equal([["a"]]);
+			expect(csvParseRows("\ufeff\"a\",\"b\"")).to.be.deep.equal([["a", "b"]]);
+			expect(csvParse("a,b\n1,\"2\"")).to.be.deep.equal([{a: "1", b: "2"}]);
+			expect(tsvParseRows("a\t\"b\"")).to.be.deep.equal([["a", "b"]]);
+		});
+
+		it("keeps the empty fields that are really there around a quoted field", () => {
+			expect(csvParseRows("a,\"b\",")).to.be.deep.equal([["a", "b", ""]]);
+			expect(csvParseRows("a,\"\"")).to.be.deep.equal([["a", ""]]);
+			expect(csvParseRows("\"\"")).to.be.deep.equal([[""]]);
+		});
+
 		it("parses CSV and TSV objects with callbacks and missing values", () => {
 			const columnsSeen: string[][] = [];
 			const csv = csvParse("name,value\nfoo,1\nbar", (row, i, columns) => {
