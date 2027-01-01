@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.2.0-nightly-20261222004145
+ * @version 4.2.0-nightly-20270101004750
  */
 (function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -12031,7 +12031,8 @@ function dsv(delimiter) {
             pos++;
           }
         }
-        if ((end = pos++) >= len) {
+        end = pos++;
+        if (pos >= len) {
           eof = true;
         } else if ((c = text.charCodeAt(pos++)) === NEWLINE) {
           eol = true;
@@ -12290,6 +12291,7 @@ function _setXS(ids, data, params) {
    */
   convertData(args, callback) {
     const { config } = this;
+    const done = (res) => this.config && callback(res);
     const useWorker = (d) => {
       if (!(d == null ? void 0 : d.length) || isEmpty(d[0])) {
         return false;
@@ -12310,22 +12312,16 @@ function _setXS(ids, data, params) {
       });
     }
     if (data.url && callback) {
-      url(
-        data.url,
-        data.mimeType,
-        data.headers,
-        _getDataKeyForJson(data.keys, config),
-        callback
-      );
+      url(data.url, data.mimeType, data.headers, _getDataKeyForJson(data.keys, config), done);
     } else if (data.json) {
-      runWorker(useWorker(data.json), "json", json, callback, workerOptions)(
+      runWorker(useWorker(data.json), "json", json, done, workerOptions)(
         data.json,
         _getDataKeyForJson(data.keys, config)
       );
     } else if (data.rows) {
-      runWorker(useWorker(data.rows), "rows", rows, callback, workerOptions)(data.rows);
+      runWorker(useWorker(data.rows), "rows", rows, done, workerOptions)(data.rows);
     } else if (data.columns) {
-      runWorker(useWorker(data.columns), "columns", columns, callback, workerOptions)(
+      runWorker(useWorker(data.columns), "columns", columns, done, workerOptions)(
         data.columns
       );
     } else if (args.bindto) {
@@ -19155,12 +19151,13 @@ class ChartInternal {
     const isLazy = config.render.lazy === false ? false : config.render.lazy || isHidden();
     const MutationObserver = win.MutationObserver;
     if (isLazy && MutationObserver && config.render.observe !== false && !forced) {
-      new MutationObserver((mutation, observer) => {
+      $$.lazyObserver = new MutationObserver((mutation, observer) => {
         if (!isHidden()) {
           observer.disconnect();
           !state.rendered && $$.initToRender(true);
         }
-      }).observe(chart.node(), {
+      });
+      $$.lazyObserver.observe(chart.node(), {
         attributes: true,
         attributeFilter: ["class", "style"]
       });
@@ -22679,7 +22676,7 @@ function loadConfig(config) {
    * chart.destroy();
    */
   destroy() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
     const $$ = this.internal;
     const { state, $el: { chart, style, svg } } = $$;
     if (notEmpty($$)) {
@@ -22700,6 +22697,7 @@ function loadConfig(config) {
       (_h = $$.resizeFunction) == null ? void 0 : _h.clear();
       (_j = (_i = $$.resizeFunction) == null ? void 0 : _i.clearLive) == null ? void 0 : _j.call(_i);
       (_l = (_k = $$.resizeFunction) == null ? void 0 : _k.resizeObserver) == null ? void 0 : _l.disconnect();
+      (_m = $$.lazyObserver) == null ? void 0 : _m.disconnect();
       $$.resizeFunction && win.removeEventListener("resize", $$.resizeFunction);
       chart.classed("bb", false).style("position", null);
       if (state.isCanvasMode) {
@@ -40453,7 +40451,7 @@ const bb = {
    *    bb.version;  // "1.0.0"
    * @memberof bb
    */
-  version: "4.2.0-nightly-20261222004145",
+  version: "4.2.0-nightly-20270101004750",
   /**
    * Generate chart
    * - **NOTE:** Bear in mind for the possibility of ***throwing an error***, during the generation when:

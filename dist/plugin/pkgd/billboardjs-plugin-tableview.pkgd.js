@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  *
- * @version 4.2.0-nightly-20261222004145
+ * @version 4.2.0-nightly-20270101004750
  * @requires billboard.js
  * @summary billboard.js plugin
  */
@@ -25347,7 +25347,7 @@ class Plugin {
     });
   }
 }
-__publicField(Plugin, "version", "4.2.0-nightly-20261222004145");
+__publicField(Plugin, "version", "4.2.0-nightly-20270101004750");
 
 ;// ./src/Plugin/tableview/const.ts
 
@@ -25630,11 +25630,11 @@ class TableView extends Plugin {
     !doNotUpdate && this.generateTable();
   }
   $willDestroy() {
-    var _a, _b;
-    (_a = this.element.parentNode) == null ? void 0 : _a.removeChild(this.element);
+    var _a, _b, _c;
+    (_b = (_a = this.element) == null ? void 0 : _a.parentNode) == null ? void 0 : _b.removeChild(this.element);
     if (this.$$.charts.length === 1) {
       const s = document.getElementById(defaultStyle.id);
-      (_b = s == null ? void 0 : s.parentNode) == null ? void 0 : _b.removeChild(s);
+      (_c = s == null ? void 0 : s.parentNode) == null ? void 0 : _c.removeChild(s);
     }
   }
 }

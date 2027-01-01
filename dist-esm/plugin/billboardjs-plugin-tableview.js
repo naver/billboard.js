@@ -5,7 +5,7 @@
  * billboard.js, JavaScript chart library
  * https://naver.github.io/billboard.js/
  * 
- * @version 4.2.0-nightly-20261222004145
+ * @version 4.2.0-nightly-20270101004750
  * @requires billboard.js
  * @summary billboard.js plugin
 */
@@ -425,7 +425,7 @@ var Plugin = class {
 	$$;
 	options;
 	config;
-	static version = "4.2.0-nightly-20261222004145";
+	static version = "4.2.0-nightly-20270101004750";
 	/**
 	* Constructor
 	* @param {Any} options config option object
@@ -790,7 +790,7 @@ var TableView = class extends Plugin {
 		!(state.resizing || !this.config.updateOnToggle && state.toggling) && this.generateTable();
 	}
 	$willDestroy() {
-		this.element.parentNode?.removeChild(this.element);
+		this.element?.parentNode?.removeChild(this.element);
 		if (this.$$.charts.length === 1) {
 			const s = document.getElementById(defaultStyle.id);
 			s?.parentNode?.removeChild(s);
